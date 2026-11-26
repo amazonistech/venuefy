@@ -1,4 +1,24 @@
+"use client";
 import Link from "next/link";
+import usePublicData from "./usePublicData";
+import { hrefWith } from "../lib/publicApi";
+function Count({ card }) {
+  const resource = usePublicData(
+    card.city && card.venueCount == null
+      ? hrefWith("/venue/public", { city: card.city, limit: 1 })
+      : null,
+  );
+  return (
+    <>
+      {card.venueCount != null
+        ? `${card.venueCount} Venues`
+        : resource.data?.pagination?.totalRecords != null
+          ? `${resource.data.pagination.totalRecords} Venues`
+          : card.count}{" "}
+      <i className="ri-arrow-right-long-line" aria-hidden="true" />
+    </>
+  );
+}
 
 export default function CitySection({ title, subtitle, cards = [] }) {
   if (!cards.length) return null;
@@ -16,8 +36,7 @@ export default function CitySection({ title, subtitle, cards = [] }) {
             <div className="city-card-content">
               <strong>{card.name}</strong>
               <small>
-                {card.count}{" "}
-                <i className="bi bi-arrow-right" aria-hidden="true" />
+                <Count card={card} />
               </small>
             </div>
           );

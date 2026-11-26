@@ -18,7 +18,7 @@ function Media({ item, controls = false, alt = "" }) {
       />
     ) : (
       <span className="media-video">
-        <i className="bi bi-play-circle" /> Video
+        <i className="ri-play-circle-line" /> Video
       </span>
     );
   return <img src={item.src} alt={item.caption || alt} loading="lazy" />;
@@ -94,7 +94,7 @@ function Lightbox({ items, index, onClose }) {
           onClick={onClose}
           aria-label="Close photo viewer"
         >
-          <i className="bi bi-x-lg" />
+          <i className="ri-close-line" />
         </button>
         <Slides items={items} start={index} />
       </div>
@@ -175,7 +175,7 @@ export default function DetailsGallery({ venue, tour = false }) {
           </button>
         ))}
         <Link className="all-photos" href={venue.href + "/photos"}>
-          <i className="bi bi-images" /> View all {items.length}
+          <i className="ri-image-line" /> View all {items.length}
         </Link>
       </div>
       {index !== null && (

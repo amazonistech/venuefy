@@ -34,7 +34,7 @@ export default function HeroSearch({
           <form className="hero-search" onSubmit={handleSubmit} role="search">
             <label className="hero-search-field hero-location-field">
               <i
-                className="bi bi-geo-alt-fill search-field-icon"
+                className="ri-map-pin-fill search-field-icon"
                 aria-hidden="true"
               />
               <span>
@@ -50,7 +50,7 @@ export default function HeroSearch({
             </label>
             <label className="hero-search-field">
               <i
-                className="bi bi-calendar-event search-field-icon"
+                className="ri-calendar-line search-field-icon"
                 aria-hidden="true"
               />
               <span>
@@ -65,7 +65,7 @@ export default function HeroSearch({
             </label>
             <label className="hero-search-field">
               <i
-                className="bi bi-people-fill search-field-icon"
+                className="ri-team-line search-field-icon"
                 aria-hidden="true"
               />
               <span>
@@ -86,7 +86,7 @@ export default function HeroSearch({
             </label>
             <label className="hero-search-field event-type-field">
               <i
-                className="bi bi-grid-fill search-field-icon"
+                className="ri-layout-grid-fill search-field-icon"
                 aria-hidden="true"
               />
               <span>
@@ -111,7 +111,7 @@ export default function HeroSearch({
               aria-label="Search venues"
               title="Search venues"
             >
-              <i className="bi bi-search mt-2" aria-hidden="true" />
+              <i className="ri-search-line mt-2" aria-hidden="true" />
             </button>
           </form>
           <datalist id="venue-locations">
@@ -129,7 +129,7 @@ export default function HeroSearch({
                 }}
                 key={location}
               >
-                <i className="bi bi-geo-alt" aria-hidden="true" /> {location}
+                <i className="ri-map-pin-line" aria-hidden="true" /> {location}
               </button>
             ))}
           </div>

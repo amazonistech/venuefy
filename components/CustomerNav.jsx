@@ -16,6 +16,7 @@ export default function CustomerNav() {
       className="login-btn"
       href={`/login?next=${encodeURIComponent(path)}`}
     >
+      <i className="ri-user-3-line" aria-hidden="true" />
       Login
     </Link>
   );

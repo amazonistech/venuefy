@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
+import ServiceCard from "./ServiceCard";
 import VenueCard from "./VenueCard";
 import { toggleSaved, useSaved } from "./useSaved";
 
@@ -22,7 +23,11 @@ export default function SavedPage({ kind }) {
         <div className="venue-grid">
           {cards.map((card) => (
             <div key={card.id}>
-              <VenueCard venue={card} />
+              {card.kind === "service" ? (
+                <ServiceCard service={card} />
+              ) : (
+                <VenueCard venue={card} />
+              )}
               {kind === "compare" && (
                 <button
                   type="button"

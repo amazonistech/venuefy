@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -7,44 +6,72 @@ import SearchBar from "./SearchBar";
 import ServiceCard from "./ServiceCard";
 import usePublicData from "./usePublicData";
 import { hrefWith } from "../lib/publicApi";
-import { mapServiceCard } from "../lib/venueMapper";
-
+import { getImageUrl, mapServiceCard } from "../lib/venueMapper";
+const order = [
+  [/photo/i, "Photography", "camera-line"],
+  [/decor/i, "Decor", "flower-line"],
+  [/cater/i, "Catering", "restaurant-line"],
+  [/makeup|styling/i, "Makeup", "brush-line"],
+  [/mehndi/i, "Mehndi", "hand-heart-line"],
+  [/entertain|dj|music/i, "Entertainment", "music-2-line"],
+  [/plann|coordina/i, "Planning & Coordination", "calendar-check-line"],
+];
+function presentation(c) {
+  const x = order.find(([re]) => re.test(c.name));
+  return {
+    label: c.displayName || x?.[1] || c.name,
+    icon:
+      String(c.icon || c.iconTag || "").match(
+        /(?:^|\s)(?:ri-)?([a-z0-9-]+-(?:line|fill))(?:$|\s)/,
+      )?.[1] ||
+      x?.[2] ||
+      "sparkling-line",
+    sort: c.displayOrder ?? (x ? order.indexOf(x) : 99),
+  };
+}
 function CategoryRow({ category }) {
-  const path = hrefWith("/services/list", { category: category._id });
-  const resource = usePublicData(
+  const data = usePublicData(
     hrefWith("/services/public", { category: category._id, limit: 6 }),
   );
-  const services = (resource.data?.services || []).map(mapServiceCard);
-  if (!services.length && !resource.loading && !resource.error) return null;
+  const cards = (data.data?.services || []).map(mapServiceCard);
   return (
     <section className="service-row">
       <div className="section-title-row">
         <div>
-          <h2>{category.name}</h2>
-          <p>Find professionals for your event</p>
+          <h2>{presentation(category).label}</h2>
+          <p>
+            {category.subtitle ||
+              "Capture your most precious moment with top photography"}
+          </p>
         </div>
-        <Link href={path}>
-          View all <i className="bi bi-arrow-right" />
+        <Link href={hrefWith("/services/list", { category: category._id })}>
+          View all <i className="ri-arrow-right-long-line" />
         </Link>
       </div>
-      {resource.loading && <p role="status">Loading {category.name}…</p>}
-      {resource.error && (
-        <p role="alert">
-          Could not load this category. <Link href={path}>Browse category</Link>
-        </p>
-      )}
+      {data.loading && <p role="status">Loading services…</p>}
+      {data.error && <p role="alert">Could not load this category.</p>}
       <div className="service-preview-grid">
-        {services.map((service) => (
+        {cards.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}
       </div>
+      {!data.loading && !data.error && !cards.length && (
+        <p className="category-empty">
+          Listings in this category are coming soon.
+        </p>
+      )}
     </section>
   );
 }
-
 export default function ServicesHome() {
   const data = usePublicData("/service-categories/public?limit=100");
-  const choices = data.data?.categories || data.data?.serviceCategories || [];
+  const choices = [
+    ...(data.data?.categories || data.data?.serviceCategories || []),
+  ].sort(
+    (a, b) =>
+      (a.sortOrder || 0) - (b.sortOrder || 0) ||
+      presentation(a).sort - presentation(b).sort,
+  );
   return (
     <>
       <Header />
@@ -53,40 +80,53 @@ export default function ServicesHome() {
       </div>
       <section className="service-banner">
         <div className="container">
-          <span className="vf-kicker">For memorable occasions</span>
-          <h1>Event services near you</h1>
+          <span className="vf-kicker">
+            Trust expert. Unforgettable moments.
+          </span>
+          <h1>Services in Noida District</h1>
           <p>
-            Find photography, décor, catering and more for your celebration.
+            Discovery and book the best wedding &amp; event services, all in one
+            place.
           </p>
-          <Link className="vf-button" href="/services/list">
-            Browse all services
-          </Link>
         </div>
       </section>
-      <main className="container home-sections">
+      <main className="container home-sections services-home">
         <div className="type-chips">
-          {choices.map((item) => (
+          <Link className="outline-chip" href="/services/list#catalog-filters">
+            <i className="ri-equalizer-line" /> Filter
+          </Link>
+          {choices.map((c) => (
             <Link
               className="outline-chip"
-              key={item._id}
-              href={hrefWith("/services/list", { category: item._id })}
+              key={c._id}
+              href={hrefWith("/services/list", { category: c._id })}
             >
-              <i className="bi bi-stars" /> {item.name}
+              {c.iconImage ? (
+                <img
+                  className="service-category-icon"
+                  src={getImageUrl(c.iconImage)}
+                  alt=""
+                />
+              ) : (
+                <i className={`ri-${presentation(c).icon}`} />
+              )}
+              {presentation(c).label}
             </Link>
           ))}
+          <Link
+            className="instant-booking"
+            href="/contact-us?subject=Service%20Booking"
+          >
+            <i className="ri-flashlight-fill" /> Instant Booking
+          </Link>
         </div>
         {data.loading && <p role="status">Loading services…</p>}
         {data.error && <p role="alert">{data.error.message}</p>}
-        {!data.loading && !data.error && !choices.length && (
-          <p className="empty-state">
-            No service categories have been published yet.
-          </p>
-        )}
-        {choices.slice(0, 8).map((category) => (
+        {choices.map((category) => (
           <CategoryRow key={category._id} category={category} />
         ))}
-        <Link className="vf-button outline" href="/services/list">
-          Explore more services <i className="bi bi-arrow-right" />
+        <Link className="explore-more-services" href="/services/list">
+          EXPLORE MORE SERVICES <i className="ri-arrow-down-s-line" />
         </Link>
       </main>
       <Footer />

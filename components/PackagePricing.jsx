@@ -70,6 +70,18 @@ export function QuoteBreakdown({ price, totalLabel = "Estimated total" }) {
           <strong>{totalLabel}</strong>
           <strong>{paise(price.totalPaise)}</strong>
         </li>
+        {price.estimatedAdvancePaise != null && (
+          <li>
+            <span>Estimated booking amount</span>
+            <strong>{paise(price.estimatedAdvancePaise)}</strong>
+          </li>
+        )}
+        {price.remainingAmountPaise != null && (
+          <li>
+            <span>Remaining amount</span>
+            <strong>{paise(price.remainingAmountPaise)}</strong>
+          </li>
+        )}
       </ul>
     </section>
   );

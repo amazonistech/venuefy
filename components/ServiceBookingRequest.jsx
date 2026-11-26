@@ -1,5 +1,6 @@
 "use client";
 
+import { addPlanItem } from "./eventPlan";
 import { useState } from "react";
 import Link from "next/link";
 import Header from "./Header";
@@ -11,7 +12,11 @@ import { asIndiaInput } from "../lib/bookingDisplay";
 import { hrefWith, money } from "../lib/publicApi";
 import { getImageUrl } from "../lib/venueMapper";
 
-export default function ServiceBookingRequest({ id }) {
+export default function ServiceBookingRequest({
+  id,
+  initialDate,
+  initialGuests,
+}) {
   const path = "/services/" + encodeURIComponent(id);
   const resource = usePublicData("/services/public/" + encodeURIComponent(id));
   const customer = useCustomer();
@@ -31,11 +36,23 @@ export default function ServiceBookingRequest({ id }) {
       const startAt = fields.get("startAt") + "+05:30";
       if (!(new Date(startAt) > new Date()))
         throw new Error("Choose a future event date and time.");
+      const guestText = fields.get("guests");
       const body = {
         startAt,
+        ...(guestText ? { guests: Number(guestText) } : {}),
         location: fields.get("location").trim(),
         notes: fields.get("notes").trim(),
       };
+      if (event.nativeEvent.submitter?.value === "event-plan") {
+        addPlanItem({
+          ...body,
+          kind: "service",
+          service: id,
+          name: service.name,
+        });
+        window.location.assign("/plan-event");
+        return;
+      }
       const storageKey =
         "venuefy:service-request:" + (customer.id || customer._id) + ":" + id;
       const payload = JSON.stringify(body);
@@ -119,8 +136,24 @@ export default function ServiceBookingRequest({ id }) {
                       <input
                         type="datetime-local"
                         name="startAt"
+                        defaultValue={
+                          /^\d{4}-\d{2}-\d{2}$/.test(initialDate || "")
+                            ? initialDate + "T10:00"
+                            : ""
+                        }
                         min={minimum}
                         required
+                      />
+                    </label>
+                    <label>
+                      Guests
+                      <input
+                        type="number"
+                        name="guests"
+                        min="1"
+                        max="1000000"
+                        placeholder="Add guests"
+                        defaultValue={initialGuests}
                       />
                     </label>
                     <label>
@@ -148,6 +181,14 @@ export default function ServiceBookingRequest({ id }) {
                     )}
                     <button className="vf-button" disabled={busy}>
                       {busy ? "Sending…" : "Send booking request"}
+                    </button>
+                    <button
+                      className="vf-button outline"
+                      name="mode"
+                      value="event-plan"
+                      disabled={busy}
+                    >
+                      Add to multi-item event plan
                     </button>
                   </form>
                 )}

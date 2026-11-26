@@ -14,7 +14,7 @@ export default function SearchBar({
       key={JSON.stringify(filters)}
     >
       <label>
-        <i className="bi bi-geo-alt" aria-hidden="true" />
+        <i className="ri-map-pin-line" aria-hidden="true" />
         <span>
           Where
           <input
@@ -27,12 +27,12 @@ export default function SearchBar({
           />
         </span>
       </label>
-      {!service && (
+      {
         <>
           <label>
-            <i className="bi bi-calendar-event" aria-hidden="true" />
+            <i className="ri-calendar-line" aria-hidden="true" />
             <span>
-              Event date
+              Event Date
               <input
                 name="date"
                 type="date"
@@ -41,7 +41,7 @@ export default function SearchBar({
             </span>
           </label>
           <label>
-            <i className="bi bi-people" aria-hidden="true" />
+            <i className="ri-team-line" aria-hidden="true" />
             <span>
               Guests
               <input
@@ -50,34 +50,36 @@ export default function SearchBar({
                 min="1"
                 max="1000000"
                 defaultValue={filters.guests || ""}
-                placeholder="Add guests"
+                placeholder="Add Guests"
               />
             </span>
           </label>
-          <label>
-            <i className="bi bi-list" aria-hidden="true" />
-            <span>
-              Event type
-              <select name="eventType" defaultValue={filters.eventType || ""}>
-                <option value="">Any event</option>
-                {Object.entries(eventTypes).map(([key, value]) => (
-                  <option key={key} value={key}>
-                    {value}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
-          {filters.category && (
+          {!service && (
+            <label>
+              <i className="ri-list-indefinite" aria-hidden="true" />
+              <span>
+                Event Type
+                <select name="eventType" defaultValue={filters.eventType || ""}>
+                  <option value="">Any event</option>
+                  {Object.entries(eventTypes).map(([key, value]) => (
+                    <option key={key} value={key}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </label>
+          )}
+          {!service && filters.category && (
             <input type="hidden" name="category" value={filters.category} />
           )}
         </>
-      )}
+      }
       {service && (
         <label>
-          <i className="bi bi-grid" aria-hidden="true" />
+          <i className="ri-list-indefinite" aria-hidden="true" />
           <span>
-            Type of service
+            Type of Service
             <select name="category" defaultValue={filters.category || ""}>
               <option value="">All services</option>
               {categories.map((item) => (
@@ -89,11 +91,14 @@ export default function SearchBar({
           </span>
         </label>
       )}
+      {service && filters.venue && (
+        <input type="hidden" name="venue" value={filters.venue} />
+      )}
       <button
         type="submit"
         aria-label={service ? "Search services" : "Search venues"}
       >
-        <i className="bi bi-search" aria-hidden="true" />
+        <i className="ri-search-line" aria-hidden="true" />
       </button>
     </form>
   );

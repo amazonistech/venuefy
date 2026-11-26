@@ -8,7 +8,7 @@ export default function BookingCard({ price = 0 }) {
       <p>Final pricing may vary based on menu, decor, taxes, and inclusions.</p>
       <div className="booking-tabs">
         <button type="button">
-          Book Event　 <i className="bi bi-calendar-event"></i>
+          Book Event　 <i className="ri-calendar-line"></i>
         </button>
         <button type="button">Schedule a Visit</button>
       </div>
@@ -17,20 +17,20 @@ export default function BookingCard({ price = 0 }) {
           Event Date
           <small>
             Select date
-            <i className="bi bi-calendar-event"></i>
+            <i className="ri-calendar-line"></i>
           </small>
         </div>
         <div>
           Guest
           <small>
             Select Guest
-            <i className="ms-2 bi bi-people"></i>
+            <i className="ms-2 ri-team-line"></i>
           </small>
         </div>
       </div>
       <div className="booking-details">
         <b>
-          <i className="bi bi-tag"></i> Venue Pricing
+          <i className="ri-price-tag-3-line"></i> Venue Pricing
         </b>
         <small>
           Starting Price{" "}
@@ -42,10 +42,10 @@ export default function BookingCard({ price = 0 }) {
       </div>
       <button className="pay-btn" type="button">
         Pay Advance & Confirm Booking
-        <i className="bi bi-arrow-right"></i>
+        <i className="ri-arrow-right-long-line"></i>
       </button>
       <small className="booking-note">
-        <i className="bi bi-stopwatch me-2"></i>
+        <i className="ri-timer-line me-2"></i>
         Your Date Will Be Tentatively Held For 24 Hours
       </small>
     </div>

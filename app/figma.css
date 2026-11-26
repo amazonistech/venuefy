@@ -1,0 +1,913 @@
+/* Measured from the supplied 01 Landing Page (1280px) and shared page frames.
+   Client PDFs override sample text, badges and card grids where explicitly requested. */
+:root {
+  --navy: #0b224a;
+  --deep: #0c2b56;
+  --blue: #183f71;
+  --gold: #d4ad30;
+  --ink: #222222;
+  --muted: #717171;
+  --line: #e5e7eb;
+}
+.site-header .container,
+.home-sections.container,
+.vf-footer > .container,
+.venue-detail.container,
+.services-home.container,
+.service-finder.container {
+  max-width: 1156px;
+}
+.site-header {
+  font-family: Poppins, sans-serif;
+}
+.header-inner {
+  min-height: 94px;
+  gap: 20px;
+}
+.brand {
+  flex-shrink: 0;
+}
+.brand img {
+  width: 185px;
+  max-height: 40px;
+  object-fit: contain;
+}
+.brand img[src$=".svg"] {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+.top-nav {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 4px 4px 20px;
+  gap: 18px;
+}
+.top-nav .partner-nav {
+  font:
+    500 12px/18px "Manrope Variable",
+    sans-serif;
+  color: #d4ad30;
+  padding: 10px 12px;
+  gap: 8px;
+}
+.top-nav small {
+  font:
+    500 10px/14px Poppins,
+    sans-serif;
+  background: #eda835;
+  color: #183f71;
+}
+.header-actions {
+  font:
+    500 14px/20px Poppins,
+    sans-serif;
+  gap: 16px;
+}
+.header-actions > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-actions > a > i {
+  font-size: 24px;
+  line-height: 1;
+}
+.header-actions > a > img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+.header-actions .login-btn {
+  font:
+    500 14px/20px Poppins,
+    sans-serif;
+  padding: 12px 18px;
+  color: #d4ad30 !important;
+  gap: 6px;
+}
+.header-actions .login-btn i {
+  font-size: 20px;
+}
+.site-header a,
+.footer a,
+.section-title-row > a {
+  text-decoration: none;
+}
+.home-header {
+  background: transparent;
+}
+.site-header .top-nav {
+  box-shadow: inset 0 0 0 2px #ffffff17;
+  backdrop-filter: blur(14px);
+}
+.hero-content h1 {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-weight: 700;
+  font-size: 49px;
+  line-height: 55px;
+  letter-spacing: -0.01em;
+}
+.hero-content h1 em {
+  color: #ffc400;
+}
+.hero-content > p {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 17.5px;
+  line-height: 25px;
+  font-weight: 500;
+}
+.finder {
+  font-family: Roboto, sans-serif;
+  min-height: 69px;
+  width: min(100%, 790px);
+  border-radius: 40px;
+}
+.finder label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.finder label > i {
+  font-size: 21px;
+  line-height: 24px;
+}
+.finder input,
+.finder select {
+  font:
+    400 14px/18px Roboto,
+    sans-serif;
+  color: #222;
+}
+.finder input::placeholder {
+  color: #717171;
+}
+.finder button {
+  width: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.finder button i {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+.hero-cities a,
+.city-picker-toggle {
+  font-family: Poppins, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+.home-sections {
+  gap: 34px;
+  padding-block: 38px;
+}
+.home-sections h2 {
+  color: #183f71;
+  font:
+    700 20px/27px "Manrope Variable",
+    Manrope,
+    sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+.home-sections > section:first-child > h2 {
+  font-family: Poppins, sans-serif;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.section-title-row {
+  margin-bottom: 10px;
+  align-items: flex-end;
+}
+.section-title-row p {
+  font:
+    500 15px/25px "Manrope Variable",
+    sans-serif;
+  color: #8b8b8b;
+  margin: 0;
+}
+.section-title-row > a {
+  font:
+    600 14px/20px "Manrope Variable",
+    sans-serif;
+  white-space: nowrap;
+}
+.section-title-row > a i {
+  font-size: 20px;
+  vertical-align: middle;
+}
+.outline-chip {
+  font:
+    500 10px/14px Poppins,
+    sans-serif;
+  min-height: 40px;
+  padding: 8px 12px;
+  gap: 6px;
+  border: 1px solid #e5e7eb;
+}
+.outline-chip > i {
+  font-size: 18px;
+  line-height: 20px;
+}
+.outline-chip .ri-plane-fill {
+  font-size: 24px;
+}
+.outline-chip .ri-briefcase-line {
+  font-size: 14px;
+}
+.instant-booking {
+  font:
+    700 11px/15px Poppins,
+    sans-serif;
+  background: #ffebcd;
+  padding: 11px 18px;
+}
+.instant-booking i {
+  font-size: 24px;
+  line-height: 19px;
+  color: #eda835;
+}
+.venue-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 15px;
+  box-shadow: none;
+}
+.venue-card .card-title {
+  gap: 5px;
+  align-items: flex-start;
+}
+.venue-card .card-title strong {
+  font:
+    700 15px/20px "Manrope Variable",
+    sans-serif;
+  color: #183f71;
+}
+.venue-card .card-title > span {
+  font:
+    700 11px/20px "Manrope Variable",
+    sans-serif;
+}
+.venue-card .card-location {
+  font:
+    500 10px/16px "Manrope Variable",
+    sans-serif;
+  color: #717171;
+}
+.venue-card .card-location i,
+.venue-card .card-guests i {
+  font-size: 15px;
+  line-height: 18px;
+}
+.venue-card .card-guests {
+  font:
+    600 15px/22px "Manrope Variable",
+    sans-serif;
+  color: #494b4b;
+}
+.venue-card .card-price {
+  color: #a33333;
+  font:
+    700 15px/22px "Manrope Variable",
+    sans-serif;
+}
+.venue-card .card-price small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #183f71;
+}
+.favorite {
+  font-size: 20px;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.city-grid {
+  gap: 12px;
+}
+.city-card {
+  height: 276px;
+  border-radius: 12px;
+}
+.city-card-content {
+  padding: 16px 18px;
+}
+.city-card-content strong {
+  font:
+    600 15px/25px Poppins,
+    sans-serif;
+}
+.city-card-content small {
+  font:
+    500 12px/25px Poppins,
+    sans-serif;
+}
+.city-card-content i {
+  color: #d4ad30;
+  font-size: 20px;
+  vertical-align: middle;
+}
+.services-home h2 {
+  font:
+    600 17px/27px Poppins,
+    sans-serif;
+}
+.services-home .section-title-row p {
+  font:
+    400 13px/20px Poppins,
+    sans-serif;
+}
+.service-banner h1 {
+  font:
+    600 45px/1.25 Poppins,
+    sans-serif;
+  color: #183f71;
+  letter-spacing: 0;
+}
+.service-banner .vf-kicker {
+  font:
+    500 20px/1.35 Poppins,
+    sans-serif;
+  color: #adaba8;
+}
+.service-banner p {
+  font:
+    400 15px/25px Poppins,
+    sans-serif;
+}
+.service-card-body {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+}
+.service-preview-grid .service-card-body h3 {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+}
+.service-preview-grid .service-card-body p {
+  font-size: 10px;
+  line-height: 16px;
+  color: #717171;
+}
+.service-preview-grid .service-card-body strong {
+  font-size: 12px;
+  line-height: 18px;
+  color: #183f71;
+}
+.service-preview-grid .service-card-image {
+  border-radius: 10px;
+}
+.explore-services {
+  font:
+    600 17px/24px Poppins,
+    sans-serif;
+}
+.venue-detail {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+}
+.venue-detail-layout {
+  grid-template-columns: minmax(0, 730fr) minmax(0, 389fr);
+  gap: 20px;
+}
+.venue-detail-head h1 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.venue-detail-layout h2 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #0b224a;
+  letter-spacing: 0;
+}
+.venue-detail-layout .booking-trust {
+  background: #d9f4eb !important;
+  border-color: #00b67a !important;
+}
+.booking-trust h2 {
+  font-size: 20px;
+  line-height: 27px;
+  font-weight: 800;
+}
+.booking-trust li {
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #0b224a;
+}
+.booking-trust li > i {
+  font-size: 20px;
+  color: #00b67a;
+}
+.venue-facts i {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+.venue-amenities-grid i,
+.highlight-grid i {
+  font-size: 24px;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  background: #f5f5f5;
+}
+.venue-amenities-grid {
+  font-size: 11px;
+  line-height: 16px;
+}
+.venue-policies h2 {
+  font-size: 16px;
+}
+.vf-footer {
+  background: #0c2b56;
+  color: #fff;
+  font:
+    400 14px/18px "Manrope Variable",
+    Manrope,
+    sans-serif;
+  padding: 24px 0 18px;
+}
+.vf-footer h2 {
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 0 24px;
+}
+.vf-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+.footer-explore {
+  padding: 0 12px 24px;
+}
+.footer-top-links {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+  border-color: #d4ad30;
+  overflow-x: auto;
+}
+.footer-top-links > a {
+  font-size: 14px;
+  line-height: 18px;
+  color: #c4c4c4;
+  white-space: nowrap;
+}
+.footer-top-links > a:first-child {
+  color: #fff;
+  position: relative;
+}
+.footer-top-links > a:first-child:after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 52px;
+  border-bottom: 3px solid #eda835;
+}
+.footer-city-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px 10px;
+}
+.footer-city-grid > a {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.footer-city-grid small {
+  display: block;
+  color: #c4c4c4;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.footer-show-more {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.footer-show-more i {
+  color: #d4ad30;
+  font-size: 20px;
+}
+.footer-links {
+  grid-template-columns: 1.1fr 0.95fr 1.05fr 0.95fr;
+  gap: 50px;
+  border-top: 1px solid #d4ad30;
+  padding-top: 28px;
+  padding-bottom: 25px;
+}
+.footer-col h3 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.footer-col h3:after {
+  width: 30px;
+  border-color: #eda835;
+  margin-top: 12px;
+}
+.footer-col > a {
+  font-size: 14px;
+  line-height: 18px;
+  margin-bottom: 10px;
+}
+.footer-col .free-pill {
+  display: inline-block;
+  background: #eda835;
+  color: #183f71;
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 7px;
+  vertical-align: middle;
+}
+.footer-col i {
+  color: #d4ad30;
+  font-size: 16px;
+}
+.footer-brand > p {
+  font-size: 12px;
+  line-height: 18px;
+  max-width: 218px;
+  margin: 10px 0 4px;
+}
+.footer-brand > a > img {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+.footer-brand > .follow-label {
+  display: block;
+  font-size: 10px;
+  line-height: 20px;
+}
+.footer-brand .socials {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.footer-brand .socials i {
+  font-size: 16px;
+  line-height: 20px;
+  color: #d4ad30;
+}
+.footer-brand > a[href^="mailto:"] {
+  font-size: 12px;
+}
+.footer-brand > .app-coming {
+  font-size: 9.5px;
+  line-height: 18px;
+  display: block;
+  margin-top: 8px;
+  white-space: nowrap;
+}
+.app-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+  margin-top: 4px;
+  align-items: center;
+}
+.app-badges img {
+  width: 102px;
+  height: 32px;
+  object-fit: contain;
+}
+.footer-bottom {
+  border-color: #d4ad30;
+  padding-top: 16px;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  line-height: 18px;
+}
+.footer-language {
+  white-space: nowrap;
+  margin-left: 5px;
+}
+@media (min-width: 992px) {
+  .site-hero {
+    height: 644px;
+    min-height: 644px;
+    display: block;
+  }
+  .site-hero .hero-content {
+    max-width: none;
+    padding: 108px 16px 0;
+  }
+  .site-hero h1 {
+    margin: 0 auto;
+    max-width: 760px;
+    height: 110px;
+  }
+  .site-hero .hero-content > p {
+    margin: 6px auto 0;
+    max-width: 680px;
+  }
+  .site-hero .finder {
+    margin-top: 214px;
+  }
+  .site-hero .hero-cities {
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .site-hero .hero-cities > a,
+  .site-hero .city-picker-toggle {
+    min-height: 44px;
+    padding: 12px 18px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 1199px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .brand img {
+    width: 150px;
+  }
+  .top-nav {
+    gap: 10px;
+    font-size: 12px;
+    padding-left: 12px;
+  }
+  .header-actions {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .top-nav .partner-nav {
+    font-size: 10px;
+    padding: 10px 8px;
+  }
+  .header-actions .login-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .footer-links {
+    gap: 24px;
+  }
+  .footer-city-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-top-links {
+    gap: 22px;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 991px) {
+  .venue-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .service-banner h1 {
+    font-size: 30px;
+  }
+  .service-banner .vf-kicker {
+    font-size: 12px;
+  }
+  .header-inner {
+    min-height: 76px;
+  }
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-bottom {
+    flex-wrap: wrap;
+  }
+  .hero-content h1 {
+    font-size: 40px;
+    line-height: 1.15;
+  }
+}
+@media (max-width: 767px) {
+  .home-header .header-inner {
+    min-height: 74px;
+  }
+  .home-header .brand {
+    max-width: 100%;
+  }
+  .home-header .brand img {
+    max-width: 100%;
+    width: auto;
+  }
+  .home-header .top-nav {
+    font-family: "Manrope Variable", sans-serif;
+    font-size: 12px;
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .home-header .header-actions {
+    gap: 8px;
+  }
+  .home-header .header-actions > a > i {
+    font-size: 18px;
+  }
+  .home-header .header-actions .login-btn {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .home-header .login-btn i {
+    display: none;
+  }
+  .header-actions > a > img {
+    max-width: 17px;
+  }
+  .home-header .partner-menu {
+    display: none;
+  }
+  .site-hero .hero-content {
+    padding-top: 120px;
+  }
+  .site-hero .hero-content h1 {
+    font-size: clamp(27px, 5.5vw, 42px);
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  .site-hero .hero-content > p {
+    font-size: clamp(14px, 3vw, 20px);
+    line-height: 1.55;
+    margin-top: 20px;
+  }
+  .site-hero .finder {
+    margin-top: 32px;
+  }
+  .site-hero .finder button {
+    min-height: 48px;
+    width: 100%;
+  }
+  .finder {
+    border-radius: 22px;
+  }
+  .finder input,
+  .finder select {
+    font-size: 16px;
+  }
+  .finder label {
+    font-family: "Manrope Variable", sans-serif;
+    font-size: 14px;
+  }
+  .finder label > i {
+    color: #183f71;
+    font-size: 22px;
+  }
+  .home-sections {
+    gap: 28px;
+    padding-top: 28px;
+  }
+  .home-sections h2 {
+    font-size: 18px;
+    line-height: 25px;
+  }
+  .section-title-row p {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .section-title-row > a {
+    font-size: 12px;
+  }
+  .section-title-row > a i {
+    font-size: 16px;
+  }
+  .home-sections > section:first-child > h2 {
+    font-size: 18px;
+  }
+  .venue-card .card-guests {
+    font-size: 12px;
+    line-height: 20px;
+  }
+  .venue-card .card-price {
+    font-size: 12px;
+  }
+  .city-card {
+    height: 240px;
+  }
+  .vf-footer {
+    padding-top: 24px;
+  }
+  .vf-footer h2 {
+    font-size: 20px;
+    line-height: 27px;
+  }
+  .footer-explore {
+    padding-inline: 0;
+  }
+  .footer-city-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .footer-links {
+    gap: 28px 16px;
+    padding-top: 24px;
+  }
+  .footer-col h3 {
+    font-size: 15px;
+  }
+  .footer-col > a {
+    font-size: 13px;
+  }
+  .footer-brand > .app-coming {
+    white-space: normal;
+  }
+  .app-badges {
+    flex-wrap: wrap;
+  }
+  .app-badges img {
+    width: 96px;
+    height: 30px;
+  }
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .booking-trust h2 {
+    font-size: 18px;
+  }
+  .booking-trust li {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .home-header .top-nav {
+    padding: 10px 8px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .home-header .header-actions {
+    gap: 6px;
+  }
+  .home-header .header-actions .login-btn {
+    padding: 8px;
+  }
+  .site-hero .hero-content {
+    padding-top: 108px;
+  }
+  .footer-links {
+    gap: 25px 12px;
+  }
+  .footer-col h3 {
+    font-size: 14px;
+  }
+}
+
+/* Scroll only the categories; booking remains visible at the right edge. */
+.venue-type-layout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+.venue-type-scroll.type-chips {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  padding-bottom: 0;
+  touch-action: pan-x pan-y;
+}
+.venue-type-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.venue-type-scroll:active {
+  cursor: grabbing;
+}
+.venue-type-action {
+  flex: 0 0 auto;
+}
+.venue-type-action .instant-booking {
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .venue-type-layout {
+    gap: 8px;
+  }
+  .venue-type-action .instant-booking {
+    padding: 10px;
+    font-size: 10px;
+    gap: 3px;
+  }
+  .venue-type-action .instant-booking i {
+    font-size: 19px;
+  }
+}

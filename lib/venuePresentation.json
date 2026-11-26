@@ -1,0 +1,103 @@
+{
+  "overviewFeatures": [
+    {
+      "label": "Elegant Banquets",
+      "icon": "building-2-line"
+    },
+    {
+      "label": "Beautiful outdoor lawn",
+      "icon": "tree-line"
+    },
+    {
+      "label": "Customisable Decor",
+      "icon": "paint-brush-line"
+    },
+    {
+      "label": "Experienced Team",
+      "icon": "team-line"
+    }
+  ],
+  "venueHighlights": [
+    {
+      "label": "Prime Location",
+      "icon": "map-pin-line"
+    },
+    {
+      "label": "Spacious & Luxurious Event Spaces",
+      "icon": "expand-diagonal-line"
+    },
+    {
+      "label": "Delicious Multi-Cuisine Catering",
+      "icon": "restaurant-2-line"
+    },
+    {
+      "label": "Personalised Event Planning",
+      "icon": "calendar-check-line"
+    }
+  ],
+  "policyOptions": [
+    {
+      "key": "outsideDecorAllowed",
+      "label": "Outside decor allowed?",
+      "icon": "paint-brush-line",
+      "yes": "Outside decor allowed",
+      "no": "Outside decor not allowed"
+    },
+    {
+      "key": "alcoholAllowed",
+      "label": "Alcohol allowed?",
+      "icon": "goblet-line",
+      "yes": "Alcohol allowed",
+      "no": "Alcohol not allowed"
+    },
+    {
+      "key": "alcoholLicenseRequired",
+      "label": "Alcohol license required?",
+      "icon": "file-check-line",
+      "yes": "With license",
+      "no": "License not required"
+    },
+    {
+      "key": "outsideAlcoholAllowed",
+      "label": "Outside alcohol allowed?",
+      "icon": "goblet-line",
+      "yes": "Outside alcohol allowed",
+      "no": "Outside alcohol not permitted"
+    },
+    {
+      "key": "musicAllowed",
+      "label": "Music allowed?",
+      "icon": "music-2-line",
+      "yes": "Music allowed",
+      "no": "Music not allowed"
+    },
+    {
+      "key": "outsideCateringAllowed",
+      "label": "Outside catering allowed?",
+      "icon": "restaurant-2-line",
+      "yes": "Outside catering allowed",
+      "no": "Outside catering not allowed"
+    },
+    {
+      "key": "advanceBookingRecommended",
+      "label": "Advance booking recommended?",
+      "icon": "calendar-check-line",
+      "yes": "Advance booking recommended",
+      "no": "Advance booking not required"
+    }
+  ],
+  "venueSettings": [
+    {
+      "value": "indoor",
+      "label": "Indoor"
+    },
+    {
+      "value": "outdoor",
+      "label": "Outdoor"
+    },
+    {
+      "value": "indoor_outdoor",
+      "label": "Indoor & Outdoor"
+    }
+  ]
+}

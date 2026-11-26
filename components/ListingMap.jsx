@@ -71,7 +71,7 @@ export default function ListingMap({ items }) {
   if (!hasPins || failed)
     return (
       <div className="map-empty">
-        <i className="bi bi-geo-alt" aria-hidden="true" />
+        <i className="ri-map-pin-line" aria-hidden="true" />
         <p>
           {failed
             ? "The map could not load."
@@ -80,10 +80,25 @@ export default function ListingMap({ items }) {
       </div>
     );
   return (
-    <div
-      ref={node}
-      className="catalog-map"
-      aria-label="Map of published locations"
-    />
+    <div className="map-wrap">
+      <div
+        ref={node}
+        className="catalog-map"
+        aria-label="Map of published locations"
+      />
+      <button
+        type="button"
+        className="map-fullscreen"
+        aria-label="Expand map"
+        onClick={() => {
+          const el = node.current.parentElement;
+          if (document.fullscreenElement) document.exitFullscreen();
+          else el.requestFullscreen?.();
+          setTimeout(() => map.current?.invalidateSize(), 150);
+        }}
+      >
+        <i className="ri-fullscreen-line" />
+      </button>
+    </div>
   );
 }

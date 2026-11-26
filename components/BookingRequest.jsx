@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { addPlanItem } from "./eventPlan";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Header from "./Header";
@@ -40,6 +41,56 @@ function RequestForm({
   const [busy, setBusy] = useState(false);
   const [claimed, setClaimed] = useState(false);
   const selected = packages.find((item) => item._id === packageId);
+  const [guestCount, setGuestCount] = useState(() =>
+    String(initialGuests || selected?.minGuests || venue.minGuests || 1),
+  );
+  const [selectedAddOns, setSelectedAddOns] = useState([]),
+    [livePrice, setLivePrice] = useState(null),
+    [estimateError, setEstimateError] = useState("");
+  const estimateKey = JSON.stringify([
+    packageId,
+    Number(guestCount),
+    selectedAddOns,
+  ]);
+  useEffect(() => {
+    const count = Number(guestCount),
+      min = selected?.minGuests ?? venue.minGuests ?? 1,
+      max = selected?.maxGuests ?? venue.maxGuests ?? 1000000;
+    setEstimateError("");
+    if (!selected || !Number.isInteger(count) || count < min || count > max)
+      return;
+    const controller = new AbortController(),
+      timer = setTimeout(
+        () =>
+          publicApi("/bookings/public-estimate", {
+            body: {
+              venue: venue._id,
+              packageId,
+              guests: count,
+              addOns: selectedAddOns,
+            },
+            signal: controller.signal,
+          })
+            .then((data) => {
+              if (!controller.signal.aborted)
+                setLivePrice({ key: estimateKey, data });
+            })
+            .catch((error) => {
+              if (!controller.signal.aborted) setEstimateError(error.message);
+            }),
+        250,
+      );
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [venue._id, estimateKey]);
+  const visiblePrice =
+    price?.packageId === packageId && price?.guests === Number(guestCount)
+      ? { ...(livePrice?.key === estimateKey ? livePrice.data : {}), ...price }
+      : livePrice?.key === estimateKey
+        ? livePrice.data
+        : null;
   const cutoffDays = venue.bookingPolicies?.advanceBookingDays ?? 5;
   const [start, setStart] = useState(initialStart || "");
   const [now] = useState(Date.now);
@@ -130,6 +181,16 @@ function RequestForm({
         notes: fields.get("notes"),
         mode: action || "booking",
       };
+      if (action === "event-plan") {
+        addPlanItem({
+          ...body,
+          kind: "venue",
+          name: venue.venueName,
+          packageName: selected.name,
+        });
+        router.push("/plan-event");
+        return;
+      }
       const storedKey = `venuefy:request:${customer.id || customer._id}:${venue._id}`;
       const payload = JSON.stringify(body);
       const previous = JSON.parse(sessionStorage.getItem(storedKey) || "null");
@@ -208,7 +269,15 @@ function RequestForm({
     <form
       className="vf-form"
       onSubmit={submit}
-      onChange={() => {
+      onChange={(event) => {
+        const fields = new FormData(event.currentTarget);
+        if (event.target.name === "packageId") setSelectedAddOns([]);
+        else
+          setSelectedAddOns(
+            (selected?.addOns || [])
+              .map((x) => ({ id: x._id, quantity: Number(fields.get(x._id)) }))
+              .filter((x) => x.quantity > 0),
+          );
         setPrice(null);
         setStatus({});
       }}
@@ -247,7 +316,8 @@ function RequestForm({
             <input
               name="guests"
               type="number"
-              defaultValue={initialGuests}
+              value={guestCount}
+              onChange={(event) => setGuestCount(event.target.value)}
               min={selected?.minGuests || venue.minGuests || 1}
               max={selected?.maxGuests || venue.maxGuests || 1000000}
               required
@@ -354,7 +424,18 @@ function RequestForm({
         </ul>
       )}
       {status.message && <p role="status">{status.message}</p>}
-      {price?.packageId === packageId && <QuoteBreakdown price={price} />}
+      {estimateError && (
+        <p role="alert" className="vf-error">
+          {estimateError}
+        </p>
+      )}
+      {visiblePrice && <QuoteBreakdown price={visiblePrice} />}
+      {!visiblePrice && !estimateError && (
+        <p role="status">
+          Enter a guest count within the selected package limits to see the
+          amount.
+        </p>
+      )}
       <div className="account-links booking-request-actions">
         <button
           className="vf-button"
@@ -379,6 +460,14 @@ function RequestForm({
           disabled={busy || unavailable}
         >
           Send enquiry
+        </button>
+        <button
+          className="vf-button outline"
+          name="mode"
+          value="event-plan"
+          disabled={busy || unavailable}
+        >
+          Add to multi-item event plan
         </button>
         <button
           className="vf-button outline"

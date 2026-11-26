@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Header from "./Header";
 import SearchBar from "./SearchBar";
+import VenueTypeStrip from "./VenueTypeStrip";
 import VenueSection from "./VenueSection";
 import CitySection from "./CitySection";
 import ServiceSection from "./ServiceSection";
@@ -13,6 +14,7 @@ import { hrefWith } from "../lib/publicApi";
 import { getImageUrl, mapServiceCard, mapVenueCard } from "../lib/venueMapper";
 
 export default function HomePageClient() {
+  const [locationsOpen, setLocationsOpen] = useState(false);
   const [serviceCategory, setServiceCategory] = useState("");
   const services = usePublicData(
     hrefWith("/services/public", { limit: 8, category: serviceCategory }),
@@ -26,12 +28,29 @@ export default function HomePageClient() {
   const cards = (venues.data?.venues || []).map(mapVenueCard);
   const cityCards = (cities.data?.cities || []).map((city) => ({
     name: city.name,
+    city: city.name,
     image: getImageUrl(city.pic),
-    count: "Explore venues",
+    count: `${city.venueCount ?? 0} Venues`,
+    venueCount: city.venueCount,
     href: hrefWith("/venues", { city: city.name }),
   }));
-  const types =
-    categories.data?.categories || categories.data?.venueCategories || [];
+  const types = [
+    ...(categories.data?.categories || categories.data?.venueCategories || []),
+  ].sort((a, b) => {
+    const order = [
+      /destination/i,
+      /banq|benq/i,
+      /farm/i,
+      /hotel/i,
+      /resort/i,
+      /lawn/i,
+    ];
+    const index = (x) => {
+      const i = order.findIndex((re) => re.test(x.name));
+      return i < 0 ? 99 : i;
+    };
+    return (a.sortOrder || 0) - (b.sortOrder || 0) || index(a) - index(b);
+  });
   const destination = types.filter((item) =>
     /destination|resort|palace|farmhouse|outdoor|beach|mountain/i.test(
       item.name,
@@ -41,12 +60,12 @@ export default function HomePageClient() {
   const destinationVenues = cards.filter((item) =>
     destinationNames.has(item.category),
   );
-  const premium = cards
-    .filter((item) => item.rawPrice != null)
-    .sort((a, b) => b.rawPrice - a.rawPrice);
+  const premium = cards.filter((item) => item.premium);
   const firstCity = cityCards[0]?.name;
   const popular = usePublicData(
-    firstCity ? hrefWith("/venue/public", { city: firstCity, limit: 5 }) : null,
+    firstCity
+      ? hrefWith("/venue/public", { city: firstCity, limit: 24 })
+      : null,
   );
   const popularCards = (popular.data?.venues || []).map(mapVenueCard);
   return (
@@ -56,8 +75,8 @@ export default function HomePageClient() {
         <section className="site-hero">
           <div className="container hero-content">
             <h1>
-              Find the perfect venue
-              <br /> for your <em>celebration</em>
+              Find the perfect
+              <br /> venue for your <em>celebration</em>
             </h1>
             <p>
               Discover venues for weddings, parties, corporate events and more.
@@ -69,19 +88,52 @@ export default function HomePageClient() {
                   {name}
                 </Link>
               ))}
-              <Link href="/venues">
-                All locations{" "}
-                <i className="bi bi-chevron-right" aria-hidden="true" />
-              </Link>
+              <div
+                className="city-picker"
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") setLocationsOpen(false);
+                }}
+              >
+                <button
+                  type="button"
+                  className="city-picker-toggle"
+                  aria-expanded={locationsOpen}
+                  onClick={() => setLocationsOpen(!locationsOpen)}
+                >
+                  All locations <i className="ri-arrow-down-s-line" />
+                </button>
+                {locationsOpen && (
+                  <nav className="all-city-options" aria-label="All locations">
+                    {cityCards.map((c) => (
+                      <Link key={c.name} href={c.href}>
+                        {c.name}
+                      </Link>
+                    ))}
+                    <Link href="/venues">Browse all locations</Link>
+                  </nav>
+                )}
+              </div>
             </div>
           </div>
         </section>
         <div className="container home-sections">
           <section>
-            <h2>Explore by venue type</h2>
-            <div className="type-chips">
-              <Link className="outline-chip active-chip" href="/venues">
-                <i className="bi bi-sliders" /> All venues
+            <h2>Explore by Venue type</h2>
+            <VenueTypeStrip
+              action={
+                <Link
+                  className="instant-booking"
+                  href="/contact-us?subject=Instant%20Booking"
+                >
+                  <i className="ri-flashlight-fill" /> Instant Booking
+                </Link>
+              }
+            >
+              <Link
+                className="outline-chip active-chip"
+                href="/venues#catalog-filters"
+              >
+                <i className="ri-equalizer-line" /> Filter
               </Link>
               {types.map((item) => (
                 <Link
@@ -89,10 +141,29 @@ export default function HomePageClient() {
                   key={item._id}
                   href={hrefWith("/venues", { category: item._id })}
                 >
-                  <i className="bi bi-buildings" /> {item.name}
+                  <i
+                    className={
+                      item.icon && /^ri-[a-z0-9-]+$/.test(item.icon)
+                        ? item.icon
+                        : /destination/i.test(item.name)
+                          ? "ri-plane-fill"
+                          : /banq|benq/i.test(item.name)
+                            ? "ri-bank-line"
+                            : /farm/i.test(item.name)
+                              ? "ri-tree-line"
+                              : /resort/i.test(item.name)
+                                ? "ri-tree-fill"
+                                : /lawn/i.test(item.name)
+                                  ? "ri-leaf-line"
+                                  : /corporate/i.test(item.name)
+                                    ? "ri-briefcase-line"
+                                    : "ri-building-line"
+                    }
+                  />{" "}
+                  {item.name}
                 </Link>
               ))}
-            </div>
+            </VenueTypeStrip>
           </section>
           {venues.loading && (
             <p role="status" className="api-status">
@@ -108,58 +179,70 @@ export default function HomePageClient() {
             </p>
           )}
           <VenueSection
-            title="Discover venues"
-            subtitle="Find a setting for your next celebration"
-            venues={cards.slice(0, 5)}
+            title="Top Location Near You"
+            subtitle="Handpicked Venue in your city"
+            venues={cards.slice(0, 24)}
             viewAllHref="/venues"
           />
           <VenueSection
-            title="Destination weddings in India"
-            subtitle="Find a setting for your wedding away from home"
-            venues={destinationVenues.slice(0, 5)}
+            title="Destination Wedding in India"
+            subtitle="From Royal Palace to serene beaches"
+            venues={destinationVenues.slice(0, 24)}
             viewAllHref="/venues?eventType=wedding"
           />
           <VenueSection
-            title="Explore premium venues"
-            subtitle="Browse higher-priced venues from current listings"
-            venues={premium.slice(0, 5)}
+            title="Premium Venue"
+            subtitle="Your most important special moment"
+            venues={premium.slice(0, 24)}
             viewAllHref="/venues"
           />
-          {cards.some((item) => item.rating) && (
-            <VenueSection
-              title="Top rated venues"
-              subtitle="Based on published guest reviews"
-              venues={cards
-                .filter((item) => item.rating)
-                .sort((a, b) => b.rating - a.rating)
-                .slice(0, 5)}
-              viewAllHref="/venues"
-            />
-          )}
           {firstCity && (
             <VenueSection
-              title={`Explore venues in ${firstCity}`}
-              subtitle="Discover spaces in this city"
+              title="Popular in Your City"
+              subtitle="Handpicked Venue in your city"
               venues={popularCards}
               viewAllHref={hrefWith("/venues", { city: firstCity })}
             />
           )}
           <CitySection
-            title="Explore by city"
-            subtitle="Discover venues across India"
+            title="Explore City"
+            subtitle="Discovery Venue across India"
             cards={cityCards.slice(0, 5)}
           />
           <CitySection
-            title="Destination weddings"
+            title="Destination Wedding"
             subtitle="Explore venues by the setting you love"
-            cards={destination
-              .slice(0, 5)
-              .map((item) => ({
-                name: item.name,
-                count: "Explore venues",
-                image: getImageUrl(item.image),
-                href: hrefWith("/venues", { category: item._id }),
-              }))}
+            cards={[
+              "Mountain Weddings",
+              "Beach Weddings",
+              "Palace Weddings",
+              "Island Weddings",
+              "Forest & Nature",
+            ].map((name) => {
+              const category = types.find((x) =>
+                x.name.toLowerCase().includes(name.split(" ")[0].toLowerCase()),
+              );
+              return {
+                name,
+                count: "Explore",
+                image:
+                  "/images/figma/" +
+                  {
+                    "Mountain Weddings": "mountain",
+                    "Beach Weddings": "beach",
+                    "Palace Weddings": "palace",
+                    "Island Weddings": "island",
+                    "Forest & Nature": "forest",
+                  }[name] +
+                  ".png",
+                href: hrefWith(
+                  "/venues",
+                  category
+                    ? { category: category._id }
+                    : { search: name.replace(" Weddings", "") },
+                ),
+              };
+            })}
           />
           <ServiceSection
             services={(services.data?.services || []).map(mapServiceCard)}
@@ -179,7 +262,7 @@ export default function HomePageClient() {
               A setting worthy of your story
             </h2>
             <Link className="vf-button" href="/venues?eventType=wedding">
-              Explore wedding venues <i className="bi bi-arrow-right" />
+              Explore wedding venues <i className="ri-arrow-right-long-line" />
             </Link>
           </section>
         </div>

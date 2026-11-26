@@ -87,8 +87,20 @@ function PageResults({ endpoint, kind, filters }) {
 
   const service = kind === "services";
   const cards = useMemo(
-    () => rows.map(service ? mapServiceCard : mapVenueCard),
-    [rows, service],
+    () =>
+      rows.map((row) => {
+        const card = service ? mapServiceCard(row) : mapVenueCard(row);
+        return service
+          ? {
+              ...card,
+              href: hrefWith(card.href, {
+                date: filters.date,
+                guests: filters.guests,
+              }),
+            }
+          : card;
+      }),
+    [rows, service, filters],
   );
   return (
     <>
@@ -165,6 +177,9 @@ export default function CatalogPage({ kind, values }) {
       ? "/service-categories/public?limit=100"
       : "/venue-categories/public?limit=100",
   );
+  const distanceVenues = usePublicData(
+    service ? "/venue/public?limit=100" : null,
+  );
   const choices =
     categories.data?.categories ||
     categories.data?.[service ? "serviceCategories" : "venueCategories"] ||
@@ -189,6 +204,7 @@ export default function CatalogPage({ kind, values }) {
       category,
       minPrice,
       maxPrice,
+      ...(service && { date, guests, venue: values.venue }),
       ...(!service && {
         city,
         eventType,
@@ -243,10 +259,16 @@ export default function CatalogPage({ kind, values }) {
           {service ? <Link href="/services">Services</Link> : "Venues"}{" "}
           {service && "› Browse services"}
         </nav>
-        <form className="catalog-filter" action={path}>
+        <form className="catalog-filter" id="catalog-filters" action={path}>
           {Object.entries(values)
             .filter(
-              ([key, val]) => val && !["minPrice", "maxPrice"].includes(key),
+              ([key, val]) =>
+                val &&
+                ![
+                  "minPrice",
+                  "maxPrice",
+                  ...(service ? ["venue"] : []),
+                ].includes(key),
             )
             .map(([key, val]) => (
               <input key={key} type="hidden" name={key} value={val} />
@@ -271,8 +293,29 @@ export default function CatalogPage({ kind, values }) {
               defaultValue={values.maxPrice}
             />
           </label>
+          {service && (
+            <label>
+              Distance from venue
+              <select
+                key={`${values.venue || ""}-${distanceVenues.loading ? "loading" : "ready"}`}
+                name="venue"
+                defaultValue={values.venue || ""}
+              >
+                <option value="">No venue selected</option>
+                {values.venue &&
+                  !(distanceVenues.data?.venues || []).some(
+                    (v) => v._id === values.venue,
+                  ) && <option value={values.venue}>Selected venue</option>}
+                {(distanceVenues.data?.venues || []).map((v) => (
+                  <option key={v._id} value={v._id}>
+                    {v.venueName} · {v.city}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <button className="vf-button outline" type="submit">
-            <i className="bi bi-sliders" aria-hidden="true" /> Apply filters
+            <i className="ri-equalizer-line" aria-hidden="true" /> Apply filters
           </button>
         </form>
         {values.date && !filters.startAt && !service && (

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getImageUrl } from "../lib/venueMapper";
 import ServiceCard from "./ServiceCard";
 
 export default function ServiceSection({
@@ -9,6 +10,8 @@ export default function ServiceSection({
   loading,
   error,
 }) {
+  const master =
+    categories.find((c) => c._id === selectedCategory) || categories[0];
   return (
     <section className="service-section" id="services">
       <div className="section-title-row">
@@ -18,7 +21,7 @@ export default function ServiceSection({
         </div>
         <Link href="/services">
           Explore services{" "}
-          <i className="bi bi-arrow-right" aria-hidden="true" />
+          <i className="ri-arrow-right-long-line" aria-hidden="true" />
         </Link>
       </div>
       {categories.length > 0 && (
@@ -51,6 +54,27 @@ export default function ServiceSection({
       {error && <p className="api-status error-status">{error}</p>}
       {!loading && !services.length && !error && (
         <div className="empty-state">No active services are available yet.</div>
+      )}
+      {categories.length > 0 && (
+        <Link
+          className="service-master-card"
+          href={
+            selectedCategory
+              ? `/services/list?category=${selectedCategory}`
+              : "/services"
+          }
+          style={{
+            backgroundImage: `linear-gradient(0deg,#071b38cc,transparent),url("${getImageUrl(master?.image) || "/images/figma/service-couple.png"}")`,
+          }}
+        >
+          <strong>
+            {categories.find((c) => c._id === selectedCategory)?.name ||
+              "Wedding Services"}
+          </strong>
+          <span>
+            Explore <i className="ri-arrow-right-long-line" />
+          </span>
+        </Link>
       )}
       {services.length > 0 && (
         <div className="service-grid">

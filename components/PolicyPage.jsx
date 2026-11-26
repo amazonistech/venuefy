@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PublishedPolicy from "./PublishedPolicy";
 import Header from "./Header";
 import Footer from "./Footer";
 import styles from "./PolicyPage.module.css";
@@ -142,47 +143,65 @@ export default function PolicyPage({ title, blocks }) {
             </ol>
           </nav>
 
-          <article className={styles.document}>
-            <section className={styles.cover}>
-              {coverBlocks.map((block, index) => (
-                <PolicyBlock
-                  key={`${block.type}-${index}`}
-                  block={block}
-                  index={index}
-                  cover
-                />
-              ))}
-            </section>
+          <PublishedPolicy
+            slug={title
+              .toLowerCase()
+              .replaceAll(" & ", "-and-")
+              .replaceAll(" ", "-")
+              .replace(
+                "cancellation,-rescheduling-and-refund-policy",
+                "cancellation-refund-policy",
+              )
+              .replace("cookies-policy", "cookie-policy")
+              .replace(
+                "cancellation-and-refund-policy",
+                "cancellation-refund-policy",
+              )}
+          >
+            <article className={styles.document}>
+              <section className={styles.cover}>
+                {coverBlocks.map((block, index) => (
+                  <PolicyBlock
+                    key={`${block.type}-${index}`}
+                    block={block}
+                    index={index}
+                    cover
+                  />
+                ))}
+              </section>
 
-            <div className={styles.policyBody}>
-              {bodyBlocks.map((block, index) => (
-                <PolicyBlock
-                  key={`${block.type}-${index}`}
-                  block={block}
-                  index={index + firstHeadingIndex}
-                />
-              ))}
-            </div>
-
-            <div className={styles.relatedPolicies}>
-              <h2>Related Policies</h2>
-              <div className={styles.relatedLinks}>
-                <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
-                <Link href="/privacy-policy">Privacy Policy</Link>
-                <Link href="/cookie-policy">Cookie Policy</Link>
-                <Link href="/refund-policy">Refund Policy</Link>
-                <Link href="/cancellation-refund-policy">
-                  Cancellation &amp; Refund Policy
-                </Link>
+              <div className={styles.policyBody}>
+                {bodyBlocks.map((block, index) => (
+                  <PolicyBlock
+                    key={`${block.type}-${index}`}
+                    block={block}
+                    index={index + firstHeadingIndex}
+                  />
+                ))}
               </div>
-            </div>
 
-            <p className={styles.documentFootnote}>
-              This page presents the customer-facing policy text. Please contact
-              Venuefy through the official contact details stated in the policy
-              for policy-related queries.
-            </p>
-          </article>
+              <div className={styles.relatedPolicies}>
+                <h2>Related Policies</h2>
+                <div className={styles.relatedLinks}>
+                  <Link href="/terms-and-conditions">
+                    Terms &amp; Conditions
+                  </Link>
+                  <Link href="/privacy-policy">Privacy Policy</Link>
+                  <Link href="/cookie-policy">Cookie Policy</Link>
+                  <Link href="/refund-policy">Refund Policy</Link>
+                  <Link href="/cancellation-refund-policy">
+                    Cancellation &amp; Refund Policy
+                  </Link>
+                </div>
+              </div>
+
+              <p className={styles.documentFootnote}>
+                This page presents the customer-facing policy text. Please
+                contact Venuefy through the official contact details stated in
+                the policy for policy-related queries.
+              </p>
+            </article>
+          </PublishedPolicy>
         </div>
       </main>
       <Footer />

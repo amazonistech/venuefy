@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  displayPolicies,
+  displayIcon,
+  venueFacts,
+} from "../lib/venuePresentation";
 import Header from "./Header";
 import Footer from "./Footer";
 import DetailsGallery from "./DetailsGallery";
@@ -11,7 +16,7 @@ import SearchBar from "./SearchBar";
 import RichText from "./RichText";
 import usePublicData from "./usePublicData";
 import { useSaved, toggleSaved } from "./useSaved";
-import { hrefWith } from "../lib/publicApi";
+import { hrefWith, publicApi } from "../lib/publicApi";
 import { amenityIcon } from "../lib/amenityIcons";
 import {
   asIndiaInput,
@@ -52,10 +57,10 @@ function VenueActions({ venue }) {
         }
         aria-pressed={saved.compare?.some((item) => item.id === venue.id)}
       >
-        <i className="bi bi-layout-split" /> Compare
+        <img src="/images/figma/compare.svg" alt="" /> Compare
       </button>
       <button type="button" onClick={share}>
-        <i className="bi bi-share" /> Share
+        <i className="ri-share-box-line" /> Share
       </button>
       <button
         type="button"
@@ -64,7 +69,7 @@ function VenueActions({ venue }) {
         }
         aria-pressed={saved.shortlist?.some((item) => item.id === venue.id)}
       >
-        <i className="bi bi-heart" /> Save
+        <i className="ri-poker-hearts-line" /> Save
       </button>
       {message && <small role="status">{message}</small>}
     </div>
@@ -74,7 +79,7 @@ function VenueActions({ venue }) {
 const bookingBenefits = [
   "Official Venuefy booking confirmation",
   "WhatsApp confirmation from venue owner",
-  "Booking and payment record saved",
+  "Booking & payment record saved",
   "Secure advance payment",
   "Transparent advance & remaining balance",
   "Verified venue partners",
@@ -106,14 +111,42 @@ function BookingBenefits() {
 function VenueBookingCard({ venue }) {
   const data = venue.record;
   const packages = data.packages || [];
-  const [packageId, setPackage] = useState("");
-  const [guests, setGuests] = useState("");
+  const [packageId, setPackage] = useState(() => packages[0]?._id || "");
+  const [guests, setGuests] = useState(() =>
+    String(packages[0]?.minGuests ?? data.minGuests ?? 1),
+  );
   const [start, setStart] = useState("");
   const [now] = useState(Date.now);
   const selected = packages.find((item) => item._id === packageId);
   const method =
     selected?.pricingMethod || (data.isFixedPrice ? "fixed" : "per_plate");
   const count = Number(guests);
+  const [quote, setQuote] = useState(null);
+  const [quoteError, setQuoteError] = useState("");
+  useEffect(() => {
+    if (!selected || !Number.isInteger(count) || count < 1) return;
+    const controller = new AbortController();
+    setQuoteError("");
+    const timer = setTimeout(() => {
+      publicApi("/bookings/public-estimate", {
+        body: { venue: data._id, packageId: selected._id, guests: count },
+        signal: controller.signal,
+      })
+        .then(setQuote)
+        .catch((error) => {
+          if (!controller.signal.aborted) {
+            setQuote(null);
+            setQuoteError(error.message);
+          }
+        });
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [data._id, selected?._id, count]);
+  const currentQuote =
+    quote?.packageId === packageId && quote?.guests === count ? quote : null;
   const minGuests = selected?.minGuests ?? data.minGuests ?? 1;
   const maxGuests = selected?.maxGuests ?? data.maxGuests ?? 1000000;
   const validGuests =
@@ -189,25 +222,55 @@ function VenueBookingCard({ venue }) {
               details
             </h3>
             <dl>
-              {estimate != null && (
-                <div>
-                  <dt>Estimated package total</dt>
-                  <dd>
-                    <strong>{paise(estimate)}</strong>
-                  </dd>
-                </div>
-              )}
+              <div>
+                <dt>
+                  {method === "fixed" ? "Event price" : "Per plate price"}
+                </dt>
+                <dd>{selected ? packageRate(data, selected) : venue.price}</dd>
+              </div>
+              <div>
+                <dt>Total Booking Value</dt>
+                <dd>
+                  <strong>{estimate != null ? paise(estimate) : "—"}</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>Remaining Amount</dt>
+                <dd>
+                  {currentQuote
+                    ? paise(currentQuote.remainingAmountPaise)
+                    : validGuests
+                      ? "Calculating…"
+                      : "—"}
+                </dd>
+              </div>
+              <div>
+                <dt>Booking Amount</dt>
+                <dd>
+                  {currentQuote
+                    ? paise(currentQuote.estimatedAdvancePaise)
+                    : validGuests
+                      ? "Calculating…"
+                      : "—"}
+                </dd>
+              </div>
             </dl>
+            {quoteError && (
+              <p role="alert" className="vf-error">
+                {quoteError}
+              </p>
+            )}
             <small>
               {selected && method !== "fixed" && !validGuests
                 ? "Enter a guest count to estimate the package total. "
                 : ""}
-              Final price and advance appear after venue approval.
+              Estimate only. Final price and advance are confirmed after venue
+              approval.
             </small>
           </section>
           <button className="vf-button">
-            Continue to booking{" "}
-            <i className="bi bi-arrow-right" aria-hidden="true" />
+            Book event & review advance{" "}
+            <i className="ri-arrow-right-long-line" aria-hidden="true" />
           </button>
         </form>
       )}
@@ -227,6 +290,7 @@ function VenueTeam({ venue }) {
         {avatar && <img src={avatar} alt="" loading="lazy" />}
         <div>
           <h2>Managed by {vendor?.businessName || "the venue team"}</h2>
+          <small>Our team is here to help you plan your perfect event.</small>
           {createdAt && (
             <small>Listed {indiaTime(createdAt).split(",")[0]}</small>
           )}
@@ -235,7 +299,7 @@ function VenueTeam({ venue }) {
       {digits?.length >= 10 && (
         <div className="venue-team-actions">
           <a className="vf-button outline" href={"tel:" + phone}>
-            <i className="bi bi-telephone" aria-hidden="true" /> Call
+            <i className="ri-phone-line" aria-hidden="true" /> Call
           </a>
           <a
             className="vf-button outline"
@@ -243,7 +307,7 @@ function VenueTeam({ venue }) {
             target="_blank"
             rel="noreferrer"
           >
-            <i className="bi bi-whatsapp" aria-hidden="true" /> WhatsApp
+            <i className="ri-whatsapp-line" aria-hidden="true" /> WhatsApp
           </a>
         </div>
       )}
@@ -262,28 +326,60 @@ function VenueTeam({ venue }) {
   );
 }
 
+function VenueFacts({ venue }) {
+  const facts = venueFacts(venue);
+  return (
+    <div className="venue-facts">
+      {facts.map((x, i) => (
+        <div key={i}>
+          <i className={`ri-${x.icon}`} />
+          <span>
+            <strong>{x.value}</strong>
+            <small>{x.label}</small>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 function ReviewList({ id, summary }) {
   const reviews = usePublicData(`/reviews/public/${id}?limit=6`);
   return (
-    <section className="vf-panel">
-      <h2>Ratings &amp; reviews</h2>
+    <section className="vf-panel venue-reviews">
+      <div className="section-title-row">
+        <h2>Rating &amp; Reviews</h2>
+        <Link href="/bookings">Write a Review</Link>
+      </div>
       {summary?.reviewCount > 0 && (
-        <p className="review-average">
-          ★ {summary.averageRating}{" "}
-          <span>from {summary.reviewCount} verified reviews</span>
-        </p>
+        <div className="review-score">
+          <strong>
+            {summary.averageRating}
+            <span aria-label={`${summary.averageRating} out of 5`}>★★★★★</span>
+          </strong>
+          <p>Based on {summary.reviewCount} verified reviews</p>
+        </div>
       )}
       {reviews.loading && <p role="status">Loading reviews…</p>}
       {reviews.error && <p role="alert">Reviews could not load.</p>}
       {!reviews.loading && !reviews.error && !reviews.data?.reviews?.length && (
-        <p>No published reviews yet.</p>
+        <div className="review-empty">
+          <i className="ri-chat-heart-line" />
+          <h3>Be the first to share your experience</h3>
+          <p>Reviews from completed bookings appear here after approval.</p>
+        </div>
       )}
       {reviews.data?.reviews?.map((row) => (
         <article className="guest-review" key={row._id}>
           <strong>{row.authorName}</strong>
           <span>★ {row.rating}</span>
           <h3>{row.title}</h3>
-          <p>{row.comment}</p>
+          <details>
+            <summary>
+              {row.comment.slice(0, 180)}
+              {row.comment.length > 180 ? "… Read more" : ""}
+            </summary>
+            <p>{row.comment}</p>
+          </details>
           {row.reply?.text && (
             <blockquote>
               <strong>Venue reply</strong>
@@ -292,7 +388,6 @@ function ReviewList({ id, summary }) {
           )}
         </article>
       ))}
-      <Link href="/bookings">Manage reviews from completed bookings</Link>
     </section>
   );
 }
@@ -308,7 +403,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
   if (!venue)
     return (
       <>
-        <Header />
+        <Header variant="detail" />
         <main className="container home-sections">
           {resource.loading ? (
             <p role="status">Loading venue…</p>
@@ -330,8 +425,27 @@ export default function VenueDetailsClient({ id, tour = false }) {
   const policy = data.bookingPolicies || {};
   const things = [
     ...(data.thingsToKnow || []).map((item) => [item.key, item.value]),
-    ["Cancellation", policy.cancellationPolicy],
-    ["Payment terms", policy.paymentTerms],
+    ["Cancellation Policy", policy.cancellationPolicy],
+    ["Booking Policy", policy.paymentTerms],
+    [
+      "Parking",
+      data.displayDetails?.parkingCapacity != null
+        ? `${data.displayDetails.parkingCapacity} cars`
+        : "",
+    ],
+    [
+      "Outside Alcohol",
+      typeof data.displayPolicies?.outsideAlcoholAllowed === "boolean"
+        ? data.displayPolicies.outsideAlcoholAllowed
+          ? "Allowed"
+          : "Not permitted"
+        : "",
+    ],
+    [
+      "Music Timing",
+      displayPolicies(data).find((x) => x.text.startsWith("Music"))?.text ||
+        policy.noiseRestriction,
+    ],
     ["Check-in", policy.checkInTime],
     ["Check-out", policy.checkOutTime],
     [
@@ -351,7 +465,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
         : "",
     ],
   ].filter(([, value]) => value);
-  const policies = [
+  const savedPolicies = [
     ...new Set(
       [
         ...(data.policies || []),
@@ -366,19 +480,51 @@ export default function VenueDetailsClient({ id, tour = false }) {
       ].filter(Boolean),
     ),
   ];
+  const structuredPolicies = displayPolicies(data),
+    dp = data.displayPolicies || {};
+  const legacyPolicies = savedPolicies.filter(
+    (text) =>
+      !(
+        typeof dp.outsideDecorAllowed === "boolean" &&
+        /outside decor/i.test(text)
+      ) &&
+      !(typeof dp.alcoholAllowed === "boolean" && /^alcohol /i.test(text)) &&
+      !(
+        typeof dp.outsideCateringAllowed === "boolean" &&
+        /outside catering/i.test(text)
+      ) &&
+      !(typeof dp.musicAllowed === "boolean" && /music/i.test(text)),
+  );
+  const policies = [
+    ...structuredPolicies,
+    ...legacyPolicies.map((text) => ({ text, icon: amenityIcon(text) })),
+  ];
   const similar = (nearby.data?.venues || [])
     .filter((item) => item._id !== venue.id)
     .slice(0, 4)
     .map(mapVenueCard);
   return (
     <>
-      <Header />
-      <div className="container service-finder">
-        <SearchBar />
-      </div>
+      <Header variant="detail" />
       <main className="container venue-detail">
         <nav className="breadcrumb-text" aria-label="Breadcrumb">
           <Link href="/">Home</Link> › <Link href="/venues">Venues</Link> ›{" "}
+          {venue.record.state && (
+            <>
+              <Link href={hrefWith("/venues", { search: venue.record.state })}>
+                {venue.record.state}
+              </Link>{" "}
+              ›{" "}
+            </>
+          )}
+          {venue.city && (
+            <>
+              <Link href={hrefWith("/venues", { city: venue.city })}>
+                {venue.city}
+              </Link>{" "}
+              ›{" "}
+            </>
+          )}
           {tour ? (
             <>
               <Link href={venue.href}>{venue.name}</Link> › Photos
@@ -408,20 +554,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
         <DetailsGallery venue={venue} tour={tour} />
         {!tour && (
           <>
-            <div className="venue-facts">
-              <div>
-                <i className="bi bi-people" />{" "}
-                {venue.guests || "Capacity on request"}
-              </div>
-              <div>
-                <i className="bi bi-buildings" />{" "}
-                {data.spaces?.length || "Venue"}{" "}
-                {data.spaces?.length ? "event spaces" : ""}
-              </div>
-              <div>
-                <i className="bi bi-tag" /> {venue.price} onwards
-              </div>
-            </div>
+            <VenueFacts venue={venue} />
             <div className="venue-detail-layout">
               <div>
                 <section className="vf-panel venue-overview">
@@ -433,62 +566,69 @@ export default function VenueDetailsClient({ id, tour = false }) {
                       "Contact the venue for more details."
                     }
                   />
+                  {data.overviewFeatures?.length > 0 && (
+                    <div className="highlight-grid overview-features">
+                      {data.overviewFeatures.map((item) => (
+                        <div key={item}>
+                          <i className={"ri-" + displayIcon(item)} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {data.overview &&
                     data.shortDescription &&
                     data.overview !== data.shortDescription && (
                       <RichText value={data.overview} />
                     )}
-                  {data.venueHighlights?.length > 0 && (
-                    <>
-                      <h3>Venue highlights</h3>
-                      <div className="feature-tags">
-                        {data.venueHighlights.map((item, i) => (
-                          <span key={i}>
-                            <i className="bi bi-star" /> {item}
-                          </span>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  {data.amenitiesAndServices?.length > 0 && (
-                    <>
-                      <h3>Amenities &amp; services</h3>
-                      <ul className="venue-amenities-grid">
-                        {data.amenitiesAndServices.map((item, i) => (
-                          <li key={i}>
-                            <i
-                              className={`ri-${amenityIcon(item)}`}
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {policies.length > 0 && (
-                    <>
-                      <h3>Policies &amp; important information</h3>
-                      <ul className="venue-amenities-grid">
-                        {policies.map((item) => (
-                          <li key={item}>
-                            <i
-                              className="ri-information-line"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
+                </section>
+                {data.venueHighlights?.length > 0 && (
+                  <section className="vf-panel venue-highlights">
+                    <h2>Venue highlights</h2>
+                    <div className="highlight-grid">
+                      {data.venueHighlights.map((item, i) => (
+                        <div key={i}>
+                          <i className={`ri-${displayIcon(item)}`} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+                {data.amenitiesAndServices?.length > 0 && (
+                  <section className="vf-panel">
+                    <h2>Amenities &amp; services</h2>
+                    <ul className="venue-amenities-grid">
+                      {data.amenitiesAndServices.map((item, i) => (
+                        <li key={i}>
+                          <i className={`ri-${amenityIcon(item)}`} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {policies.length > 0 && (
+                  <section className="vf-panel">
+                    <h2>Policies &amp; important information</h2>
+                    <ul className="venue-amenities-grid">
+                      {policies.map((item) => (
+                        <li key={item.text}>
+                          <i className={"ri-" + item.icon} />
+                          <span>{item.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                <section className="vf-panel venue-offerings">
                   {data.spaces?.length > 0 && (
                     <>
                       <h3>Event spaces</h3>
                       <div className="feature-tags">
                         {data.spaces.map((space) => (
                           <span key={space._id}>
-                            <i className="bi bi-building" /> {space.name}
+                            <i className="ri-building-line" /> {space.name}
                             {space.seatingCapacity
                               ? ` · ${space.seatingCapacity} seated`
                               : ""}
@@ -503,7 +643,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
                       <div className="feature-tags">
                         {data.packages.map((item) => (
                           <span key={item._id}>
-                            <i className="bi bi-tag" /> {item.name} ·{" "}
+                            <i className="ri-price-tag-3-line" /> {item.name} ·{" "}
                             {packageRate(data, item)}
                           </span>
                         ))}
@@ -516,6 +656,10 @@ export default function VenueDetailsClient({ id, tour = false }) {
                   <h2>Where you’ll be</h2>
                   <p>{data.location || venue.location}</p>
                   <ListingMap items={[venue]} />
+                  <small>
+                    Only the published venue location is shown. Confirm arrival
+                    details with the venue after booking.
+                  </small>
                 </section>
               </div>
               <aside>

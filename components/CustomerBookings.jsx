@@ -31,6 +31,8 @@ function Panel({ children, customer, title, path }) {
       <main className="container account-content">
         <nav className="account-tabs" aria-label="Customer account">
           <Link href="/bookings">My bookings</Link>
+          <Link href="/plan-event">Event plan</Link>
+          <Link href="/account/team">Team workspace</Link>
           <Link href="/account/enquiries">Enquiries</Link>
           <Link href="/account/notifications">Notifications</Link>
           <Link href="/change-password">Change password</Link>
@@ -141,6 +143,77 @@ function ServiceBookings({ customer }) {
   );
 }
 
+const reviewEligible = (booking) =>
+  booking.status === "completed" &&
+  Number.isFinite(Date.parse(booking.endAt)) &&
+  Date.parse(booking.endAt) <= Date.now();
+const reviewStatus = (review) =>
+  ({
+    pending: "Pending admin approval",
+    approved: "Published",
+    rejected: "Changes requested",
+    withdrawn: "Withdrawn",
+  })[review.status] || stateLabel(review.status);
+function SavedReview({ review }) {
+  return (
+    <div className="saved-booking-review">
+      <p>
+        <strong>Your review · {review.rating}/5</strong>{" "}
+        <span className="review-state">{reviewStatus(review)}</span>
+      </p>
+      {review.title && <h3>{review.title}</h3>}
+      <p className="review-comment">{review.comment}</p>
+      {review.moderationReason && (
+        <p className="vf-error">Admin feedback: {review.moderationReason}</p>
+      )}
+    </div>
+  );
+}
+function BookingReviewSummary({ booking }) {
+  const resource = useCustomerData(
+      `/reviews/mine?booking=${booking._id}&limit=1`,
+    ),
+    review = resource.data?.reviews?.[0],
+    eligible = reviewEligible(booking);
+  if (resource.loading) return <p role="status">Loading review status…</p>;
+  if (resource.error)
+    return (
+      <p>
+        Could not load review status.{" "}
+        <button
+          type="button"
+          className="vf-text-button"
+          onClick={resource.reload}
+        >
+          Retry
+        </button>
+      </p>
+    );
+  return (
+    <div className="booking-review-summary">
+      {review && <SavedReview review={review} />}
+      <div className="account-links">
+        {eligible && (
+          <Link className="vf-button" href={`/bookings/${booking._id}#review`}>
+            <i className="ri-star-line" aria-hidden="true" />
+            {review?.status === "withdrawn"
+              ? "Resubmit review"
+              : review
+                ? "Edit review"
+                : "Write a review"}
+          </Link>
+        )}
+      </div>
+      {!eligible && !review && (
+        <small>
+          Reviews open after the event ends and this booking is marked
+          Completed.
+        </small>
+      )}
+    </div>
+  );
+}
+
 export function BookingsPage() {
   const customer = useCustomer();
   const [page, setPage] = useState(1);
@@ -149,6 +222,10 @@ export function BookingsPage() {
   );
   return (
     <Panel title="My bookings" customer={customer} path="/bookings">
+      <p className="review-help">
+        Completed your event? Write or edit your venue review below. Reviews and
+        changes become public after admin approval.
+      </p>
       <section aria-labelledby="venue-bookings-heading">
         <h2 id="venue-bookings-heading">Venue bookings</h2>
         {resource.loading && <p role="status">Loading bookings…</p>}
@@ -166,6 +243,7 @@ export function BookingsPage() {
               <h2>
                 <VenueName id={booking.venue} />
               </h2>
+              <small>{booking.publicId || booking._id}</small>
               <p>
                 {eventTypes[booking.eventType] || stateLabel(booking.eventType)}{" "}
                 · {indiaTime(booking.startAt)}
@@ -180,6 +258,7 @@ export function BookingsPage() {
               >
                 View booking
               </Link>
+              <BookingReviewSummary booking={booking} />
             </article>
           ))}
         </div>
@@ -343,10 +422,25 @@ function ReviewEditor({ booking, run, busy }) {
       return "Review submitted for moderation.";
     });
   }
-  if (review?.status === "withdrawn") return <p>Your review was withdrawn.</p>;
+  if (!reviewEligible(booking))
+    return (
+      <section className="vf-panel" id="review">
+        <h2>Your venue review</h2>
+        {review && <SavedReview review={review} />}
+        <p>
+          Reviews can be written or changed after the event ends and this
+          booking is marked Completed.
+        </p>
+      </section>
+    );
   return (
-    <section className="vf-panel">
-      <h2>Your venue review</h2>
+    <section className="vf-panel booking-review-editor" id="review">
+      <h2>{review ? "Edit your venue review" : "Write a venue review"}</h2>
+      <p>
+        Your review will be public after admin approval. Edited reviews need
+        approval again.
+      </p>
+      {review && <SavedReview review={review} />}
       {review && (
         <p>
           {stateLabel(review.status)}
@@ -355,7 +449,7 @@ function ReviewEditor({ booking, run, busy }) {
       )}
       <form className="vf-form" onSubmit={save} key={review?.version ?? "new"}>
         <label>
-          Rating
+          Rating *
           <select name="rating" defaultValue={review?.rating || "5"}>
             {[5, 4, 3, 2, 1].map((rating) => (
               <option key={rating} value={rating}>
@@ -369,24 +463,30 @@ function ReviewEditor({ booking, run, busy }) {
           <input
             name="title"
             defaultValue={review?.title || ""}
+            placeholder="Summarise your experience (optional)"
             maxLength="150"
           />
         </label>
         <label>
-          Review
+          Review *
           <textarea
             name="comment"
             defaultValue={review?.comment || ""}
             required
+            placeholder="Tell others about your venue experience (at least 10 characters)"
             minLength="10"
             maxLength="3000"
           />
         </label>
         <div className="account-links">
           <button className="vf-button" disabled={busy}>
-            {review ? "Update review" : "Submit review"}
+            {review?.status === "withdrawn"
+              ? "Resubmit review"
+              : review
+                ? "Update review"
+                : "Submit review"}
           </button>
-          {review && (
+          {review && review.status !== "withdrawn" && (
             <button
               className="vf-button outline"
               type="button"
@@ -475,6 +575,7 @@ export function BookingDetails({ id }) {
             <h2>
               <VenueName id={booking.venue} />
             </h2>
+            <small>{booking.publicId || booking._id}</small>
             <small>Reference {booking._id}</small>
             <div className="booking-status">
               <strong>{stateLabel(booking.status)}</strong>
@@ -665,9 +766,7 @@ export function BookingDetails({ id }) {
               {feedback.message}
             </p>
           )}
-          {booking.status === "completed" && (
-            <ReviewEditor booking={booking} run={run} busy={busy} />
-          )}
+          <ReviewEditor booking={booking} run={run} busy={busy} />
         </>
       )}
     </Panel>

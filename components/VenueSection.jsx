@@ -16,12 +16,17 @@ export default function VenueSection({
           <p>{subtitle}</p>
         </div>
         <Link href={viewAllHref}>
-          View all <i className="bi bi-arrow-right" aria-hidden="true" />
+          View more{" "}
+          <i className="ri-arrow-right-long-line" aria-hidden="true" />
         </Link>
       </div>
       <div className="venue-grid">
-        {venues.map((venue) => (
-          <VenueCard key={venue.id || venue.slug || venue.name} venue={venue} />
+        {venues.slice(0, 24).map((venue) => (
+          <VenueCard
+            key={venue.id || venue.slug || venue.name}
+            venue={venue}
+            imageSlider
+          />
         ))}
       </div>
     </section>

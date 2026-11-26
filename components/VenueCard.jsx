@@ -1,25 +1,38 @@
 "use client";
 
 import Link from "next/link";
+import CardCarousel from "./CardCarousel";
 import { toggleSaved, useSaved } from "./useSaved";
 
-export default function VenueCard({ venue }) {
+export default function VenueCard({ venue, imageSlider = true }) {
   const { shortlist = [] } = useSaved();
   const selected = shortlist.some(({ id }) => id === venue.id);
   return (
     <article className="venue-card">
       <div className="card-image">
-        <Link href={venue.href} aria-label={venue.name}>
-          {venue.image ? (
-            <img src={venue.image} alt="" loading="lazy" />
-          ) : (
-            <i className="bi bi-buildings" aria-hidden="true" />
-          )}
-        </Link>
-        {venue.approved && (
+        {imageSlider ? (
+          <CardCarousel
+            images={venue.images || (venue.image ? [venue.image] : [])}
+            href={venue.href}
+            name={venue.name}
+          />
+        ) : (
+          <Link href={venue.href} aria-label={venue.name}>
+            {venue.image || venue.images?.[0] ? (
+              <img src={venue.image || venue.images[0]} alt="" loading="lazy" />
+            ) : (
+              <i className="ri-building-line" aria-hidden="true" />
+            )}
+          </Link>
+        )}
+        {venue.verified && (
           <span className="verified">
-            <i className="bi bi-check-circle-fill" /> Listed
+            <i className="ri-star-fill" /> Verified Venue
           </span>
+        )}
+        {venue.sponsored && <span className="verified">Sponsored</span>}
+        {!venue.sponsored && venue.guestFavourite && (
+          <span className="verified">Guest Favourite</span>
         )}
         <button
           type="button"
@@ -29,7 +42,9 @@ export default function VenueCard({ venue }) {
           onClick={() => toggleSaved("shortlist", venue)}
         >
           <i
-            className={selected ? "bi bi-heart-fill" : "bi bi-heart"}
+            className={
+              selected ? "ri-poker-hearts-fill" : "ri-poker-hearts-line"
+            }
             aria-hidden="true"
           />
         </button>
@@ -46,13 +61,13 @@ export default function VenueCard({ venue }) {
           ) : null}
         </div>
         {venue.location && (
-          <div className="muted">
-            <i className="bi bi-geo-alt" /> {venue.location}
+          <div className="muted card-location">
+            <i className="ri-map-pin-line" /> {venue.location}
           </div>
         )}
         {venue.guests && (
-          <div className="muted">
-            <i className="bi bi-people" /> {venue.guests}
+          <div className="muted card-guests">
+            <i className="ri-team-line" /> {venue.guests}
           </div>
         )}
         <div className="card-price">

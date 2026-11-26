@@ -1,34 +1,90 @@
+"use client";
 import Link from "next/link";
+import { useState } from "react";
 import CustomerNav from "./CustomerNav";
+import SearchBar from "./SearchBar";
+import { useSaved } from "./useSaved";
 import { partnerPortal } from "../lib/publicApi";
-
 export default function Header({ variant = "default" }) {
-  const home = variant === "home";
+  const home = variant === "home",
+    compact = variant === "detail";
+  const [open, setOpen] = useState(false);
+  const saved = useSaved();
   return (
-    <header className={`site-header ${home ? "home-header" : ""}`}>
+    <header
+      className={`site-header ${home ? "home-header" : ""} ${compact ? "detail-header" : ""}`}
+    >
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Venuefy home">
           <img
-            src={home ? "/images/logo.png" : "/images/logo2.png"}
+            src={home ? "/images/figma/logo-light.svg" : "/images/logo2.png"}
             alt="Venuefy"
           />
         </Link>
-        <nav className="top-nav" aria-label="Main navigation">
-          <Link href="/venues">Venues</Link>
-          <Link href="/services">Services</Link>
-          <a className="active partner-nav" href={partnerPortal}>
-            List &amp; Manage Your Venue <small>Free</small>
-          </a>
-        </nav>
+        {compact ? (
+          <SearchBar />
+        ) : (
+          <nav className="top-nav" aria-label="Main navigation">
+            <Link href="/venues">Venues</Link>
+            <Link href="/services">Services</Link>
+            <div
+              className="partner-menu"
+              onMouseEnter={() => setOpen(true)}
+              onMouseLeave={() => setOpen(false)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setOpen(false);
+              }}
+            >
+              <button
+                className="active partner-nav"
+                type="button"
+                aria-expanded={open}
+                aria-controls="partner-options"
+                onClick={() => setOpen(!open)}
+              >
+                List &amp; Manage Your Venue <small>Free</small>
+                <i className="ri-arrow-down-s-line" />
+              </button>
+              <div
+                id="partner-options"
+                className="partner-options"
+                hidden={!open}
+              >
+                <a href={partnerPortal + "/signup"}>
+                  <strong>
+                    List Your Venue <small>FREE</small>
+                  </strong>
+                  <span>Grow your business with Venuefy</span>
+                </a>
+                <a href={partnerPortal + "/login"}>
+                  <strong>Partner Login</strong>
+                  <span>Access your venue dashboard</span>
+                </a>
+              </div>
+            </div>
+          </nav>
+        )}
         <div className="header-actions">
-          <Link href="/compare" aria-label="Compare venues">
-            <i className="bi bi-layout-split" aria-hidden="true" />{" "}
-            <span>Compare</span>
-          </Link>
-          <Link href="/shortlist" aria-label="Shortlisted venues">
-            <i className="bi bi-heart" aria-hidden="true" />{" "}
-            <span>Shortlist</span>
-          </Link>
+          {!compact && (
+            <>
+              <Link href="/compare" aria-label="Compare venues">
+                <img src="/images/figma/compare.svg" alt="" />
+                <span>Compare</span>
+              </Link>
+              <Link href="/shortlist" aria-label="Shortlisted venues">
+                <i className="ri-poker-hearts-line" />
+                <span>
+                  Shortlist
+                  {saved.shortlist?.length
+                    ? ` (${saved.shortlist.length})`
+                    : ""}
+                </span>
+              </Link>
+            </>
+          )}
           <CustomerNav />
         </div>
       </div>

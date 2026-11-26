@@ -44,10 +44,10 @@ export default function ContactPage({ subject }) {
           <aside className="contact-info">
             <h2>Talk to Venuefy</h2>
             <a href={`mailto:${company.support}`}>
-              <i className="bi bi-envelope" /> {company.support}
+              <i className="ri-mail-line" /> {company.support}
             </a>
             <a href="tel:+918796955210">
-              <i className="bi bi-telephone" /> {company.supportPhone}
+              <i className="ri-phone-line" /> {company.supportPhone}
             </a>
             <div>
               <h3>Registered office</h3>

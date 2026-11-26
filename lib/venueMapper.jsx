@@ -54,6 +54,14 @@ export function mapVenueCard(venue) {
     coordinates: coordinates(venue),
     href: `/venue/${encodeURIComponent(venue.slug || venue._id)}`,
     approved: venue.status === "approved",
+    verified: venue.isVerified === true,
+    premium: venue.isPremium === true,
+    sponsored: venue.isSponsored === true,
+    guestFavourite: venue.guestFavourite === true,
+    images: [
+      ...new Set([venue.coverImage, ...(venue.images || [])].filter(Boolean)),
+    ].map(getImageUrl),
+    publicId: venue.publicId,
   };
 }
 
@@ -107,6 +115,16 @@ export function mapServiceCard(service) {
     price: money(service.price),
     description: service.description,
     coordinates: coordinates(service),
+    kind: "service",
+    href: `/services/${encodeURIComponent(service._id)}/book`,
+    images: [
+      ...new Set([service.image, ...(service.images || [])].filter(Boolean)),
+    ].map(getImageUrl),
+    rating: service.rating,
+    verified: service.isVerified === true,
+    sponsored: service.isSponsored === true,
+    distanceKm: service.distanceKm,
+    distanceReference: service.distanceReference,
     categoryId: service.category?._id || service.category || "",
     categoryName: service.category?.name,
   };

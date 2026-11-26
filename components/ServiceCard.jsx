@@ -1,49 +1,67 @@
+"use client";
 import Link from "next/link";
-import RichText from "./RichText";
-import { hrefWith } from "../lib/publicApi";
-
+import CardCarousel from "./CardCarousel";
+import { toggleSaved, useSaved } from "./useSaved";
 export default function ServiceCard({ service }) {
+  const selected = useSaved().shortlist?.some((x) => x.id === service.id);
+  const href =
+    service.href || `/services/${encodeURIComponent(service.id)}/book`;
   return (
     <article className="service-card">
       <div className="service-card-image">
-        {service.imageUrl ? (
-          <img src={service.imageUrl} alt={service.name} loading="lazy" />
-        ) : (
-          <i className="bi bi-stars" aria-hidden="true" />
+        <CardCarousel
+          images={
+            service.images || (service.imageUrl ? [service.imageUrl] : [])
+          }
+          href={href}
+          name={service.name}
+        />
+        {service.verified && (
+          <span className="verified">
+            <i className="ri-star-fill" /> Verified
+          </span>
         )}
+        {service.sponsored && <span className="verified">Sponsor</span>}
+        <button
+          className="favorite"
+          type="button"
+          aria-pressed={!!selected}
+          aria-label={`${selected ? "Remove from shortlist" : "Shortlist"} ${service.name}`}
+          onClick={() => toggleSaved("shortlist", service)}
+        >
+          <i
+            className={
+              selected ? "ri-poker-hearts-fill" : "ri-poker-hearts-line"
+            }
+          />
+        </button>
       </div>
       <div className="service-card-body">
         <div className="service-category-label">
           {service.categoryName || "Wedding service"}
         </div>
-        <h3>{service.name}</h3>
+        <div className="card-title">
+          <h3>
+            <Link href={href}>{service.name}</Link>
+          </h3>
+          {service.rating > 0 && <span>★ {service.rating}</span>}
+        </div>
         <p>
-          <i className="bi bi-geo-alt" aria-hidden="true" />{" "}
-          {service.location || "Location not specified"}
+          <i className="ri-map-pin-line" />{" "}
+          {service.location || "Location on request"}
         </p>
-        <RichText
-          value={service.description}
-          plain
-          className="service-description"
-        />
-        <strong>
-          {service.price} <small>onwards</small>
-        </strong>
-        <Link
-          className="service-card-link"
-          href={`/services/${encodeURIComponent(service.id)}/book`}
-        >
-          Request booking{" "}
-          <i className="bi bi-arrow-up-right" aria-hidden="true" />
-        </Link>
-        {service.categoryId && (
-          <Link
-            className="service-card-link service-category-link"
-            href={hrefWith("/services/list", { category: service.categoryId })}
-          >
-            More in this category
-          </Link>
+        {service.distanceKm != null && (
+          <small>
+            {service.distanceKm} km from{" "}
+            {service.distanceReference || "selected location"}
+          </small>
         )}
+        <strong>
+          From {service.price} <small>/ event</small>
+        </strong>
+        <Link className="service-card-link" href={href}>
+          Request booking <i className="ri-arrow-right-long-line" />
+        </Link>
       </div>
     </article>
   );

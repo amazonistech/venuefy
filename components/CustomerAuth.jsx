@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Header from "./Header";
+import { loginVerificationLinks } from "../lib/loginVerification";
 import Footer from "./Footer";
 import { publicApi, hrefWith } from "../lib/publicApi";
 import { customerApi, nextPath, setSession } from "./customerSession";
@@ -55,6 +56,9 @@ export default function CustomerAuth({ mode, query }) {
   const next = nextPath(query.next);
   const login = hrefWith("/login", { next });
   const otpPage = hrefWith("/verify-phone", { next });
+  const verification = loginVerificationLinks(
+    mode === "login" ? status.error : "",
+  );
   const [phoneValue, setPhone] = useState("");
   useEffect(() => {
     if (mode === "verify-phone")
@@ -216,7 +220,7 @@ export default function CustomerAuth({ mode, query }) {
                     >
                       <i
                         className={
-                          visible[key] ? "bi bi-eye-slash" : "bi bi-eye"
+                          visible[key] ? "ri-eye-off-line" : "ri-eye-line"
                         }
                         aria-hidden="true"
                       />
@@ -234,6 +238,13 @@ export default function CustomerAuth({ mode, query }) {
               <p role="alert" className="vf-error">
                 {status.error}
               </p>
+            )}
+            {mode === "login" && verification.phone && (
+              <div className="account-links">
+                {verification.phone && (
+                  <Link href={otpPage}>Verify mobile</Link>
+                )}
+              </div>
             )}
             {status.message && (
               <p role="status" className="vf-success">
@@ -272,8 +283,6 @@ export default function CustomerAuth({ mode, query }) {
               <>
                 <Link href={hrefWith("/signup", { next })}>Create account</Link>
                 <Link href="/forgot-password">Forgot password?</Link>
-                <Link href={otpPage}>Verify mobile</Link>
-                <Link href="/resend-email">Resend verification email</Link>
               </>
             ) : (
               <Link href={login}>Back to login</Link>
