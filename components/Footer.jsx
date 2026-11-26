@@ -1,3 +1,4 @@
+import { supportContacts } from "../lib/supportContacts";
 import Link from "next/link";
 import { PublishedPolicyLinks } from "./PublishedPolicy";
 import { company } from "../lib/company";
@@ -41,11 +42,14 @@ const legal = [
   ["Cookies Policy", "/cookie-policy"],
 ];
 const socials = [
-  ["Instagram", "instagram", "https://instagram.com/venuefy.in"],
-  ["Facebook", "facebook", "https://facebook.com/venuefy.in"],
-  ["YouTube", "youtube", "https://youtube.com/@venuefy"],
   ["LinkedIn", "linkedin", "https://linkedin.com/company/venuefy-official"],
-  ["WhatsApp", "whatsapp", "https://wa.me/918796955210"],
+  ["Instagram", "instagram", "https://instagram.com/venuefy.in"],
+  ["X (Twitter)", "twitter-x", "https://x.com/venuefyofficial"],
+  ["Pinterest", "pinterest", "https://in.pinterest.com/Venuefy"],
+  ["YouTube", "youtube", "https://youtube.com/@venuefy"],
+  ["Threads", "threads", "https://threads.com/@venuefy.in"],
+  ["Facebook", "facebook", "https://facebook.com/venuefy.in"],
+  ["WhatsApp", "whatsapp", "https://wa.me/919311494766"],
 ];
 
 export default function Footer() {
@@ -113,6 +117,10 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <small>Customer Care</small>
+            <a href={`tel:${supportContacts.customer.tel}`}>
+              {supportContacts.customer.phone}
+            </a>
             <a href={`mailto:${company.support}`}>{company.support}</a>
             <small className="app-coming">
               Coming Soon — Download the Venuefy App
@@ -155,6 +163,13 @@ export default function Footer() {
             </a>
             <a href={partnerPortal}>Free Venue Management Tools</a>
             <Link href="/contact-us">Venue Owner Support</Link>
+            <small>Listing Support</small>
+            <a href={`tel:${supportContacts.listing.tel}`}>
+              {supportContacts.listing.phone}
+            </a>
+            <a href={`mailto:${supportContacts.listing.email}`}>
+              {supportContacts.listing.email}
+            </a>
           </div>
           <div className="footer-col">
             <h3>Company &amp; Legal</h3>

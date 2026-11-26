@@ -1,3 +1,4 @@
+import { supportContacts } from "../../lib/supportContacts";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { company } from "../../lib/company";
@@ -20,10 +21,15 @@ export default function Page() {
         </section>
         <section>
           <h2>Venuefy support</h2>
-          <p>
-            <a href={`mailto:${company.support}`}>{company.support}</a> ·{" "}
-            <a href="tel:+918796955210">{company.supportPhone}</a>
-          </p>
+          {Object.values(supportContacts).map((contact) => (
+            <div key={contact.label}>
+              <h3>{contact.label}</h3>
+              <p>
+                <a href={`tel:${contact.tel}`}>{contact.phone}</a> ·{" "}
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </p>
+            </div>
+          ))}
         </section>
         <section>
           <h2>Parent company contact</h2>

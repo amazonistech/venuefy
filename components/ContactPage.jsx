@@ -4,6 +4,7 @@ import { useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import { publicApi } from "../lib/publicApi";
+import { supportContacts } from "../lib/supportContacts";
 import { company } from "../lib/company";
 
 export default function ContactPage({ subject }) {
@@ -43,12 +44,19 @@ export default function ContactPage({ subject }) {
         <div className="container contact-layout">
           <aside className="contact-info">
             <h2>Talk to Venuefy</h2>
-            <a href={`mailto:${company.support}`}>
-              <i className="ri-mail-line" /> {company.support}
-            </a>
-            <a href="tel:+918796955210">
-              <i className="ri-phone-line" /> {company.supportPhone}
-            </a>
+            {Object.values(supportContacts).map((contact) => (
+              <div key={contact.label}>
+                <h3>{contact.label}</h3>
+                <a href={`tel:${contact.tel}`}>
+                  <i className="ri-phone-line" aria-hidden="true" />{" "}
+                  {contact.phone}
+                </a>
+                <a href={`mailto:${contact.email}`}>
+                  <i className="ri-mail-line" aria-hidden="true" />{" "}
+                  {contact.email}
+                </a>
+              </div>
+            ))}
             <div>
               <h3>Registered office</h3>
               <address>

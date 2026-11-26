@@ -460,8 +460,17 @@
   margin-bottom: 30px;
   border-color: #d4ad30;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x pan-y;
+}
+.footer-top-links::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .footer-top-links > a {
+  flex-shrink: 0;
   font-size: 14px;
   line-height: 18px;
   color: #c4c4c4;
@@ -910,4 +919,7 @@
   .venue-type-action .instant-booking i {
     font-size: 19px;
   }
+}
+.footer-brand .socials {
+  flex-wrap: wrap;
 }
