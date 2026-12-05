@@ -27,8 +27,24 @@ export default function Header({ variant = "default" }) {
           <SearchBar />
         ) : (
           <nav className="top-nav" aria-label="Main navigation">
-            <Link href="/venues" aria-current={pathname === "/" || pathname.startsWith("/venues") ? "page" : undefined}>Venues</Link>
-            <Link href="/services" aria-current={pathname.startsWith("/services") ? "page" : undefined}>Services</Link>
+            <Link
+              href="/venues"
+              aria-current={
+                pathname === "/" || pathname.startsWith("/venues")
+                  ? "page"
+                  : undefined
+              }
+            >
+              Venues
+            </Link>
+            <Link
+              href="/services"
+              aria-current={
+                pathname.startsWith("/services") ? "page" : undefined
+              }
+            >
+              Services
+            </Link>
             <div
               className="partner-menu"
               onMouseEnter={() => setOpen(true)}

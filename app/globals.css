@@ -2713,10 +2713,50 @@ h3 {
   }
 }
 
-.service-category-icon{width:18px;height:18px;object-fit:contain;flex-shrink:0}
+.service-category-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
 
-.booking-review-summary{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;}
-.saved-booking-review{background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;overflow-wrap:anywhere;}
-.saved-booking-review h3{font-size:15px;margin:8px 0;}.saved-booking-review .review-comment{white-space:pre-wrap;margin-bottom:0;}
-.review-state{display:inline-block;font-size:12px;border-radius:20px;background:#e8eff9;padding:3px 9px;color:var(--blue);margin-left:6px;}
-.booking-review-editor{scroll-margin-top:24px;}.booking-review-summary .account-links{margin:10px 0;}.review-help{color:var(--muted);max-width:850px;}
+.booking-review-summary {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.saved-booking-review {
+  background: #f4f7fb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.saved-booking-review h3 {
+  font-size: 15px;
+  margin: 8px 0;
+}
+.saved-booking-review .review-comment {
+  white-space: pre-wrap;
+  margin-bottom: 0;
+}
+.review-state {
+  display: inline-block;
+  font-size: 12px;
+  border-radius: 20px;
+  background: #e8eff9;
+  padding: 3px 9px;
+  color: var(--blue);
+  margin-left: 6px;
+}
+.booking-review-editor {
+  scroll-margin-top: 24px;
+}
+.booking-review-summary .account-links {
+  margin: 10px 0;
+}
+.review-help {
+  color: var(--muted);
+  max-width: 850px;
+}
