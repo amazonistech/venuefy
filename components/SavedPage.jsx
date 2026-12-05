@@ -13,7 +13,13 @@ export default function SavedPage({ kind }) {
     <>
       <Header />
       <main className="container home-sections">
-        <h1>{kind === "compare" ? "Compare venues" : "Your shortlist"}</h1>
+        <h1>
+          {kind === "compare"
+            ? "Compare venues"
+            : kind === "saved"
+              ? "Saved venues"
+              : "Your shortlist"}
+        </h1>
         <p>
           Saved on this device. <Link href="/venues">Explore more venues</Link>
         </p>

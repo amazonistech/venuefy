@@ -1,3 +1,5 @@
+import PickerInput from "./PickerInput";
+import LocationInput from "./LocationInput";
 import { eventTypes } from "../lib/publicApi";
 
 export default function SearchBar({
@@ -17,13 +19,9 @@ export default function SearchBar({
         <i className="ri-map-pin-line" aria-hidden="true" />
         <span>
           Where
-          <input
-            name="search"
-            defaultValue={filters.search || filters.city || ""}
-            maxLength={100}
-            placeholder={
-              service ? "City, area or service" : "City, area or venue"
-            }
+          <LocationInput
+            initial={filters.search || filters.city || ""}
+            service={service}
           />
         </span>
       </label>
@@ -33,7 +31,7 @@ export default function SearchBar({
             <i className="ri-calendar-line" aria-hidden="true" />
             <span>
               Event Date
-              <input
+              <PickerInput
                 name="date"
                 type="date"
                 defaultValue={filters.date || ""}
@@ -41,7 +39,7 @@ export default function SearchBar({
             </span>
           </label>
           <label>
-            <i className="ri-team-line" aria-hidden="true" />
+            <i className="ri-group-line" aria-hidden="true" />
             <span>
               Guests
               <input

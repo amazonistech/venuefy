@@ -1,4 +1,2 @@
 import { CustomerActivity } from "../../../components/CustomerBookings";
-export default function Page() {
-  return <CustomerActivity />;
-}
+export default function Page() { return <CustomerActivity />; }

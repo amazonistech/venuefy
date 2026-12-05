@@ -1,4 +1,5 @@
 "use client";
+import { upperVenueCategories } from "../lib/categoryGroups";
 
 import Link from "next/link";
 import Header from "./Header";
@@ -34,24 +35,10 @@ export default function HomePageClient() {
     venueCount: city.venueCount,
     href: hrefWith("/venues", { city: city.name }),
   }));
-  const types = [
-    ...(categories.data?.categories || categories.data?.venueCategories || []),
-  ].sort((a, b) => {
-    const order = [
-      /destination/i,
-      /banq|benq/i,
-      /farm/i,
-      /hotel/i,
-      /resort/i,
-      /lawn/i,
-    ];
-    const index = (x) => {
-      const i = order.findIndex((re) => re.test(x.name));
-      return i < 0 ? 99 : i;
-    };
-    return (a.sortOrder || 0) - (b.sortOrder || 0) || index(a) - index(b);
-  });
-  const destination = types.filter((item) =>
+  const allCategories =
+    categories.data?.categories || categories.data?.venueCategories || [];
+  const types = upperVenueCategories(allCategories);
+  const destination = allCategories.filter((item) =>
     /destination|resort|palace|farmhouse|outdoor|beach|mountain/i.test(
       item.name,
     ),
@@ -138,8 +125,11 @@ export default function HomePageClient() {
               {types.map((item) => (
                 <Link
                   className="outline-chip"
-                  key={item._id}
-                  href={hrefWith("/venues", { category: item._id })}
+                  key={item._id || item.name}
+                  href={hrefWith(
+                    "/venues",
+                    item._id ? { category: item._id } : { search: item.name },
+                  )}
                 >
                   <i
                     className={
@@ -179,25 +169,29 @@ export default function HomePageClient() {
             </p>
           )}
           <VenueSection
-            title="Top Location Near You"
+            limit={5}
+            title="Top Locations Near You"
             subtitle="Handpicked Venue in your city"
             venues={cards.slice(0, 24)}
             viewAllHref="/venues"
           />
           <VenueSection
+            limit={5}
             title="Destination Wedding in India"
             subtitle="From Royal Palace to serene beaches"
             venues={destinationVenues.slice(0, 24)}
             viewAllHref="/venues?eventType=wedding"
           />
           <VenueSection
-            title="Premium Venue"
+            limit={5}
+            title="Premium Venues"
             subtitle="Your most important special moment"
             venues={premium.slice(0, 24)}
             viewAllHref="/venues"
           />
           {firstCity && (
             <VenueSection
+              limit={5}
               title="Popular in Your City"
               subtitle="Handpicked Venue in your city"
               venues={popularCards}
@@ -219,7 +213,7 @@ export default function HomePageClient() {
               "Island Weddings",
               "Forest & Nature",
             ].map((name) => {
-              const category = types.find((x) =>
+              const category = allCategories.find((x) =>
                 x.name.toLowerCase().includes(name.split(" ")[0].toLowerCase()),
               );
               return {

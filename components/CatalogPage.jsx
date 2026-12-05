@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Header from "./Header";
+import { isDestinationCategory } from "../lib/categoryGroups";
 import Footer from "./Footer";
 import SearchBar from "./SearchBar";
 import VenueCard from "./VenueCard";
@@ -233,23 +234,31 @@ export default function CatalogPage({ kind, values }) {
             >
               All {kind}
             </Link>
-            {choices.map((item) => (
-              <Link
-                key={item._id}
-                className={`outline-chip ${category === item._id ? "active-chip" : ""}`}
-                href={hrefWith(path, {
-                  ...values,
-                  category: item._id,
-                  type: "",
-                })}
-              >
-                <i
-                  className={`bi ${service ? "bi-stars" : "bi-buildings"}`}
-                  aria-hidden="true"
-                />
-                {item.name}
-              </Link>
-            ))}
+            {choices
+              .filter((item) => service || !isDestinationCategory(item))
+              .map((item) => (
+                <Link
+                  key={item._id}
+                  className={`outline-chip ${category === item._id ? "active-chip" : ""}`}
+                  href={hrefWith(path, {
+                    ...values,
+                    category: item._id,
+                    type: "",
+                  })}
+                >
+                  <i
+                    className={
+                      /^ri-[a-z0-9-]+$/.test(item.icon || "")
+                        ? item.icon
+                        : service
+                          ? "ri-camera-line"
+                          : "ri-building-line"
+                    }
+                    aria-hidden="true"
+                  />
+                  {item.name}
+                </Link>
+              ))}
           </div>
         </div>
       </div>

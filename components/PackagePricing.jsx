@@ -11,7 +11,33 @@ export function packageRate(venue, item) {
     : rate;
 }
 
-export function BasePrice({ venue, selected }) {
+export function BasePrice({ venue, selected, starting = false }) {
+  if (starting)
+    return (
+      <div className="starting-price">
+        <span>Starting from</span>
+        <h2>
+          {money(selected?.price ?? venue.price)}{" "}
+          <small>
+            {(selected?.pricingMethod ||
+              (venue.isFixedPrice ? "fixed" : "per_plate")) === "fixed"
+              ? "/ event"
+              : "/ plate"}
+          </small>
+        </h2>
+        <p>
+          Final pricing may vary based on menu, decor, taxes, and inclusions.
+        </p>
+        {selected && (
+          <small>
+            {selected.name}
+            {selected.pricingMethod === "combined"
+              ? " + " + money(selected.fixedRental || 0) + " venue rental"
+              : ""}
+          </small>
+        )}
+      </div>
+    );
   if (selected)
     return (
       <div className="selected-package-rate" aria-live="polite">

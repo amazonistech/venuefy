@@ -8,11 +8,14 @@ export default function ListingMap({ items }) {
   const layer = useRef(null);
   const [leaflet, setLeaflet] = useState(null);
   const [failed, setFailed] = useState(false);
+  const [tileFailed, setTileFailed] = useState(false);
+  const tiles = useRef(null);
   const hasPins = items.some((item) => item.coordinates);
 
   useEffect(() => {
     if (!hasPins) return;
     let active = true;
+    let resize;
     import("leaflet")
       .then(({ default: L }) => {
         if (!active || !node.current) return;
@@ -21,7 +24,7 @@ export default function ListingMap({ items }) {
           5,
         );
         layer.current = L.layerGroup().addTo(map.current);
-        L.tileLayer(
+        tiles.current = L.tileLayer(
           process.env.NEXT_PUBLIC_MAP_TILE_URL ||
             "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
           {
@@ -29,7 +32,17 @@ export default function ListingMap({ items }) {
               '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             referrerPolicy: "strict-origin-when-cross-origin",
           },
-        ).addTo(map.current);
+        )
+          .on("tileerror", () => {
+            if (active) setTileFailed(true);
+          })
+          .on("tileload", () => {
+            if (active) setTileFailed(false);
+          })
+          .addTo(map.current);
+        resize = new ResizeObserver(() => map.current?.invalidateSize());
+        resize.observe(node.current);
+        requestAnimationFrame(() => map.current?.invalidateSize());
         setLeaflet(L);
       })
       .catch(() => {
@@ -37,6 +50,7 @@ export default function ListingMap({ items }) {
       });
     return () => {
       active = false;
+      resize?.disconnect();
       map.current?.remove();
       map.current = null;
     };
@@ -81,6 +95,27 @@ export default function ListingMap({ items }) {
     );
   return (
     <div className="map-wrap">
+      {tileFailed && (
+        <div className="map-tile-error" role="status">
+          Map tiles could not load.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setTileFailed(false);
+              tiles.current?.redraw();
+            }}
+          >
+            Retry map
+          </button>{" "}
+          <a
+            href={`https://www.openstreetmap.org/?mlat=${items.find((x) => x.coordinates)?.coordinates[0]}&mlon=${items.find((x) => x.coordinates)?.coordinates[1]}#map=16/${items.find((x) => x.coordinates)?.coordinates.join("/")}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open venue location
+          </a>
+        </div>
+      )}
       <div
         ref={node}
         className="catalog-map"

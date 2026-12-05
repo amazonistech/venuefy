@@ -8,6 +8,7 @@ import {
   venueFacts,
 } from "../lib/venuePresentation";
 import Header from "./Header";
+import PickerInput from "./PickerInput";
 import Footer from "./Footer";
 import DetailsGallery from "./DetailsGallery";
 import VenueSection from "./VenueSection";
@@ -56,20 +57,35 @@ function VenueActions({ venue }) {
           setMessage(toggleSaved("compare", mapVenueCard(venue.record)))
         }
         aria-pressed={saved.compare?.some((item) => item.id === venue.id)}
+        aria-label="Compare"
+        title="Compare"
       >
-        <img src="/images/figma/compare.svg" alt="" /> Compare
+        <img src="/images/figma/compare.svg" alt="" />
       </button>
-      <button type="button" onClick={share}>
-        <i className="ri-share-box-line" /> Share
+      <button type="button" onClick={share} aria-label="Share" title="Share">
+        <i className="ri-share-box-line" />
       </button>
       <button
         type="button"
         onClick={() =>
+          setMessage(toggleSaved("saved", mapVenueCard(venue.record)))
+        }
+        aria-label="Save"
+        title="Save"
+        aria-pressed={saved.saved?.some((item) => item.id === venue.id)}
+      >
+        <i className="ri-bookmark-line" />
+      </button>
+      <button
+        type="button"
+        aria-label="Shortlist"
+        title="Shortlist"
+        aria-pressed={saved.shortlist?.some((item) => item.id === venue.id)}
+        onClick={() =>
           setMessage(toggleSaved("shortlist", mapVenueCard(venue.record)))
         }
-        aria-pressed={saved.shortlist?.some((item) => item.id === venue.id)}
       >
-        <i className="ri-poker-hearts-line" /> Save
+        <i className="ri-poker-hearts-line" />
       </button>
       {message && <small role="status">{message}</small>}
     </div>
@@ -161,7 +177,7 @@ function VenueBookingCard({ venue }) {
   const visitLink = hrefWith(venue.href + "/enquire", { type: "visit" });
   return (
     <section className="vf-panel booking-summary">
-      <BasePrice venue={data} selected={selected} />
+      <BasePrice venue={data} selected={selected} starting />
       <div className="venue-booking-tabs">
         {packages.length > 0 && (
           <span>
@@ -177,7 +193,7 @@ function VenueBookingCard({ venue }) {
             <label>
               <i className="ri-calendar-line" aria-hidden="true" /> Event start
               (IST)
-              <input
+              <PickerInput
                 type="datetime-local"
                 name="start"
                 min={asIndiaInput(
@@ -354,9 +370,27 @@ function ReviewList({ id, summary }) {
         <div className="review-score">
           <strong>
             {summary.averageRating}
-            <span aria-label={`${summary.averageRating} out of 5`}>★★★★★</span>
+            <span aria-label={`${summary.averageRating} out of 5`}>
+              {"★".repeat(Math.round(summary.averageRating))}
+              {"☆".repeat(5 - Math.round(summary.averageRating))}
+            </span>
           </strong>
-          <p>Based on {summary.reviewCount} verified reviews</p>
+          <div>
+            <p>Based on {summary.reviewCount} verified reviews</p>
+            <dl className="review-category-ratings">
+              {[
+                ["foodCatering", "Food & Catering"],
+                ["decorAmbience", "Decor & Ambiance"],
+                ["hospitality", "Hospitality & Service"],
+                ["valueForMoney", "Value for Money"],
+              ].map(([key, label]) => (
+                <div key={key} style={{ display: "contents" }}>
+                  <dt>{label}</dt>
+                  <dd>{summary.categoryRatings?.[key] ?? "Not rated"}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       )}
       {reviews.loading && <p role="status">Loading reviews…</p>}
@@ -371,6 +405,7 @@ function ReviewList({ id, summary }) {
       {reviews.data?.reviews?.map((row) => (
         <article className="guest-review" key={row._id}>
           <strong>{row.authorName}</strong>
+          {row.publishedAt && <small>{indiaTime(row.publishedAt)}</small>}
           <span>★ {row.rating}</span>
           <h3>{row.title}</h3>
           <details>
@@ -423,7 +458,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
     );
   const data = venue.record;
   const policy = data.bookingPolicies || {};
-  const things = [
+  const rawThings = [
     ...(data.thingsToKnow || []).map((item) => [item.key, item.value]),
     ["Cancellation Policy", policy.cancellationPolicy],
     ["Booking Policy", policy.paymentTerms],
@@ -446,6 +481,10 @@ export default function VenueDetailsClient({ id, tour = false }) {
       displayPolicies(data).find((x) => x.text.startsWith("Music"))?.text ||
         policy.noiseRestriction,
     ],
+    [
+      "Alcohol Policy",
+      displayPolicies(data).find((x) => x.text.startsWith("Alcohol"))?.text,
+    ],
     ["Check-in", policy.checkInTime],
     ["Check-out", policy.checkOutTime],
     [
@@ -465,6 +504,29 @@ export default function VenueDetailsClient({ id, tour = false }) {
         : "",
     ],
   ].filter(([, value]) => value);
+  const byPolicy = new Map(
+    rawThings.map(([key, value]) => [
+      key === "Alcohol" ? "Alcohol Policy" : key,
+      value,
+    ]),
+  );
+  const alcoholText = displayPolicies(data).find((x) =>
+    x.text.startsWith("Alcohol"),
+  )?.text;
+  if (alcoholText) byPolicy.set("Alcohol Policy", alcoholText);
+  const order = [
+    "Booking Policy",
+    "Cancellation Policy",
+    "Music Timing",
+    "Parking",
+    "Alcohol Policy",
+  ];
+  const things = [
+    ...order
+      .filter((key) => byPolicy.has(key))
+      .map((key) => [key, byPolicy.get(key)]),
+    ...Array.from(byPolicy).filter(([key]) => !order.includes(key)),
+  ];
   const savedPolicies = [
     ...new Set(
       [
@@ -535,7 +597,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
         </nav>
         <div className="venue-detail-head">
           <div>
-            <h1>{tour ? "Photo tour" : venue.name}</h1>
+            <h1>{tour ? "Photo Tour" : venue.name}</h1>
             <p>
               {tour ? (
                 venue.name
@@ -566,6 +628,11 @@ export default function VenueDetailsClient({ id, tour = false }) {
                       "Contact the venue for more details."
                     }
                   />
+                  {data.overview &&
+                    data.shortDescription &&
+                    data.overview !== data.shortDescription && (
+                      <RichText value={data.overview} />
+                    )}
                   {data.overviewFeatures?.length > 0 && (
                     <div className="highlight-grid overview-features">
                       {data.overviewFeatures.map((item) => (
@@ -576,15 +643,10 @@ export default function VenueDetailsClient({ id, tour = false }) {
                       ))}
                     </div>
                   )}
-                  {data.overview &&
-                    data.shortDescription &&
-                    data.overview !== data.shortDescription && (
-                      <RichText value={data.overview} />
-                    )}
                 </section>
                 {data.venueHighlights?.length > 0 && (
                   <section className="vf-panel venue-highlights">
-                    <h2>Venue highlights</h2>
+                    <h2>Venue Highlights</h2>
                     <div className="highlight-grid">
                       {data.venueHighlights.map((item, i) => (
                         <div key={i}>
@@ -597,7 +659,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
                 )}
                 {data.amenitiesAndServices?.length > 0 && (
                   <section className="vf-panel">
-                    <h2>Amenities &amp; services</h2>
+                    <h2>Amenities &amp; Services</h2>
                     <ul className="venue-amenities-grid">
                       {data.amenitiesAndServices.map((item, i) => (
                         <li key={i}>
@@ -610,8 +672,8 @@ export default function VenueDetailsClient({ id, tour = false }) {
                 )}
                 {policies.length > 0 && (
                   <section className="vf-panel">
-                    <h2>Policies &amp; important information</h2>
-                    <ul className="venue-amenities-grid">
+                    <h2>Policies &amp; Important Information</h2>
+                    <ul className="venue-amenities-grid venue-policies-grid">
                       {policies.map((item) => (
                         <li key={item.text}>
                           <i className={"ri-" + item.icon} />
@@ -668,7 +730,7 @@ export default function VenueDetailsClient({ id, tour = false }) {
                 <VenueTeam venue={venue} />
                 {things.length > 0 && (
                   <section className="vf-panel">
-                    <h2>Things to know</h2>
+                    <h2>Things to Know</h2>
                     <dl className="venue-policies">
                       {things.map(([name, text], index) => (
                         <div key={index}>

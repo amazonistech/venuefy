@@ -8,8 +8,13 @@ export default function CustomerNav() {
   const customer = useCustomer();
   const path = usePathname();
   return customer ? (
-    <Link className="login-btn" href="/bookings">
-      My bookings
+    <Link
+      className="login-btn account-btn"
+      href="/bookings"
+      aria-label="My bookings"
+    >
+      <i className="ri-calendar-check-line" aria-hidden="true" />
+      <span>My bookings</span>
     </Link>
   ) : (
     <Link

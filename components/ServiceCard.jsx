@@ -29,11 +29,7 @@ export default function ServiceCard({ service }) {
           aria-label={`${selected ? "Remove from shortlist" : "Shortlist"} ${service.name}`}
           onClick={() => toggleSaved("shortlist", service)}
         >
-          <i
-            className={
-              selected ? "ri-poker-hearts-fill" : "ri-poker-hearts-line"
-            }
-          />
+          <i className={selected ? "ri-poker-hearts-fill" : "ri-poker-hearts-line"} />
         </button>
       </div>
       <div className="service-card-body">

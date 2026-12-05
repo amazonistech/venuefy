@@ -1,42 +1,42 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 export default function CardCarousel({ images = [], href, name }) {
-  const touch = useRef(null);
-  const [index, setIndex] = useState(0),
-    [paused, setPaused] = useState(false);
-  const count = images.length;
-  useEffect(() => {
-    if (
-      count < 2 ||
-      paused ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % count), 5000);
-    return () => clearInterval(timer);
-  }, [count, paused]);
+  const touch = useRef(null),
+    [index, setIndex] = useState(0);
+  const photos = images.slice(0, 3),
+    count = photos.length;
   return (
     <div
       className="card-carousel"
+      onMouseEnter={() => count > 1 && setIndex(1)}
+      onMouseMove={(e) => {
+        if (count < 2) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        setIndex(
+          Math.min(
+            count - 1,
+            Math.floor(((e.clientX - r.left) / r.width) * count),
+          ),
+        );
+      }}
+      onMouseLeave={() => setIndex(0)}
       onTouchStart={(e) => {
         touch.current = e.touches[0].clientX;
       }}
       onTouchEnd={(e) => {
-        if (touch.current == null || count < 2) return;
-        const delta = e.changedTouches[0].clientX - touch.current;
-        if (Math.abs(delta) > 40)
-          setIndex((i) => (i + (delta < 0 ? 1 : count - 1)) % count);
+        if (
+          touch.current != null &&
+          count > 1 &&
+          Math.abs(e.changedTouches[0].clientX - touch.current) > 40
+        )
+          setIndex((i) => (i + 1) % count);
         touch.current = null;
       }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
       <Link href={href} aria-label={name}>
         {count ? (
-          images.map((src, i) => (
+          photos.map((src, i) => (
             <img
               key={src}
               src={src}
@@ -50,35 +50,17 @@ export default function CardCarousel({ images = [], href, name }) {
         )}
       </Link>
       {count > 1 && (
-        <>
-          <button
-            type="button"
-            className="carousel-prev"
-            aria-label={`Previous photo of ${name}`}
-            onClick={() => setIndex((i) => (i + count - 1) % count)}
-          >
-            <i className="ri-arrow-left-s-line" />
-          </button>
-          <button
-            type="button"
-            className="carousel-next"
-            aria-label={`Next photo of ${name}`}
-            onClick={() => setIndex((i) => (i + 1) % count)}
-          >
-            <i className="ri-arrow-right-s-line" />
-          </button>
-          <div className="carousel-dots">
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                aria-label={`Photo ${i + 1} of ${name}`}
-                aria-pressed={i === index % count}
-                onClick={() => setIndex(i)}
-              />
-            ))}
-          </div>
-        </>
+        <div className="carousel-dots">
+          {photos.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-label={`Photo ${i + 1} of ${name}`}
+              aria-pressed={i === index % count}
+              onClick={() => setIndex(i)}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

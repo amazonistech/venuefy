@@ -95,7 +95,11 @@ export default function Footer() {
         <div className="footer-links">
           <div className="footer-brand">
             <Link href="/">
-              <img src="/images/logo-footer.png" height={74} alt="Venuefy" />
+              <img
+                src="/images/brand/logo-gold.svg"
+                height={74}
+                alt="Venuefy™"
+              />
             </Link>
             <p>
               Discover and book verified venue for wedding, parties, corporate
@@ -119,9 +123,13 @@ export default function Footer() {
             </div>
             <small>Customer Care</small>
             <a href={`tel:${supportContacts.customer.tel}`}>
+              <i className="ri-phone-line" aria-hidden="true" />{" "}
               {supportContacts.customer.phone}
             </a>
-            <a href={`mailto:${company.support}`}>{company.support}</a>
+            <a href={`mailto:${company.support}`}>
+              <i className="ri-mail-line" aria-hidden="true" />{" "}
+              {company.support}
+            </a>
             <small className="app-coming">
               Coming Soon — Download the Venuefy App
             </small>
@@ -163,13 +171,6 @@ export default function Footer() {
             </a>
             <a href={partnerPortal}>Free Venue Management Tools</a>
             <Link href="/contact-us">Venue Owner Support</Link>
-            <small>Listing Support</small>
-            <a href={`tel:${supportContacts.listing.tel}`}>
-              {supportContacts.listing.phone}
-            </a>
-            <a href={`mailto:${supportContacts.listing.email}`}>
-              {supportContacts.listing.email}
-            </a>
           </div>
           <div className="footer-col">
             <h3>Company &amp; Legal</h3>

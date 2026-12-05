@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import CustomerNav from "./CustomerNav";
 import SearchBar from "./SearchBar";
@@ -9,6 +10,7 @@ export default function Header({ variant = "default" }) {
   const home = variant === "home",
     compact = variant === "detail";
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const saved = useSaved();
   return (
     <header
@@ -18,15 +20,15 @@ export default function Header({ variant = "default" }) {
         <Link className="brand" href="/" aria-label="Venuefy home">
           <img
             src={home ? "/images/figma/logo-light.svg" : "/images/logo2.png"}
-            alt="Venuefy"
+            alt="Venuefy™"
           />
         </Link>
         {compact ? (
           <SearchBar />
         ) : (
           <nav className="top-nav" aria-label="Main navigation">
-            <Link href="/venues">Venues</Link>
-            <Link href="/services">Services</Link>
+            <Link href="/venues" aria-current={pathname === "/" || pathname.startsWith("/venues") ? "page" : undefined}>Venues</Link>
+            <Link href="/services" aria-current={pathname.startsWith("/services") ? "page" : undefined}>Services</Link>
             <div
               className="partner-menu"
               onMouseEnter={() => setOpen(true)}
@@ -70,18 +72,19 @@ export default function Header({ variant = "default" }) {
         <div className="header-actions">
           {!compact && (
             <>
-              <Link href="/compare" aria-label="Compare venues">
+              <Link
+                href="/compare"
+                aria-label="Compare venues"
+                title="Compare and Shortlist"
+              >
                 <img src="/images/figma/compare.svg" alt="" />
-                <span>Compare</span>
               </Link>
-              <Link href="/shortlist" aria-label="Shortlisted venues">
+              <Link
+                href="/shortlist"
+                aria-label="Shortlisted venues"
+                title="Compare and Shortlist"
+              >
                 <i className="ri-poker-hearts-line" />
-                <span>
-                  Shortlist
-                  {saved.shortlist?.length
-                    ? ` (${saved.shortlist.length})`
-                    : ""}
-                </span>
               </Link>
             </>
           )}

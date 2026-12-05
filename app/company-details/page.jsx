@@ -21,7 +21,7 @@ export default function Page() {
         </section>
         <section>
           <h2>Venuefy support</h2>
-          {Object.values(supportContacts).map((contact) => (
+          {[supportContacts.customer].map((contact) => (
             <div key={contact.label}>
               <h3>{contact.label}</h3>
               <p>

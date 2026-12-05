@@ -56,6 +56,7 @@ export function mapVenueCard(venue) {
     approved: venue.status === "approved",
     verified: venue.isVerified === true,
     premium: venue.isPremium === true,
+    founderPartner: venue.founderPartner === true,
     sponsored: venue.isSponsored === true,
     guestFavourite: venue.guestFavourite === true,
     images: [

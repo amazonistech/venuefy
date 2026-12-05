@@ -5,11 +5,14 @@ export default function VenueSection({
   title,
   subtitle,
   venues = [],
+  limit = 24,
   viewAllHref = "/#venue-results",
 }) {
   if (!venues.length) return null;
   return (
-    <section className="venue-section">
+    <section
+      className={`venue-section ${limit === 5 ? "five-card-section" : ""}`}
+    >
       <div className="section-title-row">
         <div>
           <h2>{title}</h2>
@@ -21,7 +24,7 @@ export default function VenueSection({
         </Link>
       </div>
       <div className="venue-grid">
-        {venues.slice(0, 24).map((venue) => (
+        {venues.slice(0, limit).map((venue) => (
           <VenueCard
             key={venue.id || venue.slug || venue.name}
             venue={venue}

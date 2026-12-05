@@ -31,6 +31,7 @@ function Panel({ children, customer, title, path }) {
       <main className="container account-content">
         <nav className="account-tabs" aria-label="Customer account">
           <Link href="/bookings">My bookings</Link>
+          <Link href="/saved">Saved venues</Link>
           <Link href="/plan-event">Event plan</Link>
           <Link href="/account/team">Team workspace</Link>
           <Link href="/account/enquiries">Enquiries</Link>
@@ -409,7 +410,18 @@ function ReviewEditor({ booking, run, busy }) {
   async function save(event) {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
-    const payload = { ...fields, rating: Number(fields.rating) };
+    const categoryRatings = Object.fromEntries(
+      ["foodCatering", "decorAmbience", "hospitality", "valueForMoney"]
+        .filter((key) => fields["category-" + key])
+        .map((key) => [key, Number(fields["category-" + key])]),
+    );
+    for (const key of Object.keys(fields))
+      if (key.startsWith("category-")) delete fields[key];
+    const payload = {
+      ...fields,
+      rating: Number(fields.rating),
+      categoryRatings,
+    };
     await run(async () => {
       await customerApi(review ? `/reviews/${review._id}` : "/reviews", {
         method: review ? "PUT" : "POST",
@@ -458,6 +470,30 @@ function ReviewEditor({ booking, run, busy }) {
             ))}
           </select>
         </label>
+        <fieldset className="vf-field-grid">
+          <legend>Category ratings (optional)</legend>
+          {[
+            ["foodCatering", "Food & Catering"],
+            ["decorAmbience", "Decor & Ambiance"],
+            ["hospitality", "Hospitality & Service"],
+            ["valueForMoney", "Value for Money"],
+          ].map(([key, label]) => (
+            <label key={key}>
+              {label}
+              <select
+                name={"category-" + key}
+                defaultValue={review?.categoryRatings?.[key] || ""}
+              >
+                <option value="">Not rated</option>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </fieldset>
         <label>
           Title
           <input

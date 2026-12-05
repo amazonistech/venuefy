@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 const storageKey = "venuefy:saved";
-const empty = '{"shortlist":[],"compare":[]}';
+const empty = '{"shortlist":[],"compare":[],"saved":[]}';
 function getSnapshot() {
   try {
     return localStorage.getItem(storageKey) || empty;

@@ -25,15 +25,20 @@ export default function VenueCard({ venue, imageSlider = true }) {
             )}
           </Link>
         )}
-        {venue.verified && (
-          <span className="verified">
-            <i className="ri-star-fill" /> Verified Venue
-          </span>
-        )}
-        {venue.sponsored && <span className="verified">Sponsored</span>}
-        {!venue.sponsored && venue.guestFavourite && (
-          <span className="verified">Guest Favourite</span>
-        )}
+        <div className="venue-badges">
+          {venue.founderPartner && (
+            <span className="founder-partner">Founder Partner</span>
+          )}
+          {venue.verified && (
+            <span className="verified">
+              <i className="ri-star-fill" /> Verified Venue
+            </span>
+          )}
+          {venue.sponsored && <span className="verified">Sponsored</span>}
+          {!venue.sponsored && venue.guestFavourite && (
+            <span className="verified">Guest Favourite</span>
+          )}
+        </div>
         <button
           type="button"
           className="favorite"
@@ -67,7 +72,7 @@ export default function VenueCard({ venue, imageSlider = true }) {
         )}
         {venue.guests && (
           <div className="muted card-guests">
-            <i className="ri-team-line" /> {venue.guests}
+            <i className="ri-group-line" /> {venue.guests}
           </div>
         )}
         <div className="card-price">

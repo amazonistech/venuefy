@@ -78,9 +78,11 @@ export default function ServiceSection({
       )}
       {services.length > 0 && (
         <div className="service-grid">
-          {services.slice(0, 8).map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
+          {[...new Map(services.map((item) => [item.id, item])).values()]
+            .slice(0, 10)
+            .map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
         </div>
       )}
     </section>
