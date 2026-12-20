@@ -334,3 +334,5 @@
 .customer-auth-forgot-password .account-form > .account-links {
   justify-content: center;
 }
+
+.google-signin-status { text-align:center; color:#788496; font-size:12px; margin:8px 0; }

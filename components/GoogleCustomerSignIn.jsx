@@ -8,14 +8,19 @@ import { setSession } from "./customerSession";
 export default function GoogleCustomerSignIn({ next }) {
   const router = useRouter(),
     host = useRef(null),
-    started = useRef(false);
+    started = useRef(false),
+    submitting = useRef(false);
   const [attempt, setAttempt] = useState(0);
   const [ready, setReady] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [registration, setRegistration] = useState(null);
+    [registration, setRegistration] = useState(null),
+    [preparing, setPreparing] = useState(true);
   const receive = useCallback(
     async ({ credential }) => {
+      if (submitting.current) return;
+      submitting.current = true;
+      host.current?.replaceChildren();
       setBusy(true);
       setError("");
       try {
@@ -36,8 +41,10 @@ export default function GoogleCustomerSignIn({ next }) {
       } catch (failure) {
         setError(failure.message);
         started.current = false;
-        setReady(false);
+        setPreparing(true);
+        setAttempt((value) => value + 1);
       } finally {
+        submitting.current = false;
         setBusy(false);
       }
     },
@@ -46,6 +53,7 @@ export default function GoogleCustomerSignIn({ next }) {
   useEffect(() => {
     if (
       !ready ||
+      registration ||
       started.current ||
       !host.current ||
       !window.google?.accounts?.id
@@ -53,6 +61,8 @@ export default function GoogleCustomerSignIn({ next }) {
       return;
     const controller = new AbortController();
     started.current = true;
+    setPreparing(true);
+    host.current.replaceChildren();
     publicApi("/auth/google/nonce", {
       credentials: "include",
       signal: controller.signal,
@@ -73,10 +83,12 @@ export default function GoogleCustomerSignIn({ next }) {
           shape: "pill",
           width: Math.min(360, host.current.clientWidth || 280),
         });
+        setPreparing(false);
       })
       .catch((failure) => {
         if (!controller.signal.aborted) {
           setError(failure.message);
+          setPreparing(false);
           started.current = false;
         }
       });
@@ -84,7 +96,7 @@ export default function GoogleCustomerSignIn({ next }) {
       controller.abort();
       started.current = false;
     };
-  }, [ready, receive, attempt]);
+  }, [ready, receive, attempt, registration]);
   async function complete(event) {
     event.preventDefault();
     setBusy(true);
@@ -114,9 +126,10 @@ export default function GoogleCustomerSignIn({ next }) {
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"
         onReady={() => setReady(true)}
-        onError={() =>
-          setError("Google sign-in could not load. Please try again.")
-        }
+        onError={() => {
+          setPreparing(false);
+          setError("Google sign-in could not load. Please try again.");
+        }}
       />
       <div className="auth-divider">
         <span>or</span>
@@ -145,7 +158,10 @@ export default function GoogleCustomerSignIn({ next }) {
           </button>
         </form>
       ) : (
-        <div ref={host} className="google-button-host" aria-busy={busy} />
+        <>
+          {(busy || preparing) && <p role="status" className="google-signin-status">{busy ? "Checking your Google account…" : "Preparing Google sign-in…"}</p>}
+          <div ref={host} className="google-button-host" aria-busy={busy || preparing} />
+        </>
       )}
       {error && (
         <p role="alert" className="vf-error">
