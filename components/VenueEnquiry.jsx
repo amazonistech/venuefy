@@ -46,9 +46,13 @@ export default function VenueEnquiry({ id, visit }) {
   return (
     <>
       <Header />
-      <main className="container account-content">
+      <main className="container account-content customer-flow-page customer-visit-page">
         <Link href={`/venue/${encodeURIComponent(id)}`}>← Back to venue</Link>
         <section className="vf-panel">
+          <span className="flow-eyebrow">
+            <i className="ri-calendar-event-line" aria-hidden="true" />{" "}
+            {visit ? "SEE IT FOR YOURSELF" : "LET’S PLAN YOUR EVENT"}
+          </span>
           <h1>{visit ? "Request a venue visit" : "Ask the venue team"}</h1>
           {resource.loading && <p role="status">Loading venue…</p>}
           {resource.error && <p role="alert">{resource.error.message}</p>}
@@ -82,6 +86,7 @@ export default function VenueEnquiry({ id, visit }) {
                       Full name *
                       <input
                         name="name"
+                        placeholder="Your full name"
                         maxLength="100"
                         defaultValue={customer?.name}
                         required
@@ -91,6 +96,7 @@ export default function VenueEnquiry({ id, visit }) {
                       Email address *
                       <input
                         name="email"
+                        placeholder="you@example.com"
                         type="email"
                         maxLength="254"
                         defaultValue={customer?.email}
@@ -101,6 +107,7 @@ export default function VenueEnquiry({ id, visit }) {
                       Phone *
                       <input
                         name="phone"
+                        placeholder="Your mobile number"
                         type="tel"
                         maxLength="20"
                         defaultValue={customer?.phone}
@@ -126,6 +133,7 @@ export default function VenueEnquiry({ id, visit }) {
                       <input
                         type="number"
                         name="guests"
+                        placeholder="Expected number of guests"
                         min="1"
                         max="1000000"
                         required={visit}
@@ -140,7 +148,12 @@ export default function VenueEnquiry({ id, visit }) {
                   </div>
                   <label>
                     Event details
-                    <textarea name="description" rows="4" maxLength="5000" />
+                    <textarea
+                      name="description"
+                      rows="4"
+                      maxLength="5000"
+                      placeholder="Share your event plans or anything you’d like the venue team to know."
+                    />
                   </label>
                   {error && (
                     <p role="alert" className="vf-error">
@@ -148,7 +161,8 @@ export default function VenueEnquiry({ id, visit }) {
                     </p>
                   )}
                   <button className="vf-button" type="submit" disabled={busy}>
-                    {busy ? "Sending…" : "Send request"}
+                    {busy ? "Sending…" : "Send request"}{" "}
+                    <i className="ri-arrow-right-line" aria-hidden="true" />
                   </button>
                 </form>
               )}

@@ -60,3 +60,39 @@ Desktop.ini
 # Local backups
 *.bak
 *.old
+
+# Local verification and generated artifacts (Codex)
+/.qa/
+/.cache/
+/tmp/
+/temp/
+/output/
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
+/.nyc_output/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+/lint-report.json
+/dependency-audit.json
+/production-audit.json
+/page-inspection.jsonl
+/*.zip
+/*.rar
+/*.7z
+
+# Private local configuration; templates remain versioned
+.env
+.env.*
+!.env.example
+!.env.sample
+# Isolated Next.js verification builds
+/.next*/
+

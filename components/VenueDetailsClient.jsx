@@ -98,7 +98,7 @@ const bookingBenefits = [
   "Booking & payment record saved",
   "Secure advance payment",
   "Transparent advance & remaining balance",
-  "Verified venue partners",
+  "Verified venue partner",
   "Direct venue coordination",
   "Dedicated booking support",
   "Cancellation/refund support as per policy",
@@ -110,7 +110,7 @@ function BookingBenefits() {
     <section className="vf-panel booking-trust">
       <h2>
         <i className="ri-shield-check-fill" aria-hidden="true" /> Why pay on
-        Venuefy
+        Venuefy?
       </h2>
       <ul>
         {bookingBenefits.map((benefit) => (
@@ -180,19 +180,21 @@ function VenueBookingCard({ venue }) {
       <BasePrice venue={data} selected={selected} starting />
       <div className="venue-booking-tabs">
         {packages.length > 0 && (
-          <span>
-            <i className="ri-calendar-check-line" aria-hidden="true" /> Book
-            event
-          </span>
+          <a href="#venue-booking-fields" aria-current="page">
+            Book Event <i className="ri-calendar-line" aria-hidden="true" />
+          </a>
         )}
-        <Link href={visitLink}>Schedule a visit</Link>
+        <Link href={visitLink}>Schedule a Visit</Link>
       </div>
       {packages.length > 0 && (
         <form className="vf-form" action={venue.href + "/book"}>
-          <div className="vf-field-grid venue-booking-fields">
+          <div
+            className="vf-field-grid venue-booking-fields"
+            id="venue-booking-fields"
+          >
             <label>
-              <i className="ri-calendar-line" aria-hidden="true" /> Event start
-              (IST)
+              <span>Event Date</span>
+              <i className="ri-calendar-line" aria-hidden="true" />
               <PickerInput
                 type="datetime-local"
                 name="start"
@@ -205,11 +207,12 @@ function VenueBookingCard({ venue }) {
               />
             </label>
             <label>
-              <i className="ri-group-line" aria-hidden="true" /> Guests
+              <span>Guest</span>
+              <i className="ri-group-line" aria-hidden="true" />
               <input
                 type="number"
                 name="guests"
-                placeholder="Add guests"
+                placeholder="Select Guest"
                 min={minGuests}
                 max={maxGuests}
                 value={guests}
@@ -234,24 +237,35 @@ function VenueBookingCard({ venue }) {
           </label>
           <section className="venue-booking-cost" aria-live="polite">
             <h3>
-              <i className="ri-price-tag-3-line" aria-hidden="true" /> Booking
-              details
+              <i className="ri-price-tag-3-line" aria-hidden="true" />
+              <span>
+                Booking Details
+                <small>Secure your date with a small booking amount</small>
+              </span>
             </h3>
             <dl>
               <div>
                 <dt>
-                  {method === "fixed" ? "Event price" : "Per plate price"}
+                  {method === "fixed" ? "Event Price" : "Per Plate Price"}
+                  <small>Based on the selected package/menu</small>
                 </dt>
                 <dd>{selected ? packageRate(data, selected) : venue.price}</dd>
               </div>
               <div>
-                <dt>Total Booking Value</dt>
+                <dt>
+                  Total Booking Value
+                  <small>
+                    Actual event value (as per selected package/menu)
+                  </small>
+                </dt>
                 <dd>
                   <strong>{estimate != null ? paise(estimate) : "—"}</strong>
                 </dd>
               </div>
               <div>
-                <dt>Remaining Amount</dt>
+                <dt>
+                  Remaining Amount<small>Payable later (before event)</small>
+                </dt>
                 <dd>
                   {currentQuote
                     ? paise(currentQuote.remainingAmountPaise)
@@ -261,7 +275,10 @@ function VenueBookingCard({ venue }) {
                 </dd>
               </div>
               <div>
-                <dt>Booking Amount</dt>
+                <dt>
+                  <strong>Book Now</strong> (Booking Amount)
+                  <small>This amount is paid now to confirm your booking</small>
+                </dt>
                 <dd>
                   {currentQuote
                     ? paise(currentQuote.estimatedAdvancePaise)
@@ -285,9 +302,13 @@ function VenueBookingCard({ venue }) {
             </small>
           </section>
           <button className="vf-button">
-            Book event & review advance{" "}
+            Pay Advance &amp; Confirm Booking{" "}
             <i className="ri-arrow-right-long-line" aria-hidden="true" />
           </button>
+          <p className="venue-booking-note">
+            <i className="ri-time-line" aria-hidden="true" /> Your date is
+            confirmed after venue approval.
+          </p>
         </form>
       )}
     </section>
@@ -308,7 +329,17 @@ function VenueTeam({ venue }) {
           <h2>Managed by {vendor?.businessName || "the venue team"}</h2>
           <small>Our team is here to help you plan your perfect event.</small>
           {createdAt && (
-            <small>Listed {indiaTime(createdAt).split(",")[0]}</small>
+            <small className="venue-listed-date">
+              Listed Date{" "}
+              {new Intl.DateTimeFormat("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                timeZone: "Asia/Kolkata",
+              })
+                .format(new Date(createdAt))
+                .replaceAll(" ", "-")}
+            </small>
           )}
         </div>
       </div>
@@ -333,10 +364,7 @@ function VenueTeam({ venue }) {
           subject: "Request a callback about " + venue.name,
         })}
       >
-        Request a callback
-      </Link>
-      <Link className="venue-team-enquiry" href={venue.href + "/enquire"}>
-        Send a venue enquiry
+        <i className="ri-phone-line" aria-hidden="true" /> Request Callback
       </Link>
     </section>
   );
@@ -729,8 +757,8 @@ export default function VenueDetailsClient({ id, tour = false }) {
                 <BookingBenefits />
                 <VenueTeam venue={venue} />
                 {things.length > 0 && (
-                  <section className="vf-panel">
-                    <h2>Things to Know</h2>
+                  <section className="vf-panel venue-things-to-know">
+                    <h2>Things to know</h2>
                     <dl className="venue-policies">
                       {things.map(([name, text], index) => (
                         <div key={index}>

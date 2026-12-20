@@ -66,7 +66,8 @@ export default function HomePageClient() {
               <br /> venue for your <em>celebration</em>
             </h1>
             <p>
-              Discover venues for weddings, parties, corporate events and more.
+              Discover verified venues for wedding, parties corporate Venue and
+              more
             </p>
             <SearchBar />
             <div className="hero-cities" aria-label="Popular locations">
@@ -170,7 +171,7 @@ export default function HomePageClient() {
           )}
           <VenueSection
             limit={5}
-            title="Top Locations Near You"
+            title="Top Venue Near You"
             subtitle="Handpicked Venue in your city"
             venues={cards.slice(0, 24)}
             viewAllHref="/venues"
@@ -184,7 +185,7 @@ export default function HomePageClient() {
           />
           <VenueSection
             limit={5}
-            title="Premium Venues"
+            title="Premium Venue"
             subtitle="Your most important special moment"
             venues={premium.slice(0, 24)}
             viewAllHref="/venues"
@@ -250,15 +251,6 @@ export default function HomePageClient() {
             loading={services.loading}
             error={services.error?.message}
           />
-          <section className="wedding-campaign">
-            <span className="vf-kicker">Plan your wedding</span>
-            <h2 className="campaign-headline">
-              A setting worthy of your story
-            </h2>
-            <Link className="vf-button" href="/venues?eventType=wedding">
-              Explore wedding venues <i className="ri-arrow-right-long-line" />
-            </Link>
-          </section>
         </div>
       </main>
       <Footer locations={cityCards} />

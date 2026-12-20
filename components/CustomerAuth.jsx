@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Header from "./Header";
+import GoogleCustomerSignIn from "./GoogleCustomerSignIn";
 import { loginVerificationLinks } from "../lib/loginVerification";
 import Footer from "./Footer";
 import { publicApi, hrefWith } from "../lib/publicApi";
@@ -49,6 +50,7 @@ const forms = {
 
 export default function CustomerAuth({ mode, query }) {
   const [title, fields] = forms[mode];
+  const polished = ["login", "signup", "forgot-password"].includes(mode);
   const [visible, setVisible] = useState({});
   const [status, setStatus] = useState({});
   const [busy, setBusy] = useState(false);
@@ -139,18 +141,83 @@ export default function CustomerAuth({ mode, query }) {
   return (
     <>
       <Header />
-      <main className="container account-shell">
+      <main
+        className={`container account-shell ${polished ? `customer-login-shell customer-auth-${mode}` : ""}`}
+      >
         <section className="account-visual">
-          <span className="vf-kicker">Your Venuefy account</span>
-          <h2>From venue discovery to your big day</h2>
-          <p>Keep your enquiries, bookings and updates together.</p>
+          {polished ? (
+            <>
+              <span className="login-visual-label">
+                <i className="ri-sparkling-line" aria-hidden="true" /> YOUR NEXT
+                CELEBRATION STARTS HERE
+              </span>
+              <div className="login-visual-copy">
+                <span className="vf-kicker">Discover. Plan. Celebrate.</span>
+                <h2>
+                  {mode === "forgot-password" ? (
+                    <>
+                      A fresh start.
+                      <br />
+                      More moments to <em>celebrate.</em>
+                    </>
+                  ) : (
+                    <>
+                      A beautiful venue.
+                      <br />
+                      An unforgettable <em>celebration.</em>
+                    </>
+                  )}
+                </h2>
+                <p>
+                  Find a place you love, and keep every little detail together.
+                </p>
+                <ul className="login-benefits">
+                  <li>
+                    <i className="ri-heart-3-line" aria-hidden="true" /> Save
+                    your favourite venues
+                  </li>
+                  <li>
+                    <i className="ri-calendar-check-line" aria-hidden="true" />{" "}
+                    Manage your bookings
+                  </li>
+                  <li>
+                    <i className="ri-chat-3-line" aria-hidden="true" /> Keep
+                    track of your enquiries
+                  </li>
+                </ul>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="vf-kicker">Your Venuefy account</span>
+              <h2>From venue discovery to your big day</h2>
+              <p>Keep your enquiries, bookings and updates together.</p>
+            </>
+          )}
         </section>
         <section className="account-form">
-          <h1>{title}</h1>
+          {polished && (
+            <span className="login-eyebrow">
+              {mode === "forgot-password"
+                ? "LET’S GET YOU BACK IN"
+                : "WELCOME TO VENUEFY"}
+            </span>
+          )}
+          <h1>{mode === "login" ? "Welcome back" : title}</h1>
+          {polished && (
+            <p className="login-intro">
+              {mode === "signup"
+                ? "Create an account and bring your celebration to life."
+                : mode === "forgot-password"
+                  ? "Enter your registered email and we’ll send you a password reset link."
+                  : "Sign in to plan your next celebration."}
+            </p>
+          )}
           {mode === "verify-phone" && (
             <p>
-              Enter the code sent to your registered email. Open the
-              verification link in that email as well.
+              {query.google === "1"
+                ? "Your email is verified with Google. Enter the mobile verification code sent to your email."
+                : "Enter the code sent to your registered email. Open the verification link in that email as well."}
             </p>
           )}
           {mode === "verify-email" && (
@@ -163,9 +230,38 @@ export default function CustomerAuth({ mode, query }) {
                   {label} <span aria-hidden="true">*</span>
                 </label>
                 <div
-                  className={type === "password" ? "auth-password" : undefined}
+                  className={
+                    [
+                      type === "password" ? "auth-password" : "",
+                      polished ? "login-input-wrap" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
                 >
+                  {polished && (
+                    <i
+                      className={`login-field-icon ${type === "password" ? "ri-lock-2-line" : key === "email" ? "ri-mail-line" : key === "phone" ? "ri-phone-line" : key === "username" ? "ri-at-line" : "ri-user-line"}`}
+                      aria-hidden="true"
+                    />
+                  )}
                   <input
+                    placeholder={
+                      polished
+                        ? {
+                            login: "Email, username or mobile number",
+                            name: "Your full name",
+                            username: "Choose a username",
+                            email: "you@example.com",
+                            phone: "10-digit mobile number",
+                            password:
+                              mode === "signup"
+                                ? "Create a password"
+                                : "Enter your password",
+                            confirmPassword: "Repeat your password",
+                          }[key]
+                        : undefined
+                    }
                     id={`auth-${key}`}
                     name={key}
                     type={type === "password" && visible[key] ? "text" : type}
@@ -260,6 +356,9 @@ export default function CustomerAuth({ mode, query }) {
               }
             >
               {busy ? "Please wait…" : title}
+              {polished && !busy && (
+                <i className="ri-arrow-right-line" aria-hidden="true" />
+              )}
             </button>
             {mode === "verify-phone" && (
               <button
@@ -278,10 +377,18 @@ export default function CustomerAuth({ mode, query }) {
               </button>
             )}
           </form>
+          {["login", "signup"].includes(mode) && (
+            <GoogleCustomerSignIn next={next} />
+          )}
           <div className="account-links">
             {mode === "login" ? (
               <>
-                <Link href={hrefWith("/signup", { next })}>Create account</Link>
+                <Link href={hrefWith("/signup", { next })}>
+                  {mode === "login" && (
+                    <span className="login-signup-label">New to Venuefy? </span>
+                  )}
+                  Create account
+                </Link>
                 <Link href="/forgot-password">Forgot password?</Link>
               </>
             ) : (

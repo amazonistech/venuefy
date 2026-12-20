@@ -19,8 +19,7 @@ export default function VenueSection({
           <p>{subtitle}</p>
         </div>
         <Link href={viewAllHref}>
-          View more{" "}
-          <i className="ri-arrow-right-long-line" aria-hidden="true" />
+          View all <i className="ri-arrow-right-long-line" aria-hidden="true" />
         </Link>
       </div>
       <div className="venue-grid">

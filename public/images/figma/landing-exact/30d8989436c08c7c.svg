@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="poker-hearts-fill (1) 2">
+<g id="Vector">
+<use xlink:href="#stroke0_0_18" fill="black" fill-opacity="0.3"/>
+<mask id="stroke1_0_18" fill="white">
+<use xlink:href="#stroke0_0_18"/>
+</mask>
+<path d="M1.66667 7.08333C1.66667 4.55202 3.71869 2.5 6.25 2.5C7.80013 2.5 9.1705 3.26954 10 4.44743C10.8295 3.26954 12.1998 2.5 13.75 2.5C16.2813 2.5 18.3333 4.55202 18.3333 7.08333C18.3333 13.3333 9.99992 17.9043 9.99992 17.9043C9.99992 17.9043 1.66667 13.3333 1.66667 7.08333Z" stroke-width="2" stroke="white" mask="url(#stroke1_0_18)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_18" d="M1.66667 7.08333C1.66667 4.55202 3.71869 2.5 6.25 2.5C7.80013 2.5 9.1705 3.26954 10 4.44743C10.8295 3.26954 12.1998 2.5 13.75 2.5C16.2813 2.5 18.3333 4.55202 18.3333 7.08333C18.3333 13.3333 9.99992 17.9043 9.99992 17.9043C9.99992 17.9043 1.66667 13.3333 1.66667 7.08333Z"/>
+</defs>
+</svg>

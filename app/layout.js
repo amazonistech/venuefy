@@ -15,6 +15,10 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./globals.css";
 import "./figma.css";
+import "./landing-reference.css";
+import "./customer-login.css";
+import "./venue-sidebar.css";
+import "./customer-flow.css";
 import ReduxProvider from "../components/ReduxProvider";
 
 export const metadata = {

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import CardCarousel from "./CardCarousel";
+import VenueBadge from "./VenueBadge";
 import { toggleSaved, useSaved } from "./useSaved";
 export default function ServiceCard({ service }) {
   const selected = useSaved().shortlist?.some((x) => x.id === service.id);
@@ -16,12 +17,9 @@ export default function ServiceCard({ service }) {
           href={href}
           name={service.name}
         />
-        {service.verified && (
-          <span className="verified">
-            <i className="ri-star-fill" /> Verified
-          </span>
-        )}
-        {service.sponsored && <span className="verified">Sponsor</span>}
+        <div className="venue-badges service-badges">
+          <VenueBadge venue={service} />
+        </div>
         <button
           className="favorite"
           type="button"

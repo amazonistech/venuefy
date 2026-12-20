@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import CardCarousel from "./CardCarousel";
+import VenueBadge from "./VenueBadge";
 import { toggleSaved, useSaved } from "./useSaved";
 
 export default function VenueCard({ venue, imageSlider = true }) {
@@ -26,18 +27,7 @@ export default function VenueCard({ venue, imageSlider = true }) {
           </Link>
         )}
         <div className="venue-badges">
-          {venue.founderPartner && (
-            <span className="founder-partner">Founder Partner</span>
-          )}
-          {venue.verified && (
-            <span className="verified">
-              <i className="ri-star-fill" /> Verified Venue
-            </span>
-          )}
-          {venue.sponsored && <span className="verified">Sponsored</span>}
-          {!venue.sponsored && venue.guestFavourite && (
-            <span className="verified">Guest Favourite</span>
-          )}
+          <VenueBadge venue={venue} />
         </div>
         <button
           type="button"
@@ -61,22 +51,39 @@ export default function VenueCard({ venue, imageSlider = true }) {
           </Link>
           {venue.rating ? (
             <span>
-              ★ {venue.rating} {venue.reviews ? `(${venue.reviews})` : ""}
+              <i className="ri-star-fill" aria-hidden="true" /> {venue.rating}
             </span>
           ) : null}
         </div>
         {venue.location && (
           <div className="muted card-location">
-            <i className="ri-map-pin-line" /> {venue.location}
+            <img
+              src="/images/figma/landing-exact/a62e7e75541a6107.svg"
+              alt=""
+            />{" "}
+            {venue.location}
           </div>
         )}
         {venue.guests && (
           <div className="muted card-guests">
-            <i className="ri-group-line" /> {venue.guests}
+            <img
+              src="/images/figma/landing-exact/5130eccb6ef6d272.svg"
+              alt=""
+            />{" "}
+            {venue.guests}
           </div>
         )}
         <div className="card-price">
-          {venue.price}{" "}
+          <strong>
+            {venue.rawPrice != null ? (
+              <>
+                <span className="card-currency">₹</span>
+                {venue.price.replace(/^₹\s*/, "")}
+              </>
+            ) : (
+              venue.price
+            )}
+          </strong>{" "}
           <small>
             {venue.rawPrice != null
               ? venue.isFixedPrice

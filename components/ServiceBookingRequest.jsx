@@ -83,7 +83,7 @@ export default function ServiceBookingRequest({
   return (
     <>
       <Header />
-      <main className="container account-content">
+      <main className="container account-content customer-flow-page customer-service-booking-page">
         <Link href="/services/list">← Browse services</Link>
         <section className="vf-panel">
           <h1>Request a service booking</h1>

@@ -17,7 +17,6 @@ export default function ContactPage({ subject }) {
     const body = Object.fromEntries(
       [...new FormData(form)].map(([key, value]) => [key, value.trim()]),
     );
-    if (!body.phone) delete body.phone;
     setBusy(true);
     setFeedback({});
     try {
@@ -33,7 +32,7 @@ export default function ContactPage({ subject }) {
   return (
     <>
       <Header />
-      <main>
+      <main className="customer-contact-page">
         <section className="editorial-hero">
           <div className="container">
             <span className="vf-kicker">Venuefy support</span>
@@ -70,14 +69,19 @@ export default function ContactPage({ subject }) {
               we can find the right record.
             </p>
           </aside>
-          <section className="vf-panel">
+          <section className="vf-panel contact-message-card">
+            <span className="flow-eyebrow">LET’S TALK</span>
             <h2>Send us a message</h2>
+            <p className="flow-intro">
+              Tell us what you need. We’re here to help with your next
+              celebration.
+            </p>
             <form className="vf-form" onSubmit={send}>
               <div className="vf-field-grid">
                 {[
                   ["name", "Full name", "text", 2, 100, true],
                   ["email", "Email address", "email", 0, 254, true],
-                  ["phone", "Phone (optional)", "tel", 0, 20, false],
+                  ["phone", "Phone number", "tel", 10, 20, true],
                   ["subject", "Subject", "text", 2, 200, true],
                 ].map(([key, label, type, min, max, required]) => (
                   <label key={key}>
@@ -85,10 +89,36 @@ export default function ContactPage({ subject }) {
                     {required && " *"}
                     <input
                       name={key}
+                      placeholder={
+                        {
+                          name: "Your full name",
+                          email: "you@example.com",
+                          phone: "Your mobile number",
+                          subject: "How can we help?",
+                        }[key]
+                      }
                       type={type}
                       minLength={min}
                       maxLength={max}
                       required={required}
+                      pattern={
+                        key === "phone" ? "[+0-9 ()-]{10,20}" : undefined
+                      }
+                      onInput={
+                        key === "phone"
+                          ? (event) => {
+                              const digits = event.currentTarget.value.replace(
+                                /\D/g,
+                                "",
+                              );
+                              event.currentTarget.setCustomValidity(
+                                digits.length >= 10 && digits.length <= 15
+                                  ? ""
+                                  : "Enter a valid phone number with 10 to 15 digits.",
+                              );
+                            }
+                          : undefined
+                      }
                       defaultValue={key === "subject" ? subject : undefined}
                       aria-invalid={Boolean(feedback.fields?.[key])}
                     />
@@ -102,6 +132,7 @@ export default function ContactPage({ subject }) {
                 Message *
                 <textarea
                   name="message"
+                  placeholder="Tell us a little more about your query…"
                   rows="5"
                   minLength="10"
                   maxLength="5000"
@@ -123,7 +154,8 @@ export default function ContactPage({ subject }) {
                 </p>
               )}
               <button type="submit" className="vf-button" disabled={busy}>
-                {busy ? "Sending…" : "Send message"}
+                {busy ? "Sending…" : "Send message"}{" "}
+                <i className="ri-arrow-right-line" aria-hidden="true" />
               </button>
             </form>
           </section>

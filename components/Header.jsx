@@ -19,7 +19,7 @@ export default function Header({ variant = "default" }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Venuefy home">
           <img
-            src={home ? "/images/figma/logo-light.svg" : "/images/logo2.png"}
+            src={home ? "/images/logo.png" : "/images/logo2.png"}
             alt="Venuefy™"
           />
         </Link>
@@ -64,7 +64,7 @@ export default function Header({ variant = "default" }) {
                 onClick={() => setOpen(!open)}
               >
                 List &amp; Manage Your Venue <small>Free</small>
-                <i className="ri-arrow-down-s-line" />
+                <i className="ri-arrow-down-s-line" aria-hidden="true" />
               </button>
               <div
                 id="partner-options"
@@ -72,14 +72,26 @@ export default function Header({ variant = "default" }) {
                 hidden={!open}
               >
                 <a href={partnerPortal + "/signup"}>
-                  <strong>
-                    List Your Venue <small>FREE</small>
-                  </strong>
-                  <span>Grow your business with Venuefy</span>
+                  <i
+                    className="ri-building-line partner-option-icon"
+                    aria-hidden="true"
+                  />
+                  <span className="partner-option-text">
+                    <strong>
+                      List Your Venue <small>FREE</small>
+                    </strong>
+                    <span>Gro your business with Venuefy</span>
+                  </span>
                 </a>
                 <a href={partnerPortal + "/login"}>
-                  <strong>Partner Login</strong>
-                  <span>Access your venue dashboard</span>
+                  <i
+                    className="ri-login-box-line partner-option-icon"
+                    aria-hidden="true"
+                  />
+                  <span className="partner-option-text">
+                    <strong>Partner Login</strong>
+                    <span>Access your venue dashboard</span>
+                  </span>
                 </a>
               </div>
             </div>
@@ -90,6 +102,7 @@ export default function Header({ variant = "default" }) {
             <>
               <Link
                 href="/compare"
+                className="header-utility-icon"
                 aria-label="Compare venues"
                 title="Compare and Shortlist"
               >
@@ -97,6 +110,7 @@ export default function Header({ variant = "default" }) {
               </Link>
               <Link
                 href="/shortlist"
+                className="header-utility-icon"
                 aria-label="Shortlisted venues"
                 title="Compare and Shortlist"
               >

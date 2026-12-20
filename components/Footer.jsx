@@ -122,14 +122,16 @@ export default function Footer() {
               ))}
             </div>
             <small>Customer Care</small>
-            <a href={`tel:${supportContacts.customer.tel}`}>
-              <i className="ri-phone-line" aria-hidden="true" />{" "}
-              {supportContacts.customer.phone}
-            </a>
-            <a href={`mailto:${company.support}`}>
-              <i className="ri-mail-line" aria-hidden="true" />{" "}
-              {company.support}
-            </a>
+            <div className="footer-contact-row">
+              <a href={`tel:${supportContacts.customer.tel}`}>
+                <i className="ri-phone-line" aria-hidden="true" />{" "}
+                {supportContacts.customer.phone}
+              </a>
+              <a href={`mailto:${company.support}`}>
+                <i className="ri-mail-line" aria-hidden="true" />{" "}
+                {company.support}
+              </a>
+            </div>
             <small className="app-coming">
               Coming Soon — Download the Venuefy App
             </small>

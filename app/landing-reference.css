@@ -1,0 +1,638 @@
+/* 01 Landing Page: inspected Figma layers; brand PDF overrides blue/gold/font. */
+:root {
+  --navy: #162d53;
+  --deep: #162d53;
+  --blue: #162d53;
+  --gold: #d4ad2d;
+  --venuefy-gold: #d4ad2d;
+  --venuefy-navy: #162d53;
+}
+body,
+.site-header,
+.finder,
+.hero-cities,
+.home-sections,
+.vf-footer {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+}
+.site-header .brand {
+  width: 185px;
+  height: 55.5px;
+}
+.site-header .brand img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.site-header .top-nav .partner-nav,
+.site-header .login-btn {
+  background: #162d53;
+  color: #d4ad2d;
+}
+.site-header .top-nav small {
+  background: #d4ad2d;
+  color: #162d53;
+}
+.site-header .top-nav {
+  border-color: #bac7d9;
+}
+.site-header .top-nav > a:hover,
+.site-header .top-nav > a:focus-visible {
+  text-decoration: none;
+}
+.vf-footer {
+  background: #162d53;
+}
+.site-hero {
+  background-image: url("/images/figma/landing-exact/b0c65f8e1b3c4977.png");
+  background-position: center;
+  background-size: cover;
+}
+.site-hero .hero-content h1 em {
+  color: #d4ad2d;
+}
+.home-sections > section:first-child > h2 {
+  color: #162d53;
+  font:
+    700 20px/27px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-card {
+  height: 271.469px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.venue-card .card-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 153.439px;
+  min-height: 153.439px;
+  flex: none;
+}
+.venue-card .card-image > a,
+.venue-card .card-carousel {
+  height: 100%;
+}
+.venue-card .card-body {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  background: #fff;
+  color: #222;
+  padding: 7px 11px 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+.venue-card .card-body .card-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  min-height: 20px;
+}
+.venue-card .card-body .card-title > a {
+  min-width: 0;
+  flex: 1;
+  color: #162d53;
+}
+.venue-card .card-body .card-title strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #162d53;
+  font:
+    700 15px/20px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-card .card-body .card-title > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #000;
+  font:
+    700 14px/20px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-card .card-title > span > i {
+  font-size: 18px;
+  line-height: 1;
+}
+.venue-card .card-body .card-location,
+.venue-card .card-body .card-guests {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #6c6c6c;
+  font:
+    500 10px/16px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-card .card-body .card-guests {
+  margin-top: auto;
+  padding-top: 9px;
+  font-size: 14px;
+  line-height: 19px;
+}
+.venue-card .card-location img,
+.venue-card .card-guests img {
+  flex: none;
+}
+.venue-card .card-body .card-price {
+  padding-top: 6px;
+  margin-top: 5px;
+  border-top: 1px solid #e5e5e5;
+  color: #000;
+  font:
+    500 12px/19px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-card .card-body .card-price > strong {
+  color: #850b19;
+  font-size: 16px;
+  font-weight: 600;
+}
+.venue-card .card-body .card-price small {
+  color: #000;
+  font-size: 12px;
+  font-weight: 500;
+}
+.venue-card .venue-badges {
+  top: 8px;
+  left: 8px;
+  right: 34px;
+}
+.venue-design-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: #162d53;
+  color: #fff;
+  white-space: nowrap;
+  font:
+    500 9px/12px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-design-badge .badge-icon {
+  width: 10px;
+  height: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.venue-design-badge.badge-premium {
+  border: 1px solid #d4ad2d;
+}
+.venue-card .favorite {
+  top: 9px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  color: #fff;
+  box-shadow: none;
+  font-size: 20px;
+  line-height: 24px;
+  text-shadow: 0 1px 3px #0005;
+}
+.venue-card .favorite[aria-pressed="true"] {
+  color: #df174b;
+}
+.venue-card .favorite:focus-visible {
+  outline: 2px solid #d4ad2d;
+  outline-offset: 2px;
+}
+.venue-card .carousel-dots {
+  top: auto;
+  bottom: 7px;
+}
+.venue-card .carousel-dots button {
+  width: 8px;
+  height: 8px;
+  background: #aaa;
+}
+.venue-card .carousel-dots button[aria-pressed="true"] {
+  width: 8px;
+  background: #fff;
+}
+@media (min-width: 1200px) {
+  .site-hero {
+    min-height: 644px;
+    height: 644px;
+  }
+  .site-hero .hero-content {
+    padding-top: 217px;
+    padding-bottom: 50px;
+    align-self: stretch;
+  }
+  .site-hero .hero-content h1 {
+    font:
+      700 49px/55px "Manrope Variable",
+      Manrope,
+      sans-serif;
+    margin: 0 auto 6px;
+    max-width: 620px;
+  }
+  .site-hero .hero-content > p {
+    font-size: 16px;
+    line-height: 25px;
+    margin: 0 auto 103px;
+  }
+  .site-hero .finder {
+    width: 790px;
+    height: 72px;
+    margin-top: 0;
+  }
+  .site-hero .hero-cities {
+    margin-top: 18px;
+  }
+  .home-sections {
+    padding-top: 38px;
+  }
+}
+@media (max-width: 1199px) {
+  .site-header .brand {
+    width: 150px;
+    height: 45px;
+  }
+}
+@media (max-width: 767px) {
+  .site-header .brand {
+    width: clamp(78px, 24vw, 132px);
+    height: 28px;
+  }
+  .venue-card {
+    height: 271.469px;
+  }
+  .venue-card .card-image {
+    height: 153.439px;
+    min-height: 153.439px;
+  }
+  .venue-card .card-body {
+    padding: 7px 8px 8px;
+  }
+  .venue-card .card-body .card-title strong {
+    font-size: 13px;
+  }
+  .venue-card .card-body .card-title > span {
+    font-size: 12px;
+  }
+  .venue-card .card-body .card-location {
+    font-size: 9px;
+  }
+  .venue-card .card-body .card-guests {
+    font-size: 11px;
+  }
+  .venue-card .card-body .card-price strong {
+    font-size: 14px;
+  }
+  .venue-card .card-body .card-price small {
+    font-size: 10px;
+  }
+  .venue-design-badge {
+    font-size: 8px;
+    padding: 0 5px;
+    gap: 2px;
+  }
+}
+
+.google-customer-signin {
+  margin-top: 22px;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #717171;
+}
+.auth-divider:before,
+.auth-divider:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e5e7eb;
+}
+.google-button-host {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+}
+.google-customer-signin .vf-error {
+  margin-top: 12px;
+}
+
+.venue-card .card-body .card-price .card-currency {
+  color: #000;
+  font-weight: 500;
+}
+
+/* Reset inherited paragraph margins so all card details fit below the photo. */
+.home-sections .venue-section .venue-card .card-body {
+  padding: 7px 11px 8px;
+  min-height: 0;
+}
+.venue-card .card-body .card-title,
+.venue-card .card-body .card-location,
+.venue-card .card-body .card-guests {
+  margin-bottom: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+.venue-card .card-body .card-location {
+  margin-top: 0;
+}
+.venue-card .card-body .card-price {
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .home-sections .venue-section .venue-card .card-body {
+    padding: 7px 8px 8px;
+  }
+}
+
+/* A transparent glass lens with a fading rim, shared by selected/hover states. */
+.site-header .top-nav > a {
+  padding: 10px 12px;
+  line-height: 20px;
+}
+.site-header
+  .top-nav
+  > a:is([aria-current="page"], :hover, :focus-visible)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffffff14, #ffffff04 65%, #ffffff0a);
+  box-shadow: inset 3px 3px 12px #ffffff08;
+  -webkit-backdrop-filter: blur(12px) saturate(105%);
+  backdrop-filter: blur(12px) saturate(105%);
+}
+.site-header
+  .top-nav
+  > a:is([aria-current="page"], :hover, :focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    #fffffff0 8%,
+    #ffffff10 46%,
+    #ffffff08 58%,
+    #ffffffc0 94%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.site-header .top-nav {
+  gap: 0;
+  padding: 5px;
+  box-shadow: inset 0 0 0 1px #ffffff20;
+}
+.home-header .top-nav {
+  background: #ffffff18;
+  border-color: #ffffff70;
+}
+.site-header .top-nav .partner-nav {
+  background: #1c4676;
+}
+@media (min-width: 768px) {
+  .site-header .top-nav > a {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .site-header .top-nav > a:first-child {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .site-header .top-nav > a:nth-child(2) {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+@media (max-width: 767px) {
+  .site-header .top-nav > a {
+    padding: 6px 5px;
+  }
+}
+
+/* Partner menu matches the supplied glass dropdown reference. */
+.site-header .partner-menu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: -5px;
+  height: 6px;
+}
+.site-header .partner-options {
+  top: calc(100% + 5px);
+  right: -5px;
+  width: 242px;
+  min-width: 242px;
+  padding: 10px 15px;
+  border: 1px solid #bac7d9;
+  border-radius: 0 0 17px 17px;
+  background: #ffffffb8;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 20px #071b3826;
+}
+.home-header .partner-options {
+  background: #ffffff24;
+  border-color: #ffffff66;
+}
+.site-header .partner-options a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 6px 0;
+  border-radius: 0;
+  color: #162d53;
+}
+.home-header .partner-options a {
+  color: #fff;
+}
+.site-header .partner-options a + a {
+  border-top: 1px solid #162d5340;
+  padding-top: 13px;
+  margin-top: 0;
+}
+.home-header .partner-options a + a {
+  border-color: #ffffffe0;
+}
+.site-header .partner-options a:hover {
+  background: transparent;
+}
+.site-header .partner-options a:hover .partner-option-text strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-header .partner-options .partner-option-icon {
+  font-size: 27px;
+  line-height: 1;
+}
+.site-header .partner-options .partner-option-text {
+  margin: 0;
+  font:
+    500 10px/14px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.site-header .partner-option-text strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 700;
+}
+.site-header .partner-option-text > span {
+  margin-top: 2px;
+  font:
+    400 10px/14px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.site-header .partner-option-text small {
+  background: #f3af28;
+  color: #162d53;
+  font:
+    500 9px/14px "Manrope Variable",
+    Manrope,
+    sans-serif;
+  padding: 1px 9px;
+}
+.site-header .top-nav .partner-nav > i {
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+}
+.site-header .header-actions > .header-utility-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  justify-content: center;
+  gap: 0;
+}
+.site-header .header-actions > .header-utility-icon > img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+}
+.site-header .header-actions > .header-utility-icon > i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .site-header .header-actions > .header-utility-icon {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+  }
+  .site-header .header-actions > .header-utility-icon > img {
+    width: 20px;
+    height: 20px;
+    max-width: 20px;
+    max-height: 20px;
+  }
+  .site-header .header-actions > .header-utility-icon > i {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 20px;
+  }
+}
+
+/* Align the footer logo with the brand description and social links. */
+.vf-footer .footer-brand > a:first-child {
+  justify-self: start;
+}
+.vf-footer .footer-brand > a:first-child img {
+  display: block;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Badge palette, outline icons and Premium rim from the supplied badge sheet. */
+.venue-design-badge {
+  background: #173f72;
+  color: #fff;
+  height: 23px;
+  border-radius: 999px;
+  gap: 4px;
+  padding: 0 9px;
+  font-weight: 400;
+  font-size: 10px;
+}
+.venue-design-badge .badge-icon {
+  width: 11px;
+  height: 11px;
+}
+.venue-design-badge .badge-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.venue-design-badge.badge-premium {
+  border: 1px solid #d4ad2d;
+}
+@media (max-width: 767px) {
+  .venue-design-badge {
+    height: 21px;
+    font-size: 8px;
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .venue-design-badge .badge-icon {
+    width: 10px;
+    height: 10px;
+  }
+}

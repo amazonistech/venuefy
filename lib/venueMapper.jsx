@@ -48,7 +48,7 @@ export function mapVenueCard(venue) {
       ? [venue.minGuests, venue.maxGuests].filter(Boolean).join("–") + " guests"
       : "",
     rawPrice: venue.price,
-    price: money(venue.price),
+    price: money(venue.price).replace(/\.00$/, ""),
     isFixedPrice: venue.isFixedPrice,
     image: getImageUrl(venue.coverImage || venue.images?.[0]),
     coordinates: coordinates(venue),

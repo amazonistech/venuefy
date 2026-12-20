@@ -493,7 +493,7 @@ export default function BookingRequest({
   return (
     <>
       <Header />
-      <main className="container account-content">
+      <main className="container account-content customer-flow-page customer-booking-page">
         <Link href={`/venue/${encodeURIComponent(id)}`}>← Back to venue</Link>
         <section className="vf-panel booking-request-panel">
           <span className="vf-kicker">Venue booking</span>

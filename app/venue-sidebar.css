@@ -1,0 +1,389 @@
+/* Venue detail sidebar: reference layout, backed by the selected package quote. */
+.venue-detail-layout > aside {
+  min-width: 0;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+}
+.venue-detail-layout > aside .vf-panel {
+  border: 1px solid #ddd;
+  border-radius: 11px;
+  padding: 20px;
+  margin-bottom: 13px;
+}
+.venue-detail-layout .booking-summary .starting-price > span {
+  color: #777;
+  font-size: 16px;
+  font-weight: 500;
+}
+.venue-detail-layout .booking-summary .starting-price h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  margin: 4px 0 8px;
+  font:
+    750 31px/1.25 "Manrope Variable",
+    Manrope,
+    sans-serif;
+  color: #0c234a;
+}
+.venue-detail-layout .booking-summary .starting-price h2 small {
+  color: #777;
+  font-size: 15px;
+  font-weight: 500;
+}
+.venue-detail-layout .booking-summary .starting-price p {
+  margin: 0 0 7px;
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: left;
+  color: #777;
+}
+.venue-detail-layout .booking-summary .starting-price > small {
+  display: block;
+  color: #6f7785;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+.venue-detail-layout .venue-booking-tabs {
+  display: flex;
+  border: 1px solid #0c234a;
+  border-radius: 99px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  margin: 8px 0 15px;
+}
+.venue-detail-layout .venue-booking-tabs > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 5px;
+  color: #0c234a;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 16px;
+}
+.venue-detail-layout .venue-booking-tabs > a[aria-current] {
+  border-radius: 99px;
+  color: #fff;
+  background: #0c234a;
+}
+.venue-detail-layout .venue-booking-tabs > a i {
+  font-size: 17px;
+}
+.venue-detail-layout .booking-summary > .vf-form {
+  gap: 10px;
+}
+.venue-detail-layout .venue-booking-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.venue-detail-layout .venue-booking-fields > label {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  background: #f7f7f7;
+  border-radius: 11px;
+  color: #0c234a;
+  font-size: 11px;
+}
+.venue-detail-layout .venue-booking-fields label > span {
+  display: block;
+  margin-bottom: 3px;
+}
+.venue-detail-layout .venue-booking-fields label > i {
+  position: absolute;
+  right: 11px;
+  top: 25px;
+  color: #111;
+  font-size: 18px;
+}
+.venue-detail-layout .venue-booking-fields input {
+  margin: 0;
+  padding: 0 21px 0 0;
+  width: 100%;
+  min-height: 21px;
+  font:
+    400 10px/21px "Manrope Variable",
+    Manrope,
+    sans-serif;
+  color: #111;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.venue-detail-layout .booking-summary .vf-form > label {
+  color: #0c234a;
+  font-size: 11px;
+}
+.venue-detail-layout .booking-summary select {
+  font-size: 11px;
+  padding: 9px 10px;
+  border-color: #dce4ef;
+  border-radius: 9px;
+  background: #fff;
+}
+.venue-detail-layout .venue-booking-cost {
+  padding: 12px;
+  border-radius: 15px;
+  background: #f4f7ff;
+}
+.venue-detail-layout .venue-booking-cost h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 6px;
+  color: #0c234a;
+  font:
+    650 12px/17px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-detail-layout .venue-booking-cost h3 > i {
+  font-size: 27px;
+  line-height: 1;
+}
+.venue-detail-layout .venue-booking-cost h3 small {
+  display: block;
+  color: #929292;
+  font-size: 8px;
+  line-height: 12px;
+  font-weight: 400;
+}
+.venue-detail-layout .venue-booking-cost dl {
+  margin: 0;
+}
+.venue-detail-layout .venue-booking-cost dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #dce6fc;
+  border-bottom: 0;
+}
+.venue-detail-layout .venue-booking-cost dt {
+  color: #0c234a;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 500;
+}
+.venue-detail-layout .venue-booking-cost dt small {
+  display: block;
+  color: #8b8b8b;
+  font-size: 8px;
+  line-height: 12px;
+  font-weight: 400;
+}
+.venue-detail-layout .venue-booking-cost dd {
+  margin: 0;
+  color: #0c234a;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: right;
+  max-width: 135px;
+  overflow-wrap: anywhere;
+}
+.venue-detail-layout .venue-booking-cost dl > div:last-child dd {
+  font-size: 17px;
+}
+.venue-detail-layout .venue-booking-cost > small {
+  display: block;
+  margin-top: 6px;
+  color: #7b8290;
+  font-size: 8px;
+  line-height: 12px;
+}
+.venue-detail-layout .booking-summary form > .vf-button {
+  margin-top: 0;
+  border-radius: 99px;
+  min-height: 42px;
+  padding: 11px 7px;
+  background: #1c4474;
+  border-color: #1c4474;
+  color: #fff;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 650;
+  gap: 7px;
+  white-space: normal;
+}
+.venue-detail-layout .booking-summary form > .vf-button i {
+  color: #e4a52b;
+  font-size: 22px;
+}
+.venue-booking-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #929292;
+  font-size: 9px;
+  line-height: 15px;
+}
+.venue-detail-layout > aside .booking-trust {
+  padding: 17px 18px;
+  background: #d9f2eb !important;
+  border-color: #00a76f !important;
+}
+.venue-detail-layout .booking-trust h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 12px;
+  color: #0c294a;
+  font:
+    750 19px/26px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-detail-layout .booking-trust h2 > i {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex: none;
+  border-radius: 50%;
+  color: white;
+  background: #00a76f;
+  font-size: 18px;
+}
+.venue-detail-layout .booking-trust ul {
+  display: grid;
+  gap: 11px;
+  padding: 0 4px;
+  margin: 0;
+  list-style: none;
+}
+.venue-detail-layout .booking-trust li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #0c294a;
+  font:
+    500 12px/19px "Manrope Variable",
+    Manrope,
+    sans-serif;
+}
+.venue-detail-layout .booking-trust li > i {
+  color: #00a76f;
+  font-size: 18px;
+  line-height: 1;
+  flex: none;
+}
+.venue-detail-layout > aside .venue-team {
+  display: grid;
+  gap: 11px;
+  padding: 20px 13px 14px;
+}
+.venue-detail-layout .venue-team-info {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.venue-detail-layout .venue-team-info img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.venue-detail-layout .venue-team-info h2 {
+  color: #111;
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 600;
+  margin: 0 0 3px;
+}
+.venue-detail-layout .venue-team-info small {
+  display: block;
+  color: #222;
+  font-size: 9px;
+  line-height: 15px;
+}
+.venue-detail-layout .venue-team-info .venue-listed-date {
+  font-size: 12px;
+  line-height: 18px;
+}
+.venue-detail-layout .venue-team-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.venue-detail-layout .venue-team .vf-button {
+  min-height: 39px;
+  border: 0;
+  border-radius: 99px;
+  background: #1c4474;
+  color: #fff;
+  font:
+    550 11px/17px "Manrope Variable",
+    Manrope,
+    sans-serif;
+  padding: 9px;
+  gap: 8px;
+}
+.venue-detail-layout .venue-team-actions .vf-button:first-child {
+  background: #e7f0ff;
+  color: #1c4474;
+  font-weight: 700;
+}
+.venue-detail-layout .venue-team-actions .vf-button:last-child {
+  background: #d9f2eb;
+  color: #111;
+  font-weight: 700;
+}
+.venue-detail-layout .venue-team-actions .vf-button:last-child i {
+  color: #00a76f;
+  font-size: 21px;
+}
+.venue-detail-layout .venue-team .vf-button > i {
+  font-size: 17px;
+}
+.venue-detail-layout .venue-things-to-know h2 {
+  text-align: center;
+  color: #1c4474;
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+.venue-detail-layout .venue-things-to-know .venue-policies {
+  display: grid;
+  gap: 19px;
+  margin: 0;
+}
+.venue-detail-layout .venue-things-to-know .venue-policies > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 18px;
+  border: 0;
+  padding: 0;
+}
+.venue-detail-layout .venue-things-to-know dt {
+  color: #111;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 17px;
+}
+.venue-detail-layout .venue-things-to-know dd {
+  color: #111;
+  font-size: 10px;
+  line-height: 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .venue-detail-layout > aside {
+    width: 100%;
+  }
+  .venue-detail-layout .booking-summary .starting-price h2 {
+    font-size: 32px;
+  }
+}
