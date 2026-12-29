@@ -19,6 +19,7 @@ import "./landing-reference.css";
 import "./customer-login.css";
 import "./venue-sidebar.css";
 import "./customer-flow.css";
+import "./homepage-final.css";
 import ReduxProvider from "../components/ReduxProvider";
 
 export const metadata = {

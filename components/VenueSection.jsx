@@ -2,6 +2,7 @@ import Link from "next/link";
 import VenueCard from "./VenueCard";
 
 export default function VenueSection({
+  homepage = false,
   title,
   subtitle,
   venues = [],
@@ -28,6 +29,7 @@ export default function VenueSection({
             key={venue.id || venue.slug || venue.name}
             venue={venue}
             imageSlider
+            homepage={homepage}
           />
         ))}
       </div>

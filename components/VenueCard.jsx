@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import CardCarousel from "./CardCarousel";
 import VenueBadge from "./VenueBadge";
 import { toggleSaved, useSaved } from "./useSaved";
 
-export default function VenueCard({ venue, imageSlider = true }) {
-  const { shortlist = [] } = useSaved();
+export default function VenueCard({ venue, imageSlider = true, homepage = false }) {
+  const { shortlist = [], compare = [] } = useSaved();
+  const [notice,setNotice] = useState("");
   const selected = shortlist.some(({ id }) => id === venue.id);
   return (
     <article className="venue-card">
@@ -16,6 +18,7 @@ export default function VenueCard({ venue, imageSlider = true }) {
             images={venue.images || (venue.image ? [venue.image] : [])}
             href={venue.href}
             name={venue.name}
+            autoPlay={homepage}
           />
         ) : (
           <Link href={venue.href} aria-label={venue.name}>
@@ -27,8 +30,9 @@ export default function VenueCard({ venue, imageSlider = true }) {
           </Link>
         )}
         <div className="venue-badges">
-          <VenueBadge venue={venue} />
+          {homepage ? (venue.founderPartner && <VenueBadge venue={{founderPartner:true}} />) : <VenueBadge venue={venue} />}
         </div>
+        {homepage && <button type="button" className="home-card-compare" aria-label={`Compare ${venue.name}`} aria-pressed={compare.some(item=>item.id===venue.id)} onClick={()=>setNotice(toggleSaved("compare",venue))}><img src="/images/figma/home-final/compare.svg" alt="" /></button>}
         <button
           type="button"
           className="favorite"
@@ -44,14 +48,16 @@ export default function VenueCard({ venue, imageSlider = true }) {
           />
         </button>
       </div>
+      {notice && <p role="status" className="home-card-notice">{notice}</p>}
       <div className="card-body">
         <div className="card-title">
           <Link href={venue.href}>
             <strong>{venue.name}</strong>
           </Link>
-          {venue.rating ? (
+          {homepage || venue.rating ? (
             <span>
-              <i className="ri-star-fill" aria-hidden="true" /> {venue.rating}
+              <i className="ri-star-fill" aria-hidden="true" /> {venue.rating || 0}
+              {homepage && <small className="home-review-count" aria-label={`${venue.reviews || 0} reviews`}>({venue.reviews || 0})</small>}
             </span>
           ) : null}
         </div>
@@ -61,7 +67,7 @@ export default function VenueCard({ venue, imageSlider = true }) {
               src="/images/figma/landing-exact/a62e7e75541a6107.svg"
               alt=""
             />{" "}
-            {venue.location}
+            <span>{venue.location}</span>
           </div>
         )}
         {venue.guests && (
@@ -70,7 +76,7 @@ export default function VenueCard({ venue, imageSlider = true }) {
               src="/images/figma/landing-exact/5130eccb6ef6d272.svg"
               alt=""
             />{" "}
-            {venue.guests}
+            <span>{venue.guests}</span>
           </div>
         )}
         <div className="card-price">

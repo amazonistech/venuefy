@@ -3,7 +3,7 @@ import Link from "next/link";
 import CardCarousel from "./CardCarousel";
 import VenueBadge from "./VenueBadge";
 import { toggleSaved, useSaved } from "./useSaved";
-export default function ServiceCard({ service }) {
+export default function ServiceCard({ service, homepage = false }) {
   const selected = useSaved().shortlist?.some((x) => x.id === service.id);
   const href =
     service.href || `/services/${encodeURIComponent(service.id)}/book`;
@@ -18,7 +18,7 @@ export default function ServiceCard({ service }) {
           name={service.name}
         />
         <div className="venue-badges service-badges">
-          <VenueBadge venue={service} />
+          {homepage ? (service.founderPartner && <VenueBadge venue={{founderPartner:true}} />) : <VenueBadge venue={service} />}
         </div>
         <button
           className="favorite"

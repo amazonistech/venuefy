@@ -1,10 +1,11 @@
 "use client";
 import { useRef } from "react";
-export default function VenueTypeStrip({ children, action }) {
+export default function VenueTypeStrip({ children, action, leading }) {
   const start = useRef(null),
     dragged = useRef(false);
   return (
-    <div className="venue-type-layout">
+    <div className={`venue-type-layout ${leading ? "has-fixed-filter" : ""}`}>
+      {leading && <div className="venue-type-leading">{leading}</div>}
       <div
         className="type-chips venue-type-scroll"
         aria-label="Venue types"

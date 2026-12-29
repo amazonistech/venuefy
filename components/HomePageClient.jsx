@@ -1,5 +1,5 @@
 "use client";
-import { upperVenueCategories } from "../lib/categoryGroups";
+import HomepageFilters from "./HomepageFilters";
 
 import Link from "next/link";
 import Header from "./Header";
@@ -16,6 +16,7 @@ import { getImageUrl, mapServiceCard, mapVenueCard } from "../lib/venueMapper";
 
 export default function HomePageClient() {
   const [locationsOpen, setLocationsOpen] = useState(false);
+  const [filters,setFilters] = useState({});
   const [serviceCategory, setServiceCategory] = useState("");
   const services = usePublicData(
     hrefWith("/services/public", { limit: 8, category: serviceCategory }),
@@ -23,9 +24,9 @@ export default function HomePageClient() {
   const serviceCategories = usePublicData(
     "/service-categories/public?limit=30",
   );
-  const venues = usePublicData("/venue/public?limit=24");
+  const venues = usePublicData(hrefWith("/venue/public",{limit:24,...filters}));
   const cities = usePublicData("/cities/public?limit=18");
-  const categories = usePublicData("/venue-categories/public?limit=30");
+  const categories = usePublicData("/venue-categories/public?limit=100");
   const cards = (venues.data?.venues || []).map(mapVenueCard);
   const cityCards = (cities.data?.cities || []).map((city) => ({
     name: city.name,
@@ -37,7 +38,7 @@ export default function HomePageClient() {
   }));
   const allCategories =
     categories.data?.categories || categories.data?.venueCategories || [];
-  const types = upperVenueCategories(allCategories);
+  const types = allCategories.filter(item=>item.isActive!==false);
   const destination = allCategories.filter((item) =>
     /destination|resort|palace|farmhouse|outdoor|beach|mountain/i.test(
       item.name,
@@ -56,7 +57,7 @@ export default function HomePageClient() {
   );
   const popularCards = (popular.data?.venues || []).map(mapVenueCard);
   return (
-    <>
+    <div className="homepage-final">
       <Header variant="home" />
       <main>
         <section className="site-hero">
@@ -69,7 +70,7 @@ export default function HomePageClient() {
               Discover verified venues for wedding, parties corporate Venue and
               more
             </p>
-            <SearchBar />
+            <SearchBar filters={{eventType:"wedding"}} />
             <div className="hero-cities" aria-label="Popular locations">
               {cityCards.slice(0, 6).map(({ name, href }) => (
                 <Link href={href} key={name}>
@@ -108,6 +109,7 @@ export default function HomePageClient() {
           <section>
             <h2>Explore by Venue type</h2>
             <VenueTypeStrip
+              leading={<HomepageFilters categories={types} filters={filters} onApply={setFilters} />}
               action={
                 <Link
                   className="instant-booking"
@@ -117,12 +119,6 @@ export default function HomePageClient() {
                 </Link>
               }
             >
-              <Link
-                className="outline-chip active-chip"
-                href="/venues#catalog-filters"
-              >
-                <i className="ri-equalizer-line" /> Filter
-              </Link>
               {types.map((item) => (
                 <Link
                   className="outline-chip"
@@ -132,25 +128,7 @@ export default function HomePageClient() {
                     item._id ? { category: item._id } : { search: item.name },
                   )}
                 >
-                  <i
-                    className={
-                      item.icon && /^ri-[a-z0-9-]+$/.test(item.icon)
-                        ? item.icon
-                        : /destination/i.test(item.name)
-                          ? "ri-plane-fill"
-                          : /banq|benq/i.test(item.name)
-                            ? "ri-bank-line"
-                            : /farm/i.test(item.name)
-                              ? "ri-tree-line"
-                              : /resort/i.test(item.name)
-                                ? "ri-tree-fill"
-                                : /lawn/i.test(item.name)
-                                  ? "ri-leaf-line"
-                                  : /corporate/i.test(item.name)
-                                    ? "ri-briefcase-line"
-                                    : "ri-building-line"
-                    }
-                  />{" "}
+                  {item.iconImage ? <img src={getImageUrl(item.iconImage)} alt="" /> : <i className={item.icon && /^ri-[a-z0-9-]+$/.test(item.icon) ? item.icon : "ri-building-line"} aria-hidden="true" />}{" "}
                   {item.name}
                 </Link>
               ))}
@@ -170,6 +148,7 @@ export default function HomePageClient() {
             </p>
           )}
           <VenueSection
+            homepage
             limit={5}
             title="Top Venue Near You"
             subtitle="Handpicked Venue in your city"
@@ -177,6 +156,7 @@ export default function HomePageClient() {
             viewAllHref="/venues"
           />
           <VenueSection
+            homepage
             limit={5}
             title="Destination Wedding in India"
             subtitle="From Royal Palace to serene beaches"
@@ -184,6 +164,7 @@ export default function HomePageClient() {
             viewAllHref="/venues?eventType=wedding"
           />
           <VenueSection
+            homepage
             limit={5}
             title="Premium Venue"
             subtitle="Your most important special moment"
@@ -192,6 +173,7 @@ export default function HomePageClient() {
           />
           {firstCity && (
             <VenueSection
+            homepage
               limit={5}
               title="Popular in Your City"
               subtitle="Handpicked Venue in your city"
@@ -240,6 +222,7 @@ export default function HomePageClient() {
             })}
           />
           <ServiceSection
+            homepage
             services={(services.data?.services || []).map(mapServiceCard)}
             categories={
               serviceCategories.data?.categories ||
@@ -253,7 +236,7 @@ export default function HomePageClient() {
           />
         </div>
       </main>
-      <Footer locations={cityCards} />
-    </>
+      <Footer homepage locations={cityCards} categories={allCategories} />
+    </div>
   );
 }

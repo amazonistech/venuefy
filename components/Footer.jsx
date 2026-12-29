@@ -1,3 +1,4 @@
+import HomepageFooterExplore from "./HomepageFooterExplore";
 import { supportContacts } from "../lib/supportContacts";
 import Link from "next/link";
 import { PublishedPolicyLinks } from "./PublishedPolicy";
@@ -52,7 +53,7 @@ const socials = [
   ["WhatsApp", "whatsapp", "https://wa.me/919311494766"],
 ];
 
-export default function Footer() {
+export default function Footer({homepage=false,locations=[],categories=[]}) {
   const cities = places.map(([name, subtitle, search]) => ({
     name,
     subtitle,
@@ -61,7 +62,7 @@ export default function Footer() {
   return (
     <footer className="footer vf-footer">
       <div className="container">
-        <section className="footer-explore">
+        {homepage ? <HomepageFooterExplore places={places} locations={locations} categories={categories} /> : <section className="footer-explore">
           <h2>Explore Popular Venue & Location</h2>
           <div className="footer-top-links">
             <Link href="/venues">Popular</Link>
@@ -91,7 +92,7 @@ export default function Footer() {
               Show more <i className="ri-arrow-down-s-line" />
             </Link>
           </div>
-        </section>
+        </section>}
         <div className="footer-links">
           <div className="footer-brand">
             <Link href="/">

@@ -3,6 +3,7 @@ import { getImageUrl } from "../lib/venueMapper";
 import ServiceCard from "./ServiceCard";
 
 export default function ServiceSection({
+  homepage = false,
   services = [],
   categories = [],
   selectedCategory = "",
@@ -81,7 +82,7 @@ export default function ServiceSection({
           {[...new Map(services.map((item) => [item.id, item])).values()]
             .slice(0, 10)
             .map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <ServiceCard key={service.id} service={service} homepage={homepage} />
             ))}
         </div>
       )}

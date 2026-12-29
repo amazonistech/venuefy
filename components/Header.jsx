@@ -19,7 +19,7 @@ export default function Header({ variant = "default" }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Venuefy home">
           <img
-            src={home ? "/images/logo.png" : "/images/logo2.png"}
+            src={home ? "/images/figma/home-final/logo.svg" : "/images/logo2.png"}
             alt="Venuefy™"
           />
         </Link>
@@ -106,7 +106,7 @@ export default function Header({ variant = "default" }) {
                 aria-label="Compare venues"
                 title="Compare and Shortlist"
               >
-                <img src="/images/figma/compare.svg" alt="" />
+                <img src={home ? "/images/figma/home-final/compare.svg" : "/images/figma/compare.svg"} alt="" />
               </Link>
               <Link
                 href="/shortlist"

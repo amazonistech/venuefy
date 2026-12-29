@@ -1,0 +1,74 @@
+/* Final client corrections are deliberately scoped to the homepage. */
+.homepage-final { --navy:#162d53; --deep:#162d53; --blue:#162d53; --gold:#d4ad2d; --venuefy-gold:#d4ad2d; --venuefy-navy:#162d53; }
+.homepage-final .home-header .brand { width:185.111px; height:38.136px; }
+.homepage-final .home-header .brand img { display:block; width:185.111px; height:auto; max-width:100%; max-height:none; }
+.homepage-final .home-header .top-nav { width:410px; min-height:53px; justify-content:space-between; padding:4px; }
+.homepage-final .home-header .top-nav > a { font-size:14px; font-weight:500; }
+.homepage-final .home-header .top-nav .partner-nav { background:#162d53; color:#d4ad2d; min-height:41px; }
+.homepage-final .home-header .partner-options a,.homepage-final .home-header .partner-option-text,.homepage-final .home-header .partner-option-text strong,.homepage-final .home-header .partner-option-text > span,.homepage-final .home-header .partner-option-icon { color:#000; }
+.homepage-final .home-header .partner-options { background:#ffffff70; }
+.homepage-final .home-header .top-nav small,.homepage-final .home-header .partner-option-text small { background:#d4ad2d; color:#162d53; }
+.homepage-final .home-header .login-btn { background:#162d53; border-color:#162d53; color:#d4ad2d !important; }
+.homepage-final .home-header .header-utility-icon > img { width:18px; height:22px; max-width:none; max-height:none; filter:none; }
+.homepage-final .site-hero h1 { font-weight:700; }
+.homepage-final .site-hero h1 em { color:#d4ad2d; }
+.homepage-final .site-hero .finder { border:0; }
+.homepage-final .site-hero .finder button { background:#162d53; color:#d4ad2d; }
+.homepage-final .hero-cities > a,.homepage-final .city-picker-toggle { background:#162d53; color:#fff; }
+.homepage-final .hero-cities > a:first-child { background:#d4ad2d; color:#162d53; }
+.homepage-final .venue-type-layout.has-fixed-filter { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; }
+.homepage-final .venue-type-leading { flex:none; }
+.homepage-final .venue-type-scroll { min-width:0; }
+.homepage-final .outline-chip { background:#fff; color:#111; border-color:#d9dfe8; min-height:40px; padding:8px 12px; font-size:10px; font-weight:500; }
+.homepage-final .outline-chip img { width:18px; height:18px; object-fit:contain; }
+.homepage-final .outline-chip i { color:inherit; font-size:17px; }
+.homepage-final .outline-chip.active-chip { background:#162d53; color:#fff; border-color:#162d53; }
+.homepage-final .venue-type-action { padding-left:18px; border-left:1px solid #162d53; }
+.homepage-final .instant-booking { background:#d4ad2d14; border:1px solid #d4ad2d; color:#162d53; font-weight:700; min-height:40px; }
+.homepage-final .instant-booking i { color:#d4ad2d; }
+.homepage-final .venue-card .card-location { font-size:10px; }
+.homepage-final .venue-card .card-guests { font-size:15px; }
+.homepage-final .venue-card .card-location span,.homepage-final .venue-card .card-guests span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.homepage-final .venue-card .card-body .card-price > strong,.homepage-final .venue-card .card-body .card-price .card-currency { color:#a33333; }
+.homepage-final .venue-design-badge.badge-founder { height:25.3px; background:#162d53; }
+.homepage-final .venue-design-badge:not(.badge-founder) { display:none; }
+.homepage-final .venue-card .card-title > span { gap:2px; flex-shrink:0; font-size:12px; }
+.homepage-final .venue-card .card-body .home-review-count { color:#666; font-size:9px; font-weight:500; }
+.homepage-final .home-card-compare { position:absolute; right:7px; top:40px; border:0; background:#162d5366; width:24px; height:27px; display:grid; place-items:center; border-radius:5px; z-index:3; }
+.homepage-final .home-card-compare img { width:18px; height:22px; }
+.homepage-final .home-card-compare[aria-pressed="true"] { background:#162d53; outline:1px solid #d4ad2d; }
+.homepage-final .home-card-notice { position:absolute; inset:auto 5px 5px; background:#fff; color:#162d53; font-size:10px; z-index:5; padding:8px; border:1px solid #d4ad2d; border-radius:7px; }
+.homepage-final .home-carousel-controls { position:absolute; top:50%; inset-inline:6px; transform:translateY(-50%); display:flex; justify-content:space-between; pointer-events:none; opacity:0; transition:opacity .15s; }
+.homepage-final .card-carousel:hover .home-carousel-controls,.homepage-final .card-carousel:focus-within .home-carousel-controls { opacity:1; }
+.homepage-final .home-carousel-controls button { pointer-events:auto; width:24px; height:24px; border:1px solid #ddd; border-radius:50%; background:#fff; color:#162d53; display:grid; place-items:center; padding:0; font-size:18px; }
+.homepage-final .city-card-content small i,.homepage-final .service-master-card > span i { color:#d4ad2d; }
+.homepage-final .vf-footer { background:#162d53; }
+.homepage-final .vf-footer .socials a,.homepage-final .vf-footer .footer-show-more i { color:#d4ad2d; }
+.homepage-final .vf-footer .footer-col h3::after,.homepage-final .vf-footer .footer-top-links { border-color:#d4ad2d; }
+.homepage-final .footer-top-links > button { position:relative; border:0; padding:0 0 10px; margin:0; background:none; color:#c3ccdb; font:500 11px/18px "Manrope Variable",Manrope,sans-serif; white-space:nowrap; }
+.homepage-final .footer-top-links > button[aria-selected="true"] { color:#fff; }
+.homepage-final .footer-top-links > button[aria-selected="true"]::after { content:""; position:absolute; height:2px; bottom:-1px; left:0; right:0; background:#d4ad2d; }
+.homepage-final button.footer-show-more { text-align:left; align-self:start; padding:0; border:0; background:none; color:#fff; font:inherit; }
+.homepage-filter-dialog { width:min(460px,calc(100% - 28px)); max-height:90vh; border:1px solid #dce2eb; border-radius:16px; padding:24px; color:#162d53; box-shadow:0 18px 70px #162d5340; }
+.homepage-filter-dialog::backdrop { background:#162d5366; }
+.home-filter-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.home-filter-heading h2 { margin:0; font-size:20px; color:#162d53; }
+.home-filter-heading button { border:0; background:none; color:#162d53; font-size:22px; }
+.home-filter-actions { display:flex; justify-content:space-between; gap:12px; }
+.homepage-filter-dialog .vf-button { border-color:#162d53; background:#162d53; color:#fff; }
+.homepage-filter-dialog .vf-button.outline { background:#fff; color:#162d53; }
+@media(max-width:1199px) { .homepage-final .home-header .top-nav { width:auto; } }
+@media(max-width:767px) {
+ .homepage-final .home-header .brand { width:clamp(78px,24vw,132px); height:auto; }
+ .homepage-final .home-header .top-nav { min-height:0; padding:4px 7px; }
+ .homepage-final .home-header .top-nav > a { font-size:12px; }
+ .homepage-final .home-header .header-utility-icon > img { width:16px; height:19.555px; }
+ .homepage-final .venue-type-layout.has-fixed-filter { gap:7px; }
+ .homepage-final .outline-chip { padding:7px; font-size:9px; min-height:35px; }
+ .homepage-final .venue-type-action { padding-left:8px; }
+ .homepage-final .instant-booking { min-height:35px; padding:8px; font-size:9px; }
+ .homepage-final .venue-design-badge.badge-founder { height:23.1px; }
+ .homepage-final .venue-card .card-title > span { font-size:11px; }
+ .homepage-final .venue-card .card-body .home-review-count { font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .homepage-final .home-carousel-controls { transition:none; } }
