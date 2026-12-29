@@ -486,3 +486,28 @@
   box-shadow: none;
   border: 0;
 }
+
+/* Responsive photos keep the existing geometry and text overlays. */
+.city-card,
+.service-master-card {
+  position: relative;
+  overflow: hidden;
+}
+.responsive-city-shade,
+.responsive-service-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.responsive-city-shade {
+  background: linear-gradient(0deg, rgba(22, 45, 83, 0.9), transparent 65%);
+}
+.responsive-service-shade {
+  background: linear-gradient(0deg, #162d53cc, transparent);
+}
+.city-card-content,
+.service-master-card > strong,
+.service-master-card > span:not(.responsive-service-shade) {
+  position: relative;
+  z-index: 1;
+}

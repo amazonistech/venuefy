@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import ResponsiveImage from "./ResponsiveImage";
 export default function CardCarousel({
   images = [],
   href,
@@ -60,7 +61,8 @@ export default function CardCarousel({
       <Link href={href} aria-label={name}>
         {count ? (
           photos.map((src, i) => (
-            <img
+            <ResponsiveImage
+              fill
               key={src}
               src={src}
               alt=""

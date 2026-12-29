@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ResponsiveImage from "./ResponsiveImage";
 import CardCarousel from "./CardCarousel";
 import VenueBadge from "./VenueBadge";
 import { toggleSaved, useSaved } from "./useSaved";
@@ -25,7 +26,12 @@ export default function VenueCard({
         ) : (
           <Link href={venue.href} aria-label={venue.name}>
             {venue.image || venue.images?.[0] ? (
-              <img src={venue.image || venue.images[0]} alt="" loading="lazy" />
+              <ResponsiveImage
+                fill
+                src={venue.image || venue.images[0]}
+                alt=""
+                loading="lazy"
+              />
             ) : (
               <i className="ri-building-line" aria-hidden="true" />
             )}

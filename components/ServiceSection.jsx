@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ResponsiveImage from "./ResponsiveImage";
 import { getImageUrl } from "../lib/venueMapper";
 import ServiceCard from "./ServiceCard";
 
@@ -64,10 +65,15 @@ export default function ServiceSection({
               ? `/services/list?category=${selectedCategory}`
               : "/services"
           }
-          style={{
-            backgroundImage: `linear-gradient(0deg,#071b38cc,transparent),url("${getImageUrl(master?.image) || "/images/figma/service-couple.png"}")`,
-          }}
         >
+          <ResponsiveImage
+            fill
+            src={
+              getImageUrl(master?.image) || "/images/figma/service-couple.png"
+            }
+            alt=""
+          />
+          <span className="responsive-service-shade" aria-hidden="true" />
           <strong>
             {categories.find((c) => c._id === selectedCategory)?.name ||
               "Wedding Services"}
@@ -82,7 +88,11 @@ export default function ServiceSection({
           {[...new Map(services.map((item) => [item.id, item])).values()]
             .slice(0, 10)
             .map((service) => (
-              <ServiceCard key={service.id} service={service} homepage={homepage} />
+              <ServiceCard
+                key={service.id}
+                service={service}
+                homepage={homepage}
+              />
             ))}
         </div>
       )}

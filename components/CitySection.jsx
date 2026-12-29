@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import ResponsiveImage from "./ResponsiveImage";
 import usePublicData from "./usePublicData";
 import { hrefWith } from "../lib/publicApi";
 function Count({ card }) {
@@ -48,32 +49,15 @@ export default function CitySection({
             </div>
           );
           return card.href ? (
-            <Link
-              className="city-card"
-              href={card.href}
-              key={card.name}
-              style={
-                card.image
-                  ? {
-                      backgroundImage: `linear-gradient(0deg,rgba(22,45,83,.9),transparent 65%),url("${card.image}")`,
-                    }
-                  : undefined
-              }
-            >
+            <Link className="city-card" href={card.href} key={card.name}>
+              {card.image && <ResponsiveImage fill src={card.image} alt="" />}
+              <span className="responsive-city-shade" aria-hidden="true" />
               {content}
             </Link>
           ) : (
-            <article
-              className="city-card"
-              key={card.name}
-              style={
-                card.image
-                  ? {
-                      backgroundImage: `linear-gradient(0deg,rgba(22,45,83,.9),transparent 65%),url("${card.image}")`,
-                    }
-                  : undefined
-              }
-            >
+            <article className="city-card" key={card.name}>
+              {card.image && <ResponsiveImage fill src={card.image} alt="" />}
+              <span className="responsive-city-shade" aria-hidden="true" />
               {content}
             </article>
           );

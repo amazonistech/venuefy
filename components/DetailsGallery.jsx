@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ResponsiveImage from "./ResponsiveImage";
 import RichText from "./RichText";
 function Media({ item, alt = "", controls = false }) {
   return item.kind === "video" ? (
@@ -9,7 +10,12 @@ function Media({ item, alt = "", controls = false }) {
       aria-label={item.caption || alt}
     />
   ) : (
-    <img src={item.src} alt={item.caption || alt} loading="lazy" />
+    <ResponsiveImage
+      src={item.src}
+      alt={item.caption || alt}
+      sizes="(max-width: 767px) 100vw, 900px"
+      loading="lazy"
+    />
   );
 }
 export default function DetailsGallery({ venue, tour = false }) {
