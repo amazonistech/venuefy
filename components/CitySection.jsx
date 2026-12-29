@@ -20,10 +20,17 @@ function Count({ card }) {
   );
 }
 
-export default function CitySection({ title, subtitle, cards = [] }) {
+export default function CitySection({
+  title,
+  subtitle,
+  cards = [],
+  variant = "",
+}) {
   if (!cards.length) return null;
   return (
-    <section className="city-section">
+    <section
+      className={`city-section ${variant === "destination" ? "destination-settings" : ""}`}
+    >
       <div className="section-title-row">
         <div>
           <h2>{title}</h2>
@@ -48,7 +55,7 @@ export default function CitySection({ title, subtitle, cards = [] }) {
               style={
                 card.image
                   ? {
-                      backgroundImage: `linear-gradient(0deg,rgba(3,35,75,.9),transparent 65%),url("${card.image}")`,
+                      backgroundImage: `linear-gradient(0deg,rgba(22,45,83,.9),transparent 65%),url("${card.image}")`,
                     }
                   : undefined
               }
@@ -62,7 +69,7 @@ export default function CitySection({ title, subtitle, cards = [] }) {
               style={
                 card.image
                   ? {
-                      backgroundImage: `linear-gradient(0deg,rgba(3,35,75,.9),transparent 65%),url("${card.image}")`,
+                      backgroundImage: `linear-gradient(0deg,rgba(22,45,83,.9),transparent 65%),url("${card.image}")`,
                     }
                   : undefined
               }

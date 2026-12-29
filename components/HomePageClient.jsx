@@ -16,7 +16,7 @@ import { getImageUrl, mapServiceCard, mapVenueCard } from "../lib/venueMapper";
 
 export default function HomePageClient() {
   const [locationsOpen, setLocationsOpen] = useState(false);
-  const [filters,setFilters] = useState({});
+  const [filters, setFilters] = useState({});
   const [serviceCategory, setServiceCategory] = useState("");
   const services = usePublicData(
     hrefWith("/services/public", { limit: 8, category: serviceCategory }),
@@ -24,7 +24,9 @@ export default function HomePageClient() {
   const serviceCategories = usePublicData(
     "/service-categories/public?limit=30",
   );
-  const venues = usePublicData(hrefWith("/venue/public",{limit:24,...filters}));
+  const venues = usePublicData(
+    hrefWith("/venue/public", { limit: 24, ...filters }),
+  );
   const cities = usePublicData("/cities/public?limit=18");
   const categories = usePublicData("/venue-categories/public?limit=100");
   const cards = (venues.data?.venues || []).map(mapVenueCard);
@@ -38,7 +40,7 @@ export default function HomePageClient() {
   }));
   const allCategories =
     categories.data?.categories || categories.data?.venueCategories || [];
-  const types = allCategories.filter(item=>item.isActive!==false);
+  const types = allCategories.filter((item) => item.isActive !== false);
   const destination = allCategories.filter((item) =>
     /destination|resort|palace|farmhouse|outdoor|beach|mountain/i.test(
       item.name,
@@ -70,10 +72,14 @@ export default function HomePageClient() {
               Discover verified venues for wedding, parties corporate Venue and
               more
             </p>
-            <SearchBar filters={{eventType:"wedding"}} />
+            <SearchBar filters={{ eventType: "wedding" }} />
             <div className="hero-cities" aria-label="Popular locations">
-              {cityCards.slice(0, 6).map(({ name, href }) => (
-                <Link href={href} key={name}>
+              {cityCards.slice(0, 6).map(({ name, href }, index) => (
+                <Link
+                  href={href}
+                  key={name}
+                  aria-current={index === 0 ? "true" : undefined}
+                >
                   {name}
                 </Link>
               ))}
@@ -109,7 +115,13 @@ export default function HomePageClient() {
           <section>
             <h2>Explore by Venue type</h2>
             <VenueTypeStrip
-              leading={<HomepageFilters categories={types} filters={filters} onApply={setFilters} />}
+              leading={
+                <HomepageFilters
+                  categories={types}
+                  filters={filters}
+                  onApply={setFilters}
+                />
+              }
               action={
                 <Link
                   className="instant-booking"
@@ -128,7 +140,18 @@ export default function HomePageClient() {
                     item._id ? { category: item._id } : { search: item.name },
                   )}
                 >
-                  {item.iconImage ? <img src={getImageUrl(item.iconImage)} alt="" /> : <i className={item.icon && /^ri-[a-z0-9-]+$/.test(item.icon) ? item.icon : "ri-building-line"} aria-hidden="true" />}{" "}
+                  {item.iconImage ? (
+                    <img src={getImageUrl(item.iconImage)} alt="" />
+                  ) : (
+                    <i
+                      className={
+                        item.icon && /^ri-[a-z0-9-]+$/.test(item.icon)
+                          ? item.icon
+                          : "ri-building-line"
+                      }
+                      aria-hidden="true"
+                    />
+                  )}{" "}
                   {item.name}
                 </Link>
               ))}
@@ -173,7 +196,7 @@ export default function HomePageClient() {
           />
           {firstCity && (
             <VenueSection
-            homepage
+              homepage
               limit={5}
               title="Popular in Your City"
               subtitle="Handpicked Venue in your city"
@@ -188,6 +211,7 @@ export default function HomePageClient() {
           />
           <CitySection
             title="Destination Wedding"
+            variant="destination"
             subtitle="Explore venues by the setting you love"
             cards={[
               "Mountain Weddings",

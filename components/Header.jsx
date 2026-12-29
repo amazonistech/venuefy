@@ -4,14 +4,22 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import CustomerNav from "./CustomerNav";
 import SearchBar from "./SearchBar";
-import { useSaved } from "./useSaved";
 import { partnerPortal } from "../lib/publicApi";
 export default function Header({ variant = "default" }) {
   const home = variant === "home",
     compact = variant === "detail";
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const saved = useSaved();
+  const [glass, setGlass] = useState(null);
+  function moveGlass(event) {
+    const link = event.currentTarget;
+    setGlass({
+      left: link.offsetLeft,
+      top: link.offsetTop,
+      width: link.offsetWidth,
+      height: link.offsetHeight,
+    });
+  }
   return (
     <header
       className={`site-header ${home ? "home-header" : ""} ${compact ? "detail-header" : ""}`}
@@ -19,16 +27,28 @@ export default function Header({ variant = "default" }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Venuefy home">
           <img
-            src={home ? "/images/figma/home-final/logo.svg" : "/images/logo2.png"}
+            src={
+              home ? "/images/figma/home-final/logo.svg" : "/images/logo2.png"
+            }
             alt="Venuefy™"
           />
         </Link>
         {compact ? (
           <SearchBar />
         ) : (
-          <nav className="top-nav" aria-label="Main navigation">
+          <nav
+            className="top-nav sliding-glass-nav"
+            aria-label="Main navigation"
+            onMouseLeave={() => setGlass(null)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                setGlass(null);
+            }}
+          >
             <Link
               href="/venues"
+              onMouseEnter={moveGlass}
+              onFocus={moveGlass}
               aria-current={
                 pathname === "/" || pathname.startsWith("/venues")
                   ? "page"
@@ -39,6 +59,8 @@ export default function Header({ variant = "default" }) {
             </Link>
             <Link
               href="/services"
+              onMouseEnter={moveGlass}
+              onFocus={moveGlass}
               aria-current={
                 pathname.startsWith("/services") ? "page" : undefined
               }
@@ -47,7 +69,10 @@ export default function Header({ variant = "default" }) {
             </Link>
             <div
               className="partner-menu"
-              onMouseEnter={() => setOpen(true)}
+              onMouseEnter={() => {
+                setOpen(true);
+                setGlass(null);
+              }}
               onMouseLeave={() => setOpen(false)}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
@@ -95,6 +120,16 @@ export default function Header({ variant = "default" }) {
                 </a>
               </div>
             </div>
+            <span
+              className="nav-glass-lens"
+              aria-hidden="true"
+              style={{
+                opacity: glass ? 1 : 0,
+                transform: `translate3d(${glass?.left || 0}px,${glass?.top || 0}px,0)`,
+                width: glass?.width || 0,
+                height: glass?.height || 0,
+              }}
+            />
           </nav>
         )}
         <div className="header-actions">
@@ -106,7 +141,14 @@ export default function Header({ variant = "default" }) {
                 aria-label="Compare venues"
                 title="Compare and Shortlist"
               >
-                <img src={home ? "/images/figma/home-final/compare.svg" : "/images/figma/compare.svg"} alt="" />
+                <img
+                  src={
+                    home
+                      ? "/images/figma/home-final/compare.svg"
+                      : "/images/figma/compare.svg"
+                  }
+                  alt=""
+                />
               </Link>
               <Link
                 href="/shortlist"

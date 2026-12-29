@@ -141,7 +141,7 @@
 }
 .customer-flow-page .vf-button:hover,
 .customer-contact-page .vf-button:hover {
-  background: #244976;
+  background: #162d53;
   color: #fff;
 }
 .customer-flow-page .booking-inputs {
@@ -245,7 +245,7 @@
   padding: 30px;
   gap: 22px;
   border-radius: 18px;
-  background: linear-gradient(145deg, #203e65, #162d53);
+  background: linear-gradient(145deg, #162d53, #162d53);
   color: #fff;
 }
 .customer-contact-page .contact-info h2 {

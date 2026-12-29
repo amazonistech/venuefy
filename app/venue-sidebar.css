@@ -24,7 +24,7 @@
     750 31px/1.25 "Manrope Variable",
     Manrope,
     sans-serif;
-  color: #0c234a;
+  color: #162d53;
 }
 .venue-detail-layout .booking-summary .starting-price h2 small {
   color: #777;
@@ -46,7 +46,7 @@
 }
 .venue-detail-layout .venue-booking-tabs {
   display: flex;
-  border: 1px solid #0c234a;
+  border: 1px solid #162d53;
   border-radius: 99px;
   padding: 0;
   gap: 0;
@@ -61,7 +61,7 @@
   flex: 1;
   min-width: 0;
   padding: 12px 5px;
-  color: #0c234a;
+  color: #162d53;
   text-decoration: none;
   font-size: 11px;
   font-weight: 750;
@@ -70,7 +70,7 @@
 .venue-detail-layout .venue-booking-tabs > a[aria-current] {
   border-radius: 99px;
   color: #fff;
-  background: #0c234a;
+  background: #162d53;
 }
 .venue-detail-layout .venue-booking-tabs > a i {
   font-size: 17px;
@@ -90,7 +90,7 @@
   padding: 12px;
   background: #f7f7f7;
   border-radius: 11px;
-  color: #0c234a;
+  color: #162d53;
   font-size: 11px;
 }
 .venue-detail-layout .venue-booking-fields label > span {
@@ -119,7 +119,7 @@
   border-radius: 0;
 }
 .venue-detail-layout .booking-summary .vf-form > label {
-  color: #0c234a;
+  color: #162d53;
   font-size: 11px;
 }
 .venue-detail-layout .booking-summary select {
@@ -139,7 +139,7 @@
   align-items: center;
   gap: 9px;
   margin: 0 0 6px;
-  color: #0c234a;
+  color: #162d53;
   font:
     650 12px/17px "Manrope Variable",
     Manrope,
@@ -169,7 +169,7 @@
   border-bottom: 0;
 }
 .venue-detail-layout .venue-booking-cost dt {
-  color: #0c234a;
+  color: #162d53;
   font-size: 10px;
   line-height: 15px;
   font-weight: 500;
@@ -183,7 +183,7 @@
 }
 .venue-detail-layout .venue-booking-cost dd {
   margin: 0;
-  color: #0c234a;
+  color: #162d53;
   font-size: 12px;
   font-weight: 750;
   text-align: right;
@@ -205,8 +205,8 @@
   border-radius: 99px;
   min-height: 42px;
   padding: 11px 7px;
-  background: #1c4474;
-  border-color: #1c4474;
+  background: #162d53;
+  border-color: #162d53;
   color: #fff;
   font-size: 12px;
   line-height: 17px;
@@ -238,7 +238,7 @@
   align-items: center;
   gap: 11px;
   margin: 0 0 12px;
-  color: #0c294a;
+  color: #162d53;
   font:
     750 19px/26px "Manrope Variable",
     Manrope,
@@ -266,7 +266,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  color: #0c294a;
+  color: #162d53;
   font:
     500 12px/19px "Manrope Variable",
     Manrope,
@@ -322,7 +322,7 @@
   min-height: 39px;
   border: 0;
   border-radius: 99px;
-  background: #1c4474;
+  background: #162d53;
   color: #fff;
   font:
     550 11px/17px "Manrope Variable",
@@ -333,7 +333,7 @@
 }
 .venue-detail-layout .venue-team-actions .vf-button:first-child {
   background: #e7f0ff;
-  color: #1c4474;
+  color: #162d53;
   font-weight: 700;
 }
 .venue-detail-layout .venue-team-actions .vf-button:last-child {
@@ -350,7 +350,7 @@
 }
 .venue-detail-layout .venue-things-to-know h2 {
   text-align: center;
-  color: #1c4474;
+  color: #162d53;
   margin: 0 0 18px;
   font-size: 16px;
 }

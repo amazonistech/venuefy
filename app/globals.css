@@ -1,7 +1,7 @@
 :root {
-  --navy: #162c53;
-  --deep: #071b38;
-  --blue: #1b4374;
+  --navy: #162d53;
+  --deep: #162d53;
+  --blue: #162d53;
   --gold: #d4ad30;
   --warm: #fff1d5;
   --ink: #19263c;
@@ -74,7 +74,7 @@ p {
 .home-header {
   position: absolute;
   inset: 0 0 auto;
-  background: linear-gradient(#071b3890, transparent);
+  background: linear-gradient(#162d5390, transparent);
   border: 0;
   color: #fff;
 }
@@ -173,7 +173,7 @@ p {
   display: grid;
   align-items: end;
   background:
-    linear-gradient(180deg, #102a4030 10%, #071b3890 78%, #071b38ab),
+    linear-gradient(180deg, #102a4030 10%, #162d5390 78%, #162d53ab),
     url("/images/banner.jpeg") center 55% / cover;
 }
 .hero-content {
@@ -1047,7 +1047,7 @@ p {
   margin-bottom: 0;
 }
 .footer {
-  background: #0e2a50;
+  background: #162d53;
   color: #e5edf9;
   padding: 25px 0 0;
   font-size: 0.83rem;
@@ -1136,7 +1136,7 @@ p {
 }
 .about-hero {
   background:
-    linear-gradient(90deg, #071b38f0 30%, #071b3840),
+    linear-gradient(90deg, #162d53f0 30%, #162d5340),
     url("/images/banner.jpeg") center / cover;
 }
 .editorial-body {
@@ -1221,7 +1221,7 @@ p {
 }
 .account-visual {
   background:
-    linear-gradient(#071b38a0, #071b38ef),
+    linear-gradient(#162d53a0, #162d53ef),
     url("/images/banner.jpeg") center / cover;
   border-radius: var(--radius);
   color: white;
@@ -1477,9 +1477,9 @@ p {
   font-size: 12px;
 }
 .service-category-chips button.active {
-  background: #0b3b78;
+  background: #162d53;
   color: #fff;
-  border-color: #0b3b78;
+  border-color: #162d53;
 }
 .service-grid {
   display: grid;
@@ -1499,7 +1499,7 @@ p {
 }
 .service-category-label {
   font-size: 10px;
-  color: #0b3b78;
+  color: #162d53;
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1599,8 +1599,8 @@ p {
 }
 /* Approved client handoff: shared components, home, services and venue detail. */
 :root {
-  --deep: #071b38;
-  --blue: #183f71;
+  --deep: #162d53;
+  --blue: #162d53;
   --gold: #ffc400;
 }
 a:hover {
@@ -1641,7 +1641,7 @@ h3 {
   border-radius: 16px;
   background: #ffffffed;
   backdrop-filter: blur(18px);
-  box-shadow: 0 12px 32px #071b3822;
+  box-shadow: 0 12px 32px #162d5322;
   z-index: 20;
   animation: menu-appear 0.15s ease-out;
 }
@@ -1649,7 +1649,7 @@ h3 {
   display: block;
   padding: 12px;
   border-radius: 10px;
-  color: #071b38;
+  color: #162d53;
 }
 .partner-options a:hover {
   background: #e8eef5;
@@ -1724,7 +1724,7 @@ h3 {
   color: #717171;
 }
 .finder button {
-  background: #183f71;
+  background: #162d53;
   color: #ffc400;
   border: 0;
   border-radius: 50%;
@@ -1759,7 +1759,7 @@ h3 {
   border: 1px solid #eda835;
   border-radius: 999px;
   padding: 10px 18px;
-  color: #183f71;
+  color: #162d53;
   background: #fff1d5;
   white-space: nowrap;
   font-size: 12px;
@@ -1801,7 +1801,7 @@ h3 {
   height: 24px;
   display: grid;
   place-items: center;
-  color: #071b38;
+  color: #162d53;
   z-index: 2;
 }
 .carousel-prev {
@@ -1860,11 +1860,11 @@ h3 {
   color: #a33333;
 }
 .card-price small {
-  color: #183f71;
+  color: #162d53;
 }
 .verified {
   font-size: 9px;
-  background: #183f71;
+  background: #162d53;
   border: 1px solid #eda835;
   color: white;
   border-radius: 12px;
@@ -1920,7 +1920,7 @@ h3 {
 }
 .service-banner h1 {
   font-size: 40px;
-  color: #183f71;
+  color: #162d53;
   letter-spacing: 0;
 }
 .service-banner .vf-kicker {
@@ -2197,7 +2197,7 @@ h3 {
   flex-wrap: wrap;
 }
 .vf-footer {
-  background: #071b38;
+  background: #162d53;
 }
 .footer-top-links {
   border-bottom: 1px solid #ffc40066;
@@ -2370,7 +2370,7 @@ h3 {
 }
 .city-picker-toggle {
   border: 0;
-  background: #183f71;
+  background: #162d53;
   color: white;
   padding: 10px 18px;
   border-radius: 24px;
@@ -2391,11 +2391,11 @@ h3 {
   border-radius: 15px;
   background: #ffffffef;
   backdrop-filter: blur(16px);
-  box-shadow: 0 12px 32px #071b3830;
+  box-shadow: 0 12px 32px #162d5330;
   z-index: 4;
 }
 .all-city-options > a {
-  color: #071b38 !important;
+  color: #162d53 !important;
   background: transparent;
   font-size: 12px;
   margin: 0 !important;
@@ -2628,7 +2628,7 @@ h3 {
     min-width: 0;
   }
   .site-hero .finder label > i {
-    color: #183f71;
+    color: #162d53;
     font-size: 21px;
     flex-shrink: 0;
   }
